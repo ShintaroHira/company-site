@@ -1,0 +1,124 @@
+/* ============ Section backgrounds (2026-12-13) ============
+   Loaded after style.css. It changes only the background of each top-page section, as the user chose from the
+   12-13 sky redesign (everything else on the page is the design from before that redesign):
+   - plain grounds that alternate white and pale sky:
+       white      #fff     Why (under its photo), Products, Team, Contact
+       pale sky   #f3f8fc  Numbers, Strengths, Works, Company
+       light sky  #e6f1f8  Development & Support, History, footer
+   - each join between sections is a wide soft curve: the next section's colour rises from the bottom
+     (::after, "hill") or the previous section's colour hangs from the top (::before, "bowl").
+   The section photos (Why, History, Company) stay where they were. Company and the footer were dark navy; on their
+   light grounds their text uses the page's normal dark colours so it stays readable.
+   No blur, no shadows and no animation. To undo, remove the section-grounds.css link from index.html. */
+:root {
+  --sg-white: #fff;
+  --sg-sky-1: #f3f8fc;
+  --sg-sky-1-rgb: 243 248 252;
+  --sg-sky-2: #e6f1f8;
+  --sg-sky-2-rgb: 230 241 248;
+  --sg-arc: clamp(36px, 6.4vw, 120px);
+}
+
+/* ---- the grounds ---- */
+.why { background: var(--sg-white); }
+.numbers,
+.strengths { background: var(--sg-sky-1); }
+.services { background: var(--sg-sky-2); }
+.products { background: var(--sg-white); }
+.works { background: var(--sg-sky-1); }
+.history { background: var(--sg-sky-2); }
+.team { background: var(--sg-white); }
+.company { background: var(--sg-sky-1); }
+.contact { background: var(--sg-white); }
+.footer { background: var(--sg-sky-2); }
+
+/* ---- the soft curves between sections ---- */
+.why::after,
+.strengths::after,
+.products::after,
+.history::after,
+.contact::after {
+  content: "";
+  position: absolute;
+  left: -18%;
+  right: -18%;
+  bottom: -1px;
+  z-index: 1;
+  height: var(--sg-arc);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  background: var(--sg-next);
+  pointer-events: none;
+}
+.products::before,
+.history::before,
+.company::before,
+.contact::before {
+  content: "";
+  position: absolute;
+  left: -18%;
+  right: -18%;
+  top: -1px;
+  z-index: 1;
+  height: var(--sg-arc);
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  background: var(--sg-prev);
+  pointer-events: none;
+}
+.why { --sg-next: var(--sg-sky-1); }
+.strengths { --sg-next: var(--sg-sky-2); }
+.products { --sg-prev: var(--sg-sky-2); --sg-next: var(--sg-sky-1); }
+.history { --sg-prev: var(--sg-sky-1); --sg-next: var(--sg-white); }
+.company { --sg-prev: var(--sg-white); }
+.contact { --sg-prev: var(--sg-sky-1); --sg-next: var(--sg-sky-2); }
+
+/* ---- History: the city photo fades into the light sky ground instead of the old page tint ---- */
+.history .sbg--rise::after {
+  background:
+    linear-gradient(180deg, var(--sg-sky-2) 30%, transparent 75%),
+    linear-gradient(90deg, var(--sg-sky-2) 0%, rgb(var(--sg-sky-2-rgb) / 0.7) 40%, rgb(var(--sg-sky-2-rgb) / 0.2) 100%),
+    linear-gradient(0deg, rgb(var(--accent-rgb) / 0.12), transparent 50%);
+}
+
+/* ---- Company: the Shibuya photo under a pale sky wash (it was a navy one), dark text ---- */
+.company {
+  color: var(--text);
+}
+.company .sbg--dark::after {
+  background: linear-gradient(90deg, rgb(var(--sg-sky-1-rgb) / 0.97) 0%, rgb(var(--sg-sky-1-rgb) / 0.93) 40%, rgb(var(--sg-sky-1-rgb) / 0.88) 100%);
+}
+/* the title as on every other section (it had been turned light for the dark photo) */
+.company .section-title {
+  color: var(--title-ink);
+  text-shadow: 0 0 calc(6 * var(--u)) #fff, 0 0 calc(18 * var(--u)) rgb(255 255 255 / 0.85), 0 0 calc(34 * var(--u)) rgb(255 255 255 / 0.5);
+}
+.company__table {
+  border-top-color: rgb(var(--text-rgb) / 0.7);
+}
+.company__table > div {
+  border-bottom-color: rgb(var(--text-rgb) / 0.14);
+}
+.company__table dt {
+  color: var(--muted);
+}
+
+/* ---- footer: dark text on the light sky ---- */
+.footer {
+  color: var(--text);
+}
+.footer .brand {
+  --logo-ink: var(--text);
+}
+.footer .brand__name {
+  color: var(--muted);
+  border-color: rgb(var(--text-rgb) / 0.15);
+}
+.footer__brand p,
+.footer__nav a,
+.footer__legal,
+.footer__bottom {
+  color: var(--muted);
+}
+.footer__legal,
+.footer__bottom {
+  border-top-color: rgb(var(--text-rgb) / 0.12);
+}

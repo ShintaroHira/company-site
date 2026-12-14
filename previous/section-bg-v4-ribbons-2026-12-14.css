@@ -1,0 +1,235 @@
+/* ============ Section backgrounds in the reference style (2026-12-14) ============
+   The client chose the backgrounds of a reference site. Its sections meet with straight edges and use five
+   kinds of ground, applied here as follows:
+   - white with very soft cyan / blue glows:                     Strengths, Contact
+   - a pale blue band (#eff6ff to white) with soft round circles: Development & Support
+   - white with the same soft circles:                           Team
+   - white to a light slate:                                     Works (it ends in History's curve colour)
+   - the brand gradient (navy to cyan) with a fine white dot grid; white type: Company
+   Unchanged: the hero, History (its photo and curves) and the footer with its arch over Contact.
+   Restored to their earlier look (client's request, 12-14): Why (01) with its numbers, and Products (see below).
+   The navy drawings (assets/backgrounds/navy-a/-b.webp) are no longer used; the earlier version is kept in previous/section-bg-v3-navy-2026-12-14.css.
+   Static images and gradients only (no blur, no animation). Loaded after the section stylesheets.
+   Undo: remove the section-bg.css link from index.html (and put the page-ground.css link back if wanted). */
+
+/* ---------- straight joins: the curves between the restyled sections go (History's and the footer's stay) ---------- */
+body .strengths::after,
+body .company::before,
+body .contact::before {
+  content: none;
+}
+
+/* ============ restored (2026-12-14): Why (01) with its numbers, and Products ============
+   At the client's request these keep the look they had before the reference style: Why's photo on white, the
+   numbers on pale sky, Products on pale sky with the silk ribbons across its top and bottom joins. These rules are
+   the ones page-ground.css used for them: the sections fade into the shared pale sky --pg-old at their joins (the
+   "feathers"), and each ribbon piece is drawn in two halves, one on each side of the join, which meet exactly.
+   The neighbours keep their new grounds; only the soft fade (and the ribbon) at the shared join is drawn on them. */
+:root {
+  --pg-old: #f1f6fc;
+  --pg-feather: clamp(110px, 11vw, 210px);
+  --rb-h: clamp(320px, 40vw, 780px);
+}
+
+body :is(.why, .numbers, .strengths, .services, .products, .works) {
+  position: relative;
+  isolation: isolate;
+}
+/* Why's photo meets the hero as before and lies under the feather */
+body .why__bg {
+  z-index: -2;
+}
+
+/* the feathers: Numbers | Strengths (top) and Why | Numbers */
+body :is(.numbers, .strengths)::before,
+body :is(.why, .numbers)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  height: var(--pg-feather);
+  border-radius: 0;
+  pointer-events: none;
+}
+body :is(.numbers, .strengths)::before {
+  top: 0;
+  bottom: auto;
+  background: linear-gradient(180deg,
+    var(--pg-old) 0%,
+    var(--pg-old) 10%,
+    color-mix(in srgb, var(--pg-old) 72%, transparent) 38%,
+    color-mix(in srgb, var(--pg-old) 30%, transparent) 68%,
+    transparent 100%);
+}
+body :is(.why, .numbers)::after {
+  top: auto;
+  bottom: 0;
+  background: linear-gradient(0deg,
+    var(--pg-old) 0%,
+    var(--pg-old) 10%,
+    color-mix(in srgb, var(--pg-old) 72%, transparent) 38%,
+    color-mix(in srgb, var(--pg-old) 30%, transparent) 68%,
+    transparent 100%);
+}
+
+/* the ribbon joins: Development & Support | Products | Works */
+body :is(.services, .products)::after,
+body :is(.products, .works)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  height: var(--rb-h);
+  border-radius: 0;
+  pointer-events: none;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-size: auto 100%, auto 100%, 100% var(--pg-feather);
+}
+/* the upper half: centred on the section's bottom edge, the rest is clipped by the section */
+body :is(.services, .products)::after {
+  top: auto;
+  bottom: calc(var(--rb-h) / -2);
+  background-position: left center, right center, 0 calc(var(--rb-h) / 2 - var(--pg-feather));
+  --rb-feather: linear-gradient(0deg,
+    var(--pg-old) 0%, var(--pg-old) 10%,
+    color-mix(in srgb, var(--pg-old) 72%, transparent) 38%,
+    color-mix(in srgb, var(--pg-old) 30%, transparent) 68%,
+    transparent 100%);
+}
+/* the lower half: centred on the section's top edge */
+body :is(.products, .works)::before {
+  top: calc(var(--rb-h) / -2);
+  bottom: auto;
+  background-position: left center, right center, 0 calc(var(--rb-h) / 2);
+  --rb-feather: linear-gradient(180deg,
+    var(--pg-old) 0%, var(--pg-old) 10%,
+    color-mix(in srgb, var(--pg-old) 72%, transparent) 38%,
+    color-mix(in srgb, var(--pg-old) 30%, transparent) 68%,
+    transparent 100%);
+}
+body .services::after,
+body .products::before {
+  background-image: url("../assets/backgrounds/ribbons/j2-l.svg"), url("../assets/backgrounds/ribbons/j2-r.svg"), var(--rb-feather);
+}
+body .products::after,
+body .works::before {
+  background-image: url("../assets/backgrounds/ribbons/j3-l.svg"), url("../assets/backgrounds/ribbons/j3-r.svg"), var(--rb-feather);
+}
+/* phones: one ribbon per join, alternating sides (both sides would cross over the whole width) */
+@media (max-width: 599px) {
+  body .services::after,
+  body .products::before {
+    background-image: none, url("../assets/backgrounds/ribbons/j2-r.svg"), var(--rb-feather);
+  }
+  body .products::after,
+  body .works::before {
+    background-image: url("../assets/backgrounds/ribbons/j3-l.svg"), none, var(--rb-feather);
+  }
+}
+
+/* =============================== light =============================== */
+/* white with very soft glows (the reference's blurred cyan-50 / blue-50 discs, drawn as soft radial fades) */
+body .strengths.section {
+  background:
+    radial-gradient(closest-side, rgb(207 250 254 / 0.55), rgb(207 250 254 / 0)) right -140px top -60px / 680px 680px no-repeat,
+    radial-gradient(closest-side, rgb(219 234 254 / 0.6), rgb(219 234 254 / 0)) left -180px bottom 6% / 600px 600px no-repeat,
+    #fff;
+}
+
+/* the pale band with soft circles (the reference's blue-100 / purple-100 / cyan-100 / green-100 discs) */
+body .services.section {
+  background:
+    radial-gradient(circle 64px at calc(100% - 144px) 144px, rgb(219 234 254 / 0.45) 0 63.5px, transparent 64px),
+    radial-gradient(circle 48px at 128px calc(100% - 128px), rgb(243 232 255 / 0.55) 0 47.5px, transparent 48px),
+    radial-gradient(circle 32px at 66.6% 50%, rgb(207 250 254 / 0.4) 0 31.5px, transparent 32px),
+    radial-gradient(circle 40px at 80px 33%, rgb(220 252 231 / 0.4) 0 39.5px, transparent 40px),
+    linear-gradient(to bottom right, #eff6ff, #fff);
+}
+
+/* phones: the circles move into the padding, clear of the heading */
+@media (max-width: 599px) {
+  body .services.section {
+    background:
+      radial-gradient(circle 40px at calc(100% - 44px) 52px, rgb(219 234 254 / 0.5) 0 39.5px, transparent 40px),
+      radial-gradient(circle 32px at 40px calc(100% - 48px), rgb(243 232 255 / 0.55) 0 31.5px, transparent 32px),
+      radial-gradient(circle 20px at 30px 120px, rgb(220 252 231 / 0.45) 0 19.5px, transparent 20px),
+      linear-gradient(to bottom right, #eff6ff, #fff);
+  }
+}
+
+/* white to light slate; it ends in #f3f8fc, the colour of History's upper curve */
+body .works.section {
+  background: linear-gradient(180deg, #fff 0%, #f8fafc 55%, var(--sg-sky-1) 100%);
+}
+
+/* white with soft circles (it starts in the white of History's lower curve) */
+body .team.section {
+  background:
+    radial-gradient(circle 40px at 96px 30%, rgb(220 252 231 / 0.5) 0 39.5px, transparent 40px),
+    radial-gradient(circle 32px at 62% 76%, rgb(207 250 254 / 0.5) 0 31.5px, transparent 32px),
+    radial-gradient(circle 48px at calc(100% - 120px) 58%, rgb(243 232 255 / 0.55) 0 47.5px, transparent 48px),
+    #fff;
+}
+
+@media (max-width: 599px) {
+  body .team.section {
+    background:
+      radial-gradient(circle 28px at 36px 64px, rgb(220 252 231 / 0.55) 0 27.5px, transparent 28px),
+      radial-gradient(circle 36px at calc(100% - 40px) calc(100% - 56px), rgb(243 232 255 / 0.55) 0 35.5px, transparent 36px),
+      #fff;
+  }
+}
+
+/* white with soft glows; the lowest part stays pure white so the footer's arch is drawn as before */
+body #contact {
+  background:
+    radial-gradient(closest-side, rgb(207 250 254 / 0.55), rgb(207 250 254 / 0)) right -160px top -80px / 720px 720px no-repeat,
+    radial-gradient(closest-side, rgb(219 234 254 / 0.6), rgb(219 234 254 / 0)) left -200px top 38% / 620px 620px no-repeat,
+    #fff;
+}
+
+/* =============================== brand gradient =============================== */
+body .company.section {
+  background:
+    radial-gradient(rgb(255 255 255 / 0.15) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(45deg, #00c7f1 0%, #0a7ab8 28%, #134a8b 80%);
+  color: #fff;
+}
+/* The reference's navy-to-cyan gradient, turned so its cyan glow lies where there is no text (the corner
+   under the title from 900 px, the bottom padding when the table is stacked below 900 px); behind the table
+   the ground stays between #134a8b and #0a7ab8, where white type keeps a contrast of at least 4.5:1. */
+@media (max-width: 899px) {
+  body .company.section {
+    background:
+      radial-gradient(rgb(255 255 255 / 0.15) 1px, transparent 1px) 0 0 / 32px 32px,
+      linear-gradient(165deg, #134a8b 0%, #0a7ab8 var(--sb-co-mid, 84%), #00c7f1 100%);
+  }
+}
+body .company .sbg {
+  display: none;
+}
+body .company .section-label {
+  color: #fff;
+}
+body .company .section-title {
+  color: #fff;
+  text-shadow: none;
+}
+body .company .title-rule {
+  background: #fff;
+}
+body .company__table {
+  border-top-color: rgb(255 255 255 / 0.6);
+}
+body .company__table > div {
+  border-bottom-color: rgb(255 255 255 / 0.22);
+}
+body .company__table dt {
+  color: #fff;
+}
+body .company__table dd {
+  color: #fff;
+}

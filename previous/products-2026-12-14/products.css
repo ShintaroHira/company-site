@@ -1,0 +1,379 @@
+/* ============ Products (自分たちでも、つくっています。) — redesign, 2026-12-14 ============
+   The two own products as two equal cards side by side, in the card language of Strengths and Development &
+   Support (the client's own designs): white cards with large rounded corners and a soft shadow. Each card has:
+   - a stage in the product's tint (peach for ほいくのわ, mint for AIダイエットコーチ) with soft white ribbons,
+     and the product's phone rising out of its lower edge; the chat still pops in when the card appears;
+   - the tag, the icon and name, the catch line and the text;
+   - the three points in a pale box;
+   - the supervisor line (ほいくのわ) or the store badges (AIダイエットコーチ);
+   - a rounded button and a text link.
+   The rows line up across both cards (subgrid), so the points boxes and the buttons sit at the same height.
+   The closing note is a pale bar under both cards. Texts, images and links are the section's own; no markup
+   changed. From 900 px two across; below 900 px one column, up to 600 px wide.
+   Loaded last, so it wins over style.css, typography.css and layout-scale.css.
+   Undo: remove the products.css link from index.html. */
+
+/* ---------- heading (as in Strengths and Development & Support) ---------- */
+.products .section-label {
+  gap: 20px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  word-spacing: 0;
+  color: #1b62b8;
+}
+.products .section-label::before,
+.products .section-label::after {
+  width: 50px;
+  height: 1px;
+}
+.products .section-label::after {
+  margin-left: -0.26em;
+}
+.products .title-rule {
+  width: 80px;
+  height: 4px;
+  border-radius: 2px;
+  background: #1e6fd0;
+}
+.products .section-head {
+  margin-bottom: 52px;
+}
+
+/* ---------- the row ---------- */
+.products .container {
+  width: 100%;
+  max-width: 1200px;
+  padding-inline: clamp(24px, 3vw, 40px);
+}
+.prd {
+  --prd-blue: #1a62d6;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 28px;
+  max-width: none;
+}
+
+/* ---------- card: stage + seven text rows, shared with the card beside it ---------- */
+.prd__card,
+.prd__card--hoiku {
+  display: grid;
+  grid-row: span 8;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  padding: 8px 8px 30px;
+  border: 1px solid #e6edf6;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 16px 36px -18px rgb(34 78 140 / 0.26), 0 1px 2px rgb(34 78 140 / 0.05);
+}
+.prd__body,
+.prd__card--hoiku .prd__body {
+  display: contents;
+}
+.prd__card--hoiku .prd__stage,
+.prd__card--hoiku .prd__body {
+  grid-column: auto;
+  grid-row: auto;
+}
+.prd__body > * {
+  margin-inline: 28px;
+}
+
+/* the stage: the product's tint, ribbons, and the phone rising out of its lower edge */
+.prd__stage {
+  height: 340px;
+  min-height: 0;
+  border-radius: 14px;
+}
+.prd__card--hoiku .prd__stage {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 360' preserveAspectRatio='none'%3E%3Cdefs%3E%3CradialGradient id='g' cx='600' cy='0' r='330' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%23f6c9b3'/%3E%3Cstop offset='1' stop-color='%23fde7dc' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M330 0C300 70 250 130 180 190C330 170 480 120 600 50V0Z' fill='url(%23g)'/%3E%3Cpath d='M0 250C140 210 280 140 400 40h26C310 150 160 230 0 278Z' fill='%23fff' opacity='.55'/%3E%3Cpath d='M0 330C190 290 380 200 560 70l40-26v14C420 210 210 310 0 352Z' fill='%23fff' opacity='.4'/%3E%3C/svg%3E") center / 100% 100% no-repeat,
+    radial-gradient(80% 70% at 50% 0%, rgb(255 255 255 / 0.6), rgb(255 255 255 / 0) 72%),
+    linear-gradient(160deg, #fff7f2 0%, #fde8de 58%, #f8d9ca 100%);
+}
+.prd__card--diet .prd__stage {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 360' preserveAspectRatio='none'%3E%3Cdefs%3E%3CradialGradient id='g' cx='600' cy='0' r='330' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%23b5e1c8'/%3E%3Cstop offset='1' stop-color='%23dcf1e5' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M330 0C300 70 250 130 180 190C330 170 480 120 600 50V0Z' fill='url(%23g)'/%3E%3Cpath d='M0 250C140 210 280 140 400 40h26C310 150 160 230 0 278Z' fill='%23fff' opacity='.55'/%3E%3Cpath d='M0 330C190 290 380 200 560 70l40-26v14C420 210 210 310 0 352Z' fill='%23fff' opacity='.4'/%3E%3C/svg%3E") center / 100% 100% no-repeat,
+    radial-gradient(80% 70% at 50% 0%, rgb(255 255 255 / 0.6), rgb(255 255 255 / 0) 72%),
+    linear-gradient(160deg, #f2fbf6 0%, #def2e7 58%, #c9e8d6 100%);
+}
+
+/* ---------- text ---------- */
+.prd__tag {
+  margin-top: 28px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  color: #1b62b8;
+}
+.prd__name {
+  gap: 16px;
+  margin-top: 12px;
+}
+.prd__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px rgb(4 31 67 / 0.07), 0 8px 16px -10px rgb(4 31 67 / 0.45);
+}
+.prd__name h3 {
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.03em;
+  color: var(--title-ink);
+}
+/* where one catch line wraps and the other does not, the space goes above the shorter one, not between it
+   and its text */
+.prd__catch {
+  align-self: end;
+  margin-top: 18px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0.03em;
+  color: var(--title-ink);
+}
+.prd__text {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.85;
+  letter-spacing: 0.03em;
+  color: #3d4a5c;
+}
+
+/* the three points in a pale box */
+.prd__points {
+  align-self: start;
+  gap: 9px;
+  margin-top: 22px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: #f3f7fc;
+}
+.prd__points li {
+  --dot: 20px;
+  padding-left: 30px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: var(--title-ink);
+}
+.prd__points li::before {
+  background-color: #dceafc;
+}
+
+/* the supervisor line, and the store badges, in the same row */
+.prd__meta {
+  align-self: center;
+  margin-top: 18px;
+  padding: 0 0 0 14px;
+  border-top: 0;
+  border-left: 2px solid #d5e3f4;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: #56647a;
+}
+.prd__body .stores {
+  align-self: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+.prd__body .store {
+  height: 44px;
+  padding: 0 16px 0 12px;
+  border-radius: 10px;
+}
+.prd__body .store svg {
+  width: 21px;
+  height: 21px;
+}
+.prd__body .store span {
+  font-size: 16px;
+}
+.prd__body .store small {
+  font-size: 9px;
+}
+
+/* a rounded button and a text link */
+.prd__actions {
+  align-self: end;
+  gap: 12px 24px;
+  margin-top: 26px;
+}
+.prd__actions .btn {
+  height: 50px;
+  padding-inline: 26px;
+  border-radius: 12px;
+  background: var(--prd-blue);
+  color: #fff;
+  font-size: 14.5px;
+  letter-spacing: 0.08em;
+}
+.prd__actions .btn::before {
+  background: #0c3f8e;
+}
+.prd__actions .btn:hover {
+  color: #fff;
+}
+.prd__link {
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  color: var(--prd-blue);
+}
+
+/* ---------- the closing note: a pale bar under both cards ---------- */
+.prd__note {
+  width: auto;
+  margin: 28px 0 0;
+  padding: 18px 24px;
+  border-radius: 14px;
+  background: #f3f7fc;
+  box-shadow: none;
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: #2f3b4e;
+}
+.prd__note-icon {
+  width: 20px;
+  height: 20px;
+  stroke: #1e6fd0;
+}
+
+/* ---------- 900–1199 px: narrower cards ---------- */
+@media (max-width: 1199px) {
+  .prd {
+    gap: 0 20px;
+  }
+  .prd__stage {
+    height: 300px;
+  }
+  .prd__body > * {
+    margin-inline: 22px;
+  }
+  .prd__name h3 {
+    font-size: 24px;
+  }
+}
+
+/* ---------- below 900 px: one column ---------- */
+@media (max-width: 899px) {
+  .products .section-head {
+    margin-bottom: 40px;
+  }
+  .prd {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    max-width: 600px;
+    margin-inline: auto;
+  }
+  .prd__stage {
+    height: clamp(280px, 70vw, 380px);
+  }
+  .prd__note {
+    max-width: 600px;
+    margin-inline: auto;
+    flex-direction: row;
+    text-align: left;
+  }
+}
+@media (max-width: 599px) {
+  .products .container {
+    padding-inline: 16px;
+  }
+  .products .section-head {
+    margin-bottom: 32px;
+  }
+  .products .section-label {
+    gap: 14px;
+    letter-spacing: 0.2em;
+  }
+  .products .section-label::before,
+  .products .section-label::after {
+    width: 32px;
+  }
+  .products .section-label::after {
+    margin-left: -0.2em;
+  }
+  .prd__card,
+  .prd__card--hoiku {
+    padding: 6px 6px 24px;
+    border-radius: 18px;
+  }
+  .prd__stage {
+    border-radius: 13px;
+  }
+  .prd__body > * {
+    margin-inline: 14px;
+  }
+  .prd__tag {
+    margin-top: 22px;
+  }
+  .prd__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+  }
+  .prd__name h3 {
+    font-size: clamp(20px, 6vw, 24px);
+  }
+  .prd__catch {
+    font-size: 16px;
+  }
+  .prd__points {
+    padding: 13px 12px;
+  }
+  .prd__points li {
+    padding-left: 28px;
+  }
+  .prd__body .stores {
+    gap: 8px;
+  }
+  .prd__body .store {
+    height: 42px;
+    padding: 0 12px 0 10px;
+  }
+  .prd__body .store span {
+    font-size: 15px;
+  }
+  .prd__actions .btn {
+    width: 100%;
+  }
+  .prd__note {
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 20px;
+    text-align: center;
+  }
+}
+/* phones up to 430 px: the points box runs closer to the card's edges and its lines are a step smaller,
+   so each point stays on one line */
+@media (max-width: 430px) {
+  .prd__body > .prd__points {
+    margin-inline: 6px;
+    padding: 12px 10px;
+  }
+  .prd__points li {
+    --dot: 18px;
+    padding-left: 26px;
+    font-size: clamp(12.5px, 3.47vw, 13.5px);
+    letter-spacing: 0.01em;
+  }
+}
+@media (max-width: 374px) {
+  .prd__name {
+    gap: 12px;
+  }
+  .prd__icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+  }
+  .prd__name h3 {
+    font-size: clamp(18px, 5.8vw, 22px);
+  }
+}

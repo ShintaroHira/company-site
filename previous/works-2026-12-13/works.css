@@ -1,0 +1,334 @@
+/* Works (これまでの、開発実績。) — case showcase, 2026-12-13 (second version).
+   The Ray Kids school case is a deep-navy showcase with the real ほいくのわ screens (the same files as lp/hoikunowa,
+   shown in phone frames, decorative). The other six cases are white cards, two per row from 900 px.
+   The type follows the Strengths section: "01 —" numbers with a short rule, light large figures.
+   Texts and links are as before; the only markup added is the decorative <figure class="work__visual">.
+   Loaded after typography.css, so the sizes set here win. Undo: remove the <link> and that <figure>. */
+
+/* ---------- grid ---------- */
+.works__list {
+  gap: 16px;
+  counter-reset: case;
+}
+@media (min-width: 900px) {
+  .works__list {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+}
+
+/* ---------- card ---------- */
+.work {
+  counter-increment: case;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: clamp(28px, 3.3vw, 46px) clamp(26px, 3.3vw, 46px) clamp(28px, 3vw, 42px);
+  border-radius: 20px;
+  background: var(--bg-2);
+  border: 1px solid rgb(var(--text-rgb) / 0.08);
+}
+@media (min-width: 900px) {
+  .work {
+    gap: 0;
+    align-items: stretch;
+  }
+}
+@media (max-width: 599px) {
+  .work {
+    border-radius: 16px;
+  }
+}
+.js .works__list > .work {
+  transition: opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1), transform 1.1s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.5s;
+  transition-delay: var(--d, 0ms), var(--d, 0ms), 0ms;
+}
+.works__list > .work:hover {
+  transform: none;
+  background-color: var(--bg-2);
+  border-color: rgb(var(--accent-rgb) / 0.4);
+}
+.work::before {
+  display: none;
+}
+
+/* ---------- figure ---------- */
+.work__metric {
+  position: relative;
+  gap: 0;
+  padding-bottom: 26px;
+  margin-bottom: 26px;
+  border-bottom: 1px solid rgb(var(--text-rgb) / 0.1);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+/* a blue line draws along the rule on hover */
+.work__metric::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.work:hover .work__metric::after {
+  transform: scaleX(1);
+}
+.work__big {
+  margin-bottom: 14px;
+  font-weight: 300;
+  font-size: clamp(38.5px, 3.7vw, 52px);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--title-ink);
+}
+.work__big small {
+  margin-left: 0.1em;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--accent-deep);
+}
+
+/* ---------- text ---------- */
+.work__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+/* "02 —" before the category, like the Strengths cards */
+.work__cat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  color: var(--accent-deep);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+}
+.work__cat::before {
+  content: counter(case, decimal-leading-zero);
+  content: counter(case, decimal-leading-zero) / "";
+  flex: none;
+  padding-right: 30px;
+  background: linear-gradient(currentColor, currentColor) right center / 18px 1.5px no-repeat;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.work h3 {
+  margin-bottom: 12px;
+  color: var(--title-ink);
+  font-size: clamp(16px, 1.45vw, 18.5px);
+  line-height: 1.65;
+  letter-spacing: 0.02em;
+}
+.work p {
+  font-size: 13px;
+  line-height: 1.95;
+}
+.work .btn-row {
+  margin-top: auto;
+  padding-top: 22px;
+  gap: 10px 24px;
+}
+.work__link {
+  padding-bottom: 3px;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  color: var(--accent-deep);
+  font-size: 12.5px;
+  transition: background-size 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.work__link:hover {
+  text-decoration: none;
+  background-size: 100% 1px;
+}
+.work__cat,
+.work__link {
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+
+/* ---------- showcase: Ray Kids school ---------- */
+.works__list > .work--feature {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  border-color: #0b1d3a;
+  background:
+    radial-gradient(60% 75% at 82% 40%, rgb(36 144 243 / 0.42), transparent 70%),
+    radial-gradient(40% 50% at 100% 100%, rgb(5 112 254 / 0.3), transparent 70%),
+    linear-gradient(135deg, #071731 0%, #0b2448 55%, #0d3064 100%);
+  color: #fff;
+}
+.works__list > .work--feature:hover {
+  border-color: #0b1d3a;
+  background-color: transparent;
+}
+@media (min-width: 900px) {
+  .works__list > .work--feature {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    grid-template-areas: "body visual" "metric visual";
+    grid-template-rows: 1fr auto;
+    align-items: stretch;
+    gap: 0;
+  }
+}
+.work--feature .work__body {
+  grid-area: body;
+  order: 1;
+  padding: clamp(30px, 4.4vw, 64px) clamp(26px, 4.4vw, 64px) 0;
+}
+.work--feature .work__metric {
+  grid-area: metric;
+  order: 2;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 22px;
+  margin: 30px clamp(26px, 4.4vw, 64px) clamp(30px, 4.4vw, 60px);
+  padding: 26px 0 0;
+  border-bottom: 0;
+  border-top: 1px solid rgb(255 255 255 / 0.16);
+  color: var(--inv-muted);
+}
+.work--feature .work__metric::after {
+  display: none;
+}
+.work--feature .work__big {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(40px, 4.2vw, 59px);
+}
+.work--feature .work__big small {
+  color: #8cc8ff;
+}
+.work--feature .work__cat {
+  color: #8cc8ff;
+}
+.work--feature h3 {
+  margin-bottom: 14px;
+  color: #fff;
+  font-size: clamp(18px, 1.9vw, 24px);
+  line-height: 1.6;
+}
+.work--feature p {
+  max-width: 34em;
+  color: var(--inv-muted);
+}
+.work--feature .btn-row {
+  margin-top: 0;
+  padding-top: 30px;
+  gap: 14px 26px;
+  align-items: center;
+}
+/* first link: a white button like the Products buttons; second: a quiet underlined link */
+.work--feature .work__link {
+  color: #fff;
+  background-size: 100% 1px;
+  background-image: linear-gradient(rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.4));
+}
+.work--feature .work__link:hover {
+  background-image: linear-gradient(#fff, #fff);
+}
+.work--feature .work__link:first-child {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 12px 22px;
+  border-radius: 6px;
+  background: #fff;
+  color: #0b1d3a;
+  transition: background-color 0.3s, color 0.3s;
+}
+.work--feature .work__link:first-child:hover {
+  background: #8cc8ff;
+}
+.work--feature .work__link:focus-visible {
+  outline: 2px solid #8cc8ff;
+  outline-offset: 4px;
+}
+
+/* the two phones */
+.work__visual {
+  grid-area: visual;
+  order: 3;
+  position: relative;
+  margin: 0;
+  min-height: 300px;
+}
+.work__phone {
+  position: absolute;
+  left: 50%;
+  top: 110px;
+  display: block;
+  width: 50%;
+  max-width: 272px;
+  aspect-ratio: 780 / 1500;
+  padding: 7px;
+  border-radius: 34px;
+  background: #050d1c;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16);
+  transform: translateX(-8%);
+}
+.work__phone img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 27px;
+  background: #fffdf6;
+}
+.work__phone--back {
+  top: 168px;
+  transform: translateX(-96%);
+}
+/* the back phone sits a step darker */
+.work__phone--back::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 27px;
+  background: rgb(7 23 49 / 0.2);
+}
+@media (min-width: 900px) {
+  .work__visual {
+    min-height: 480px;
+  }
+}
+@media (max-width: 899px) {
+  .work__visual {
+    height: clamp(260px, 64vw, 380px);
+  }
+  .work__phone {
+    width: clamp(150px, 40vw, 230px);
+    max-width: none;
+    top: 40px;
+  }
+  .work__phone--back {
+    top: 80px;
+  }
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 599px) {
+  .work--feature .btn-row {
+    gap: 14px;
+  }
+  .work--feature .work__link:first-child {
+    flex: 1 1 100%;
+    justify-content: center;
+    text-align: center;
+  }
+}

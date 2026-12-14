@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360">
+  <defs>
+    <linearGradient id="c" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0" stop-color="#bfe0fb" stop-opacity="0"/>
+      <stop offset="0.45" stop-color="#8cc6f4" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#6cb3ee" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8ac6f4" stop-opacity="0.1"/>
+      <stop offset="0.5" stop-color="#4f9fe8" stop-opacity="0.72"/>
+      <stop offset="1" stop-color="#3f93e3" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="s" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.35" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+  <!-- the corner wash -->
+  <path d="M170 -4C300 70 430 130 564 168L564 -4Z" fill="url(#c)"/>
+  <!-- a deeper blue silk band from the top down to the right edge -->
+  <path d="M120 -4C270 92 410 168 564 214L564 300C400 238 250 130 60 -4Z" fill="url(#b)"/>
+  <!-- white edges of the band -->
+  <path d="M120 -4C270 92 410 168 564 214" fill="none" stroke="url(#s)" stroke-width="2.6"/>
+  <path d="M60 -4C250 130 400 238 564 300" fill="none" stroke="url(#s)" stroke-width="1.6"/>
+  <path d="M92 -4C262 112 408 204 564 256" fill="none" stroke="url(#s)" stroke-width="1" stroke-opacity="0.55"/>
+</svg>

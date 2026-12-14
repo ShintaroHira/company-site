@@ -1,0 +1,83 @@
+/* ============ Header button 無料で相談する in the reference style (2026-12-14) ============
+   Matches the header button of the reference site the client chose: a solid bright-cyan button (#00c7f1)
+   with white type and an envelope icon, 6 px corners, a soft blue shadow; on hover it brightens a little and
+   its shadow deepens (no dark wipe). Every 2 s a cyan halo grows 14 px out of the button while it fades,
+   like the reference's pulse. The halo is drawn as an animated outer shadow on ::after (the reference
+   moves eight masked copies of the button under a fading layer; the shadow gives the same picture
+   at a fraction of the drawing work). No halo when the visitor prefers reduced motion. Below 1100 px the
+   button lives in the menu panel: there it takes the reference's larger menu size, and the halo runs only
+   while the menu is open. The magnetic movement stays.
+   Undo: remove the header-cta.css link and the <svg class="btn__icon"> in the header button from index.html. */
+
+.header .nav > .btn {
+  height: 42px;
+  gap: 10px;
+  padding: 0 18px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: #00c7f1;
+  box-shadow: 0 8px 20px -8px rgb(10 122 184 / 0.55);
+  overflow: visible;
+  transition:
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.2s,
+    box-shadow 0.25s;
+}
+/* no dark wipe on hover */
+.header .nav > .btn::before {
+  content: none;
+}
+.header .nav > .btn:hover {
+  color: #fff;
+  filter: brightness(1.08);
+  box-shadow: 0 12px 26px -10px rgb(10 122 184 / 0.6);
+}
+.header .nav > .btn .btn__icon {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+/* the halo */
+.header .nav > .btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+@media (min-width: 1100px) and (prefers-reduced-motion: no-preference) {
+  .header .nav > .btn::after {
+    animation: hl-cta-halo 2s ease-out infinite;
+  }
+}
+@keyframes hl-cta-halo {
+  0% {
+    box-shadow: 0 0 0 0 rgb(0 199 241 / 0.55);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 14px rgb(0 199 241 / 0);
+  }
+}
+
+/* in the menu panel (below 1100 px): the reference's menu button size */
+@media (max-width: 1099px) {
+  .header .nav > .btn {
+    height: 50px;
+    padding: 0 26px;
+    font-size: 15px;
+  }
+}
+@media (max-width: 1099px) and (prefers-reduced-motion: no-preference) {
+  .is-open .header .nav > .btn::after {
+    animation: hl-cta-halo 2s ease-out infinite;
+  }
+}

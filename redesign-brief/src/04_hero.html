@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>Hero — the first view</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap');
+:root{--ink:#111827;--muted:#4b5563;--line:#e5e7eb;--pin:#e6007e;--bad:#c4161c;--soft:#f5f6f8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1600px;background:#fff;color:var(--ink);font-family:'Noto Sans JP',sans-serif;font-size:17px;line-height:1.65;padding:56px 64px 72px}
+.top{display:flex;align-items:center;gap:20px;border-bottom:3px solid var(--ink);padding-bottom:18px;margin-bottom:34px}
+.top .no{background:var(--ink);color:#fff;font:600 24px/1 'IBM Plex Mono',monospace;padding:10px 14px;border-radius:6px}
+.top h1{font-size:40px;font-weight:900;line-height:1.2;letter-spacing:.01em}
+.top .sub{margin-left:auto;color:var(--muted);font-size:15px;text-align:right;line-height:1.5}
+h2{font-size:24px;font-weight:900;margin:6px 0 16px;letter-spacing:.01em}
+h2 small{font-size:15px;font-weight:500;color:var(--muted);margin-left:12px}
+.lead{font-size:18px;color:var(--muted);margin:-14px 0 28px;max-width:1300px}
+.row{display:flex;align-items:flex-start;margin:0 0 34px}
+.fig{position:relative;flex:none}
+.frame{position:relative;width:100%;overflow:hidden;border:1px solid #d1d5db;border-radius:4px;background:#fff}
+.frame img{display:block;width:100%;height:100%}
+.fig .tag{display:inline-block;background:var(--ink);color:#fff;font:600 13px/1 'IBM Plex Mono',monospace;padding:6px 9px;border-radius:4px;margin-bottom:8px;letter-spacing:.02em}
+.cap{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.5}
+.box{position:absolute;border:2px dashed var(--pin);border-radius:3px;z-index:1;pointer-events:none}
+.pin{position:absolute;z-index:2;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:var(--pin);color:#fff;font:700 14px/28px 'IBM Plex Mono',monospace;text-align:center;box-shadow:0 0 0 3px #fff}
+.hl{position:absolute;z-index:3;border:3px solid var(--bad);border-radius:6px}
+.hl span{position:absolute;left:-3px;bottom:calc(100% + 3px);background:var(--bad);color:#fff;font-size:13px;font-weight:700;line-height:1.3;padding:3px 8px;border-radius:4px;white-space:nowrap}
+.hl.below span{bottom:auto;top:calc(100% + 3px)}
+table.legend{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6;margin:4px 0 38px}
+.legend th{text-align:left;font-size:13px;color:var(--muted);font-weight:700;border-bottom:2px solid var(--ink);padding:8px 10px;white-space:nowrap}
+.legend td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
+.legend td.n{width:46px;padding-right:0}
+.legend td.el{width:190px;font-weight:700}
+.legend td:nth-child(3){width:500px}
+.legend td:nth-child(4){width:430px}
+.num{display:inline-block;width:28px;height:28px;border-radius:50%;background:var(--pin);color:#fff;font:700 14px/28px 'IBM Plex Mono',monospace;text-align:center}
+b.bad{color:var(--bad);font-weight:700}
+.cards{display:grid;gap:22px}
+.card{border:1px solid #d1d5db;border-radius:10px;padding:22px 26px;background:#fff}
+.card h3{font-size:19px;font-weight:900;margin-bottom:10px}
+.card ul,.card ol{padding-left:1.3em}
+.card li{margin:4px 0}
+.card.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.card.dark li::marker{color:#f472b6}
+.card.warn{border:2px solid var(--bad)}
+.card.warn h3{color:var(--bad)}
+.card.ask{background:var(--soft)}
+.mono{font-family:'IBM Plex Mono',monospace}
+.sw{display:flex;gap:10px;margin:8px 0 18px}
+.sw div{width:150px;font-size:13px;line-height:1.4}
+.sw i{display:block;height:58px;border-radius:6px;border:1px solid rgba(0,0,0,.12);margin-bottom:6px}
+.sw b{display:block;font-weight:700}
+.sw span{font-family:'IBM Plex Mono',monospace;color:var(--muted)}
+table.plain{width:100%;border-collapse:collapse;font-size:15px}
+.plain th{text-align:left;font-size:13px;color:var(--muted);border-bottom:2px solid var(--ink);padding:7px 10px}
+.plain td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:middle}
+.bar{height:14px;background:#93c5fd;border-radius:3px}
+.bar.big{background:var(--bad)}
+.grid-comp{display:flex;flex-wrap:wrap;gap:26px 34px;align-items:flex-start}.grid-comp .fig .cap{max-width:300px}
+.note{font-size:15px;color:var(--muted)}
+</style></head>
+<body><div class="top"><span class="no">04</span><h1>Hero — the first view</h1><p class="sub">Top of the home page<br>HackLab 0x48lab.com · renewal brief · 2026-12-04</p></div>
+<div class="row" style="gap:40px"><div class="fig" style="width:1090px"><span class="tag">PC · full hero (still)</span><div class="frame" style="height:793px"><img src="img/039-sec-hero.desktop.png" alt=""><i class="box" style="left:102px;top:93px;width:416px;height:37px"></i><b class="pin" style="left:96px;top:87px">1</b><i class="box" style="left:102px;top:136px;width:294px;height:36px"></i><b class="pin" style="left:96px;top:130px">2</b><i class="box" style="left:102px;top:188px;width:886px;height:241px"></i><b class="pin" style="left:96px;top:182px">3</b><i class="box" style="left:102px;top:448px;width:477px;height:117px"></i><b class="pin" style="left:96px;top:442px">4</b><i class="box" style="left:102px;top:590px;width:886px;height:52px"></i><b class="pin" style="left:96px;top:584px">5</b><i class="box" style="left:102px;top:655px;width:477px;height:50px"></i><b class="pin" style="left:96px;top:649px">6</b><i class="box" style="left:677px;top:542px;width:311px;height:194px"></i><b class="pin" style="left:671px;top:536px">7</b><i class="box" style="left:975px;top:742px;width:89px;height:34px"></i><b class="pin" style="left:969px;top:736px">8</b><i class="box" style="left:519px;top:703px;width:51px;height:72px"></i><b class="pin" style="left:513px;top:697px">9</b></div></div><div class="fig" style="width:340px"><span class="tag">Phone · full hero (still)</span><div class="frame" style="height:1114px"><img src="img/040-sec-hero.mobile.png" alt=""><i class="box" style="left:10px;top:108px;width:320px;height:63px"></i><b class="pin" style="left:17px;top:102px">1</b><i class="box" style="left:10px;top:179px;width:264px;height:37px"></i><b class="pin" style="left:17px;top:173px">2</b><i class="box" style="left:10px;top:235px;width:320px;height:100px"></i><b class="pin" style="left:17px;top:229px">3</b><i class="box" style="left:10px;top:359px;width:320px;height:107px"></i><b class="pin" style="left:17px;top:353px">4</b><i class="box" style="left:10px;top:496px;width:320px;height:123px"></i><b class="pin" style="left:17px;top:490px">5</b><i class="box" style="left:10px;top:636px;width:320px;height:114px"></i><b class="pin" style="left:17px;top:630px">6</b><i class="box" style="left:10px;top:791px;width:320px;height:222px"></i><b class="pin" style="left:17px;top:785px">7</b><i class="box" style="left:292px;top:1063px;width:38px;height:38px"></i><b class="pin" style="left:286px;top:1057px">8</b><i class="box" style="left:141px;top:1011px;width:58px;height:82px"></i><b class="pin" style="left:135px;top:1005px">9</b></div></div></div><div class="row" style="gap:40px"><div class="fig" style="width:1090px"><span class="tag">PC · what a visitor sees at 1440 × 900 (video playing, after the opening)</span><div class="frame" style="height:681px"><img src="img/041-firstview.desktop.png" alt=""><i class="hl" style="left:15px;top:630px;width:229px;height:36px"><span>Colour switch on the main button</span></i><i class="hl" style="left:681px;top:547px;width:303px;height:133px"><span>Terminal cut at the fold</span></i><i class="hl" style="left:106px;top:659px;width:469px;height:20px"><span>Product links cut at the fold</span></i></div></div><div class="fig" style="width:340px"><span class="tag">Phone · first screen 390 × 844</span><div class="frame" style="height:736px"><img src="img/042-firstview.mobile.png" alt=""><i class="hl" style="left:17px;top:677px;width:112px;height:42px"><span>Covers a product link</span></i></div></div></div><table class="legend"><tr><th></th><th>Element</th><th>Keep — content and function</th><th>Today — measured</th><th>Please design</th></tr><tr><td class="n"><b class="num">1</b></td><td class="el">News bar</td><td>「お知らせ 12/16〜18「AI &amp; DX カンファレンス by発注ナビ vol.2」に登壇します →」 → event page.</td><td>Pill, 13 px, red label. Time-limited news in the most valuable spot.</td><td>So it can be removed after the event without breaking the layout.</td></tr><tr><td class="n"><b class="num">2</b></td><td class="el">Eyebrow</td><td>「Technology Studio · Tokyo — Since 2010」</td><td>Mono 12px; <b class="bad">10px on phone</b>.</td><td></td></tr><tr><td class="n"><b class="num">3</b></td><td class="el">Main copy</td><td>「丁寧に作り、」「長く守る。」 (h1).</td><td>128px PC / 44px phone; letters appear one by one; 2nd line blue.</td><td>PC and phone.</td></tr><tr><td class="n"><b class="num">4</b></td><td class="el">Lead</td><td>「2010年から、Webシステムやモバイルアプリの開発と保守を続けてきました。いまは生成AIも使いながら、長く安心して使えるシステムをつくっています。」</td><td>19px / 15px grey, wide letter spacing.</td><td></td></tr><tr><td class="n"><b class="num">5</b></td><td class="el">Two buttons</td><td>「無料で相談する →」 → contact · 「頼めることを見る」 → services.</td><td><b class="bad">PC: the colour switch sits on the main button</b> at 1440 × 900.</td><td>Normal and hover.</td></tr><tr><td class="n"><b class="num">6</b></td><td class="el">Product links</td><td>「保育施設の運営システム ほいくのわ →」 · 「生成AIのダイエットアプリ AIダイエットコーチ →」 → each product page.</td><td><b class="bad">PC: cut off by the bottom edge of the first screen; phone: one link under the colour switch.</b></td><td></td></tr><tr><td class="n"><b class="num">7</b></td><td class="el">Terminal</td><td>「hacklab — zsh」 window typing 7 lines in a loop (decoration).</td><td><b class="bad">Half below the fold on PC</b>; on phone it starts at 912 px, below the first screen.</td><td></td></tr><tr><td class="n"><b class="num">8</b></td><td class="el">BG VIDEO button</td><td>Pause / play for the background video. Needed if any background motion stays (accessibility).</td><td>106 × 34 px, bottom right corner.</td><td></td></tr><tr><td class="n"><b class="num">9</b></td><td class="el">SCROLL cue</td><td>Link to the next section.</td><td>Thin line + small label.</td><td></td></tr><tr><td class="n"></td><td class="el">Background</td><td>Video: laptop with code (Mixkit, free licence; 720p / 1080p files + still image). Over it: white wash, mouse-reactive particle network, faint grid.</td><td>The white wash turns the video into a grey blur; the motion is hard to read.</td><td>Background (photo, video or none) and how text stays readable on it.</td></tr><tr><td class="n"></td><td class="el">First screen overall</td><td>Everything above must still be reachable.</td><td>9 separate items compete in one screen; at 1440 × 900 the screen ends mid-way through items 6 and 7.</td><td>The first screen at PC 1440 × 900 and phone 390 × 844 exactly.</td></tr></table></body></html>

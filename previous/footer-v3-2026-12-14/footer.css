@@ -1,0 +1,575 @@
+/* ============ Footer, v3 (2026-12-14) ============
+   Same backgrounds as before (the light sky with silk waves and the Tokyo skyline, the navy band with its light
+   arc), new layout:
+   - a statement row: logo, the Mincho line 「丁寧に作り、長く守る。」 and the short description on the left, a
+     wide contact panel on the right;
+   - the four link columns across the full width under a hairline, each headed by an EN label and a Mincho title;
+   - the navy band as the company's signature: name and address, a round PAGE TOP and the copyright.
+   The trademark notice was removed at the client's request.
+   Moving network (js/footer-net.js): dots and slowly turning wireframe cubes drawn on one canvas over both
+   backgrounds, blue on the sky and white on the navy band; it runs only while the footer is on screen and stays
+   still for visitors who ask for less motion. Loaded last.
+   Undo: previous/footer-v2-2026-12-14/ (the v2 CSS and markup). */
+
+body .footer.ft {
+  --ft-top: #eaf5fd;
+  --ft-ink: #0c1f47;
+  --ft-text: #13264a;
+  --ft-sub: #2a3b5e;
+  --ft-blue: #0f62c4;
+  --ft-line: #c9dcf0;
+  --ft-pad: clamp(20px, 6.5vw, 128px);
+  position: relative;
+  isolation: isolate;
+  padding: 0;
+  background: none;
+  color: var(--ft-text);
+  overflow: hidden;
+}
+
+/* the arch from Contact, in the footer's top colour */
+body .contact {
+  --sg-next: var(--ft-top-arch, #eaf5fd);
+}
+
+/* the moving network, over both backgrounds and under the content */
+.ft__net {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* =============================== the light upper part =============================== */
+.ft__top {
+  position: relative;
+  padding: clamp(64px, 6vw, 116px) 0 clamp(120px, 10vw, 200px);
+  background:
+    radial-gradient(ellipse 40% 55% at 30% 62%, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0) 70%),
+    linear-gradient(180deg, var(--ft-top) 0%, #f2f9fe 34%, #eff7fe 62%, #d9edfc 100%);
+}
+/* the decorations; their upper edge fades in under the arch so no wave is cut by the join */
+.ft__sky {
+  --ft-haze:
+    radial-gradient(ellipse 34% 46% at 36% 0%, rgb(190 226 252 / 0.95), rgb(190 226 252 / 0) 72%),
+    radial-gradient(ellipse 30% 40% at 68% 6%, rgb(206 234 253 / 0.8), rgb(206 234 253 / 0) 72%);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    url("../assets/footer/waves-tl.svg") left top / clamp(380px, 42vw, 860px) auto no-repeat,
+    url("../assets/footer/waves-tr.svg") right top / clamp(240px, 22vw, 480px) auto no-repeat,
+    url("../assets/footer/skyline.webp") right bottom / clamp(560px, 52vw, 1100px) auto no-repeat,
+    url("../assets/footer/waves-bl.svg") left bottom / 78vw clamp(110px, 11vw, 230px) no-repeat,
+    var(--ft-haze);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 40px);
+  mask-image: linear-gradient(180deg, transparent 0, #000 40px);
+}
+
+.ft__inner,
+.ft__bar-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: calc(1680px + 2 * var(--ft-pad));
+  margin-inline: auto;
+  padding-inline: var(--ft-pad);
+}
+
+/* ---------- statement row ---------- */
+.ft__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(460px, 37vw, 660px);
+  align-items: end;
+  column-gap: clamp(32px, 4vw, 80px);
+}
+body .footer.ft .ft__logo {
+  display: inline-flex;
+  --logo-ink: var(--ft-ink);
+}
+body .footer.ft .ft__logo .brand__logo {
+  height: clamp(36px, 2.4vw, 46px);
+}
+/* (the site-wide gothic rule in typography.css is !important, so the Mincho lines need the same and a
+   stronger selector) */
+body .footer.ft .ft__tagline {
+  margin: clamp(22px, 1.8vw, 34px) 0 0;
+  font-family: "Shippori Mincho B1", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif !important;
+  font-weight: 800;
+  font-size: clamp(34px, 3.5vw, 66px);
+  line-height: 1.24;
+  letter-spacing: 0.04em;
+  color: var(--ft-ink);
+}
+.ft__tb {
+  display: none;
+}
+.ft__lead {
+  position: relative;
+  margin: clamp(16px, 1.3vw, 24px) 0 0;
+  padding-left: clamp(16px, 1.2vw, 22px);
+  font-size: clamp(13.5px, 1vw, 17px);
+  line-height: 1.85;
+  letter-spacing: 0.02em;
+  color: var(--ft-sub);
+}
+.ft__lead::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  bottom: 0.45em;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #2a9af2, #0d5fc4);
+}
+
+/* ---------- contact panel ---------- */
+.ft__cta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 20px;
+  padding: clamp(22px, 1.9vw, 34px) clamp(22px, 2vw, 40px);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse 70% 120% at 0% 0%, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0) 70%),
+    linear-gradient(135deg, rgb(255 255 255 / 0.86), rgb(240 248 255 / 0.66));
+  box-shadow:
+    0 0 0 1px rgb(178 213 246 / 0.75),
+    inset 0 1px 0 #fff,
+    0 28px 50px -30px rgb(14 72 148 / 0.42);
+}
+.ft__cta-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: clamp(12px, 0.8vw, 14px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ft-blue);
+}
+.ft__cta-kicker::before {
+  content: "";
+  width: 22px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+}
+body .footer.ft .ft__cta-title {
+  display: flex;
+  align-items: center;
+  gap: 0.36em;
+  margin: 8px 0 0;
+  font-family: "Shippori Mincho B1", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif !important;
+  font-weight: 800;
+  font-size: clamp(24px, 1.9vw, 36px);
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: var(--ft-ink);
+}
+.ft__plane {
+  flex: none;
+  width: 1.12em;
+  height: 1.12em;
+  fill: none;
+  stroke: var(--ft-blue);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.ft__cta-note {
+  margin: 8px 0 0;
+  font-size: clamp(13px, 0.85vw, 15px);
+  letter-spacing: 0.04em;
+  color: var(--ft-sub);
+}
+.ft__cta-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  height: clamp(52px, 3.3vw, 62px);
+  padding: 0 8px 0 clamp(20px, 1.4vw, 26px);
+  border-radius: 999px;
+  background: linear-gradient(100deg, #1373d5 0%, #0b63ca 45%, #063f9e 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    0 14px 26px -14px rgb(8 74 170 / 0.75);
+  color: #fff;
+  font-size: clamp(14px, 1vw, 17px);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.ft__cta-btn i {
+  display: grid;
+  place-items: center;
+  width: clamp(36px, 2.4vw, 46px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ft-blue);
+}
+.ft__cta-btn svg {
+  width: 52%;
+  height: 52%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s;
+}
+.ft__cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    0 18px 30px -14px rgb(8 74 170 / 0.85);
+}
+.ft__cta-btn:hover svg {
+  transform: translateX(2px);
+}
+
+/* ---------- link columns ---------- */
+.ft__nav {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: clamp(24px, 3vw, 64px);
+  margin-top: clamp(56px, 5vw, 96px);
+  padding-top: clamp(32px, 2.6vw, 48px);
+  border-top: 1px solid var(--ft-line);
+}
+.ft__nav::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: clamp(56px, 4.5vw, 88px);
+  height: 2px;
+  background: linear-gradient(90deg, #2a9af2, #0d5fc4);
+}
+.ft__head {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 clamp(16px, 1.3vw, 24px);
+}
+.ft__head small {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: clamp(12px, 0.72vw, 13.5px);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--ft-blue);
+}
+.ft__head small::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #36b0f6, #0b5fc6);
+}
+body .footer.ft .ft__head b {
+  margin-top: 6px;
+  font-family: "Shippori Mincho B1", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif !important;
+  font-weight: 800;
+  font-size: clamp(18px, 1.3vw, 24px);
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  color: var(--ft-ink);
+}
+.ft__col ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ft__col li + li {
+  margin-top: clamp(8px, 0.7vw, 13px);
+}
+.ft__col a {
+  display: inline;
+  padding-bottom: 2px;
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  font-size: clamp(14px, 0.95vw, 16.5px);
+  font-weight: 500;
+  line-height: 1.75;
+  letter-spacing: 0.03em;
+  color: var(--ft-text);
+  transition: color 0.25s, background-size 0.35s ease;
+}
+.ft__col a:hover {
+  color: var(--ft-blue);
+  background-size: 100% 1px;
+}
+
+/* =============================== the navy band =============================== */
+.ft__bar {
+  position: relative;
+  background:
+    url("../assets/footer/bar-arc.svg") right bottom / 62% 52% no-repeat,
+    radial-gradient(ellipse 50% 140% at 100% 0%, rgb(30 104 186 / 0.55), rgb(30 104 186 / 0) 70%),
+    linear-gradient(90deg, #03336b 0%, #043b78 50%, #08427f 100%);
+  color: #fff;
+}
+.ft__bar-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "sign top"
+    "copy copy";
+  align-items: center;
+  column-gap: 32px;
+  padding-top: clamp(40px, 3.4vw, 64px);
+  padding-bottom: clamp(24px, 1.8vw, 34px);
+}
+.ft__sign {
+  grid-area: sign;
+}
+.ft__company {
+  margin: 0;
+  font-size: clamp(15px, 1.05vw, 19px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+.ft__addr {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 10px 0 0;
+  font-size: clamp(13px, 0.85vw, 15px);
+  line-height: 1.7;
+  letter-spacing: 0.03em;
+  color: rgb(255 255 255 / 0.84);
+}
+.ft__pin {
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  margin-top: 0.27em;
+  fill: #6cbcf7;
+}
+.ft__pin circle {
+  fill: #043b78;
+}
+.ft__ab {
+  display: none;
+}
+/* when a phone is too narrow for a line, break between phrases, never inside a word or a number */
+.ft__lead {
+  word-break: auto-phrase;
+}
+.ft__nw {
+  white-space: nowrap;
+}
+.ft__pagetop {
+  grid-area: top;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  color: #fff;
+  font-size: clamp(12px, 0.75vw, 13.5px);
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  white-space: nowrap;
+}
+.ft__pagetop i {
+  display: grid;
+  place-items: center;
+  width: clamp(50px, 3.3vw, 60px);
+  aspect-ratio: 1;
+  border: 1px solid rgb(255 255 255 / 0.6);
+  border-radius: 50%;
+  transition: background-color 0.3s, border-color 0.3s, color 0.3s;
+}
+.ft__pagetop svg {
+  width: 40%;
+  height: 40%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s;
+}
+.ft__pagetop:hover i {
+  border-color: #fff;
+  background-color: #fff;
+  color: #043b78;
+}
+.ft__pagetop:hover svg {
+  transform: translateY(-2px);
+}
+.ft__copy {
+  grid-area: copy;
+  display: block;
+  margin-top: clamp(28px, 2.4vw, 44px);
+  padding-top: clamp(20px, 1.6vw, 28px);
+  border-top: 1px solid rgb(255 255 255 / 0.16);
+  font-size: clamp(12px, 0.78vw, 13.5px);
+  letter-spacing: 0.06em;
+  color: rgb(255 255 255 / 0.8);
+  text-wrap: balance;
+}
+
+/* the social icons, left of PAGE TOP (hidden until the company's URLs are added in index.html) */
+.ft__bar-inner:has(.ft__social:not([hidden])) {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas:
+    "sign social top"
+    "copy copy   copy";
+}
+.ft__social {
+  grid-area: social;
+  display: flex;
+  gap: 8px;
+  margin: 0 clamp(8px, 1.4vw, 28px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ft__social a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: #fff;
+  transition: opacity 0.25s;
+}
+.ft__social a:hover {
+  opacity: 0.75;
+}
+.ft__social svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+/* =============================== smaller screens =============================== */
+/* up to 1099: the contact panel under the statement */
+@media (max-width: 1099px) {
+  .ft__intro {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 40px;
+  }
+  .ft__cta {
+    max-width: 640px;
+  }
+}
+
+/* up to 899: the links two by two; the address on two lines */
+@media (max-width: 899px) {
+  .ft__nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 40px;
+  }
+  .ft__top {
+    padding-bottom: clamp(150px, 30vw, 230px);
+  }
+  .ft__sky {
+    background:
+      url("../assets/footer/waves-tl.svg") left top / clamp(320px, 70vw, 560px) auto no-repeat,
+      url("../assets/footer/waves-tr.svg") right top / clamp(200px, 42vw, 380px) auto no-repeat,
+      url("../assets/footer/skyline.webp") right bottom / max(150vw, 600px) auto no-repeat,
+      url("../assets/footer/waves-bl.svg") left bottom / 120vw clamp(80px, 18vw, 150px) no-repeat,
+      var(--ft-haze);
+  }
+  .ft__ab {
+    display: inline;
+  }
+  .ft__bar-inner {
+    align-items: start;
+  }
+}
+
+/* phones: the line in two, the panel stacked, the band simpler */
+@media (max-width: 599px) {
+  .ft__tb {
+    display: inline;
+  }
+  body .footer.ft .ft__tagline {
+    font-size: clamp(34px, 10.4vw, 44px);
+  }
+  .ft__cta {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 20px;
+    padding: 24px 22px;
+  }
+  .ft__cta-btn {
+    justify-content: space-between;
+  }
+  .ft__nav {
+    column-gap: 16px;
+  }
+  .ft__head small {
+    letter-spacing: 0.18em;
+  }
+  .ft__col a {
+    letter-spacing: 0;
+  }
+  .ft__bar {
+    background:
+      radial-gradient(ellipse 80% 70% at 100% 0%, rgb(30 104 186 / 0.5), rgb(30 104 186 / 0) 70%),
+      linear-gradient(160deg, #03336b 0%, #043b78 55%, #08427f 100%);
+  }
+  /* name and PAGE TOP on one row, the address across the full width under them */
+  .ft__bar-inner {
+    grid-template-areas:
+      "co   top"
+      "addr addr"
+      "copy copy";
+    align-items: center;
+    column-gap: 16px;
+  }
+  .ft__sign {
+    display: contents;
+  }
+  .ft__company {
+    grid-area: co;
+  }
+  .ft__addr {
+    grid-area: addr;
+    margin-top: 14px;
+  }
+  .ft__pagetop {
+    gap: 0;
+  }
+  /* the round button alone; its label stays for screen readers */
+  .ft__pagetop span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* the narrowest phones: the right column as wide as its longest link, so no link breaks inside a word */
+@media (max-width: 374px) {
+  .ft__nav {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    column-gap: 12px;
+  }
+  .ft__col a {
+    font-size: 13px;
+  }
+  /* the lead's blue bar hangs in the margin so its first line fits */
+  .ft__lead {
+    padding-left: 0;
+    font-size: 13px;
+    letter-spacing: 0;
+    font-feature-settings: "palt";
+  }
+  .ft__lead::before {
+    left: -11px;
+  }
+}

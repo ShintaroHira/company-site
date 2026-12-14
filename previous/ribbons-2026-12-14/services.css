@@ -1,0 +1,398 @@
+/* ============ Development & Support (開発も、保守も、頼めます。) — the client's own design, 2026-12-14 ============
+   Built from the client's mock-up: a pale sky ground with soft ribbons, a spaced-out label, the title with
+   頼めます。 in blue, a short blue rule, and five white cards. Each card has:
+   - SERVICE 01 in italics at the top left, with a pale blue wave in the top right corner;
+   - an illustrated icon in the middle;
+   - the title and the text;
+   - the 対応範囲 bar and a rounded button with an arrow.
+   03, the urgent service, is drawn in orange: border, wave, 緊急 badge, shield icon, bar and its two buttons.
+   The texts, links and the order of the cards are the section's own. The icons are new drawings of each service
+   (laptop, layers, shield, servers, cloud) in place of the old line icons. They are decorative (aria-hidden).
+   Sizes from 1200 px are the mock-up's pixels at a 1920 px window, scaled with the window (--svd), with floors
+   for text. 900–1199 px: 3 + 2 cards; 600–899 px: 2 + 2 + 1; below 600 px one column (as before).
+   Loaded last, so it wins over style.css, typography.css and layout-scale.css.
+   Undo: remove the services.css link from index.html and put back the <svg> block and the four button arrows
+   from README (section "Development & Support in the client's own design"). */
+
+/* ---------- ground: pale sky with soft ribbons; the top and bottom edges stay #e6f1f8 to meet the neighbours,
+   and the ribbons fade out towards both edges ---------- */
+.services.section {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 820'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23cde3fa' stop-opacity='0'/%3E%3Cstop offset='.4' stop-color='%23cde3fa'/%3E%3Cstop offset='1' stop-color='%23cde3fa' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='1' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23d3e7fb'/%3E%3Cstop offset='1' stop-color='%23d3e7fb' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='v' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23000'/%3E%3Cstop offset='.16' stop-color='%23fff'/%3E%3C/linearGradient%3E%3Cmask id='m'%3E%3Crect width='1920' height='820' fill='url(%23v)'/%3E%3C/mask%3E%3C/defs%3E%3Cg mask='url(%23m)'%3E%3Cpath d='M0 0H520C360 80 180 190 0 320Z' fill='url(%23a)' opacity='.8'/%3E%3Cpath d='M0 360C220 210 460 80 700 0h80C520 90 260 240 0 460Z' fill='%23fff' opacity='.7'/%3E%3Cpath d='M0 520C280 320 580 120 900 0h28C600 130 300 330 0 548Z' fill='%23fff' opacity='.45'/%3E%3Cpath d='M1920 60C1800 180 1620 290 1380 360c250-40 430-140 540-230Z' fill='url(%23b)' opacity='.75'/%3E%3Cpath d='M1920 190C1780 310 1590 410 1350 470c260-40 450-130 570-230Z' fill='%23fff' opacity='.7'/%3E%3C/g%3E%3C/svg%3E") top center / 100% auto no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1100 300'%3E%3Cdefs%3E%3ClinearGradient id='c' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23a6d6fc' stop-opacity='0'/%3E%3Cstop offset='.6' stop-color='%23a6d6fc' stop-opacity='.75'/%3E%3Cstop offset='1' stop-color='%238ccbfc'/%3E%3C/linearGradient%3E%3ClinearGradient id='v' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='.62' stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%23000'/%3E%3C/linearGradient%3E%3Cmask id='m'%3E%3Crect width='1100' height='300' fill='url(%23v)'/%3E%3C/mask%3E%3C/defs%3E%3Cg mask='url(%23m)'%3E%3Cpath d='M1100 40C900 170 620 250 300 300H1100Z' fill='url(%23c)'/%3E%3Cpath d='M1100 110C900 220 680 272 420 300h70C720 272 920 212 1100 140Z' fill='%23fff' opacity='.7'/%3E%3Cpath d='M1100 0C980 90 820 160 640 210c200-40 340-110 460-180Z' fill='%23fff' opacity='.45'/%3E%3C/g%3E%3C/svg%3E") right bottom / min(58%, 1100px) auto no-repeat,
+    radial-gradient(60% 400px at 50% 430px, rgb(255 255 255 / 0.8), rgb(255 255 255 / 0)),
+    linear-gradient(180deg, var(--sg-sky-2) 0, #edf4fc 150px, #f4f8fd 42%, #eff5fc 84%, var(--sg-sky-2) 100%);
+}
+
+/* ---------- heading (as in Strengths, with the blue accent kept) ---------- */
+.services .section-label {
+  gap: 20px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  word-spacing: 0;
+  color: #1b62b8;
+}
+.services .section-label::before,
+.services .section-label::after {
+  width: 50px;
+  height: 1px;
+}
+.services .section-label::after {
+  margin-left: -0.26em;
+}
+.services .title-rule {
+  width: 80px;
+  height: 4px;
+  border-radius: 2px;
+  background: #1e6fd0;
+}
+.services .section-desc {
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  word-break: auto-phrase;
+  text-wrap: balance;
+  color: #3d4a5c;
+}
+
+/* ---------- the row ---------- */
+.services .container {
+  --svd: 0.8px;
+}
+@media (min-width: 1200px) {
+  .services .container {
+    --svd: calc(100cqw / 1920);
+    width: calc(1774 * var(--svd));
+  }
+  .services .section-head {
+    margin-bottom: calc(46 * var(--svd));
+  }
+  .svc {
+    column-gap: calc(21 * var(--svd));
+  }
+}
+/* the heading from 1200 px, at the mock-up's proportions: a smaller, lighter label, a longer rule, tighter gaps
+   and a larger description (the title keeps the size every section shares) */
+@media (min-width: 1200px) {
+  .services .section-label {
+    gap: calc(24 * var(--svd));
+    font-size: max(16px, calc(23 * var(--svd)));
+    line-height: 1.4;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+  }
+  .services .section-label::before,
+  .services .section-label::after {
+    width: calc(64 * var(--svd));
+  }
+  .services .section-label::after {
+    margin-left: -0.12em;
+  }
+  .services .section-title {
+    margin-top: calc(26 * var(--svd));
+  }
+  .services .title-rule {
+    width: calc(100 * var(--svd));
+    margin-top: calc(18 * var(--svd));
+  }
+  .services .section-desc {
+    margin-top: calc(24 * var(--svd));
+    font-size: max(14px, calc(18 * var(--svd)));
+    letter-spacing: 0.14em;
+    color: #2f3b4e;
+  }
+}
+@media (min-width: 1200px) and (max-height: 700px) {
+  .services .section-head {
+    margin-bottom: calc(30 * var(--svd));
+  }
+}
+
+/* ---------- card ---------- */
+.svc {
+  --svc-blue: #1a62d6;
+  --svc-orange: #c7480d;
+}
+.svc__card {
+  padding: calc(20 * var(--svd)) calc(22 * var(--svd)) calc(24 * var(--svd));
+  border: 1px solid rgb(255 255 255 / 0.95);
+  border-radius: max(12px, calc(16 * var(--svd)));
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 150'%3E%3Cdefs%3E%3CradialGradient id='g' cx='220' cy='0' r='250' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%238cc8fd'/%3E%3Cstop offset='.45' stop-color='%23b9dcfe'/%3E%3Cstop offset='1' stop-color='%23dcedfe' stop-opacity='.35'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M70 0C58 44 34 90 2 128C80 122 156 100 220 66V0Z' fill='url(%23g)'/%3E%3Cpath d='M18 126C96 112 166 84 220 46v10C164 94 96 118 18 126Z' fill='%23fff' opacity='.38'/%3E%3C/svg%3E") right top / 65% auto no-repeat,
+    linear-gradient(180deg, #fff 0, #fbfcfe 100%);
+  box-shadow: 0 14px 32px -16px rgb(34 78 140 / 0.28), 0 1px 2px rgb(34 78 140 / 0.06);
+}
+@media (hover: hover) {
+  .svc__card:not(.svc__card--alert):hover {
+    box-shadow: 0 0 0 1px rgb(26 98 214 / 0.35), 0 14px 32px -16px rgb(34 78 140 / 0.28);
+  }
+}
+.svc__card:not(.svc__card--alert):has(.svc__btn:focus-visible) {
+  outline-color: var(--svc-blue);
+}
+
+/* row 1: SERVICE 01 and the icon */
+.svc__head {
+  display: block;
+  min-height: 0;
+  margin: 0;
+  padding: 0 0 calc(16 * var(--svd));
+  background: none;
+  color: var(--svc-blue);
+}
+.svc__no {
+  gap: calc(10 * var(--svd));
+  font-size: max(18px, calc(26 * var(--svd)));
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+}
+.svc__no span {
+  font-size: max(10px, calc(14 * var(--svd)));
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  opacity: 1;
+}
+.svc__icon {
+  display: block;
+  width: max(92px, calc(136 * var(--svd)));
+  height: max(69px, calc(102 * var(--svd)));
+  margin: calc(4 * var(--svd)) auto 0;
+  fill: none;
+  stroke: none;
+}
+
+/* row 2: title + text */
+.svc__title {
+  font-size: max(15px, calc(22 * var(--svd)));
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  color: var(--title-ink);
+}
+.svc__text {
+  margin-top: calc(11 * var(--svd));
+  font-size: max(13px, calc(15 * var(--svd)));
+  line-height: 1.65;
+  letter-spacing: 0.03em;
+  word-break: auto-phrase;
+  color: #333f50;
+}
+
+/* 「PHP2Shell」や、 stays on one line, so no line of 03's text starts with や、 */
+.svc__nb {
+  white-space: nowrap;
+}
+
+/* row 3: the 対応範囲 bar and the button, held to the card's bottom */
+.svc__foot {
+  margin-top: calc(20 * var(--svd));
+}
+.svc__tags {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--svd));
+  padding: calc(6 * var(--svd)) calc(8 * var(--svd)) calc(6 * var(--svd)) calc(7 * var(--svd));
+  border-radius: max(6px, calc(7 * var(--svd)));
+  background: #edf4fd;
+  font-size: max(12px, calc(14 * var(--svd)));
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: #1d2b44;
+}
+.svc__tags-label {
+  flex: none;
+  margin: 0;
+  padding: calc(2 * var(--svd)) calc(8 * var(--svd)) calc(3 * var(--svd));
+  border: 0;
+  border-radius: 4px;
+  background: #d9e8fb;
+  font-size: max(11.5px, calc(13.5 * var(--svd)));
+  line-height: 1.5;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #1558c4;
+}
+.svc__tags-list {
+  min-width: 0;
+}
+.svc__actions {
+  margin-top: calc(26 * var(--svd));
+}
+.svc__btn {
+  min-height: max(38px, calc(45 * var(--svd)));
+  padding: 0 calc(18 * var(--svd));
+  border: 1.5px solid var(--svc-blue);
+  border-radius: max(10px, calc(12 * var(--svd)));
+  font-size: max(13.5px, calc(18 * var(--svd)));
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--svc-blue);
+}
+/* one link: the label centred, a long arrow at the right */
+.svc__card:not(.svc__card--alert) .svc__btn {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 8px;
+}
+.svc__card:not(.svc__card--alert) .svc__btn::before {
+  content: "";
+}
+.svc__card:not(.svc__card--alert) .svc__btn svg {
+  justify-self: end;
+  width: max(16px, calc(21 * var(--svd)));
+  height: max(16px, calc(21 * var(--svd)));
+  stroke-width: 1.5;
+}
+.svc__card:not(.svc__card--alert):has(.svc__btn:focus-visible) .svc__btn {
+  background: var(--svc-blue);
+}
+@media (hover: hover) {
+  .svc__card:not(.svc__card--alert):hover .svc__btn {
+    background: var(--svc-blue);
+  }
+}
+
+/* 1200–1599 px: the cards are narrower, so the 対応範囲 label sits in the line and the list runs on after it
+   (as in 03 of the mock-up) instead of in its own column, and the text breaks between any two characters */
+@media (min-width: 1200px) and (max-width: 1599px) {
+  .svc__tags {
+    display: block;
+  }
+  .svc__tags-label {
+    display: inline-block;
+    margin-right: calc(9 * var(--svd));
+  }
+  /* phrase breaks leave ragged lines in columns this narrow; balanced lines leave no lone 「ます。」 */
+  .svc__text {
+    word-break: normal;
+    text-wrap: balance;
+  }
+}
+
+/* ---------- 03: the urgent service, in orange ---------- */
+.svc__card--alert {
+  border: 1.5px solid #f6b28c;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 150'%3E%3Cdefs%3E%3CradialGradient id='g' cx='220' cy='0' r='250' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%23ffc8a6'/%3E%3Cstop offset='.45' stop-color='%23ffdcc6'/%3E%3Cstop offset='1' stop-color='%23fff0e6' stop-opacity='.35'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M70 0C58 44 34 90 2 128C80 122 156 100 220 66V0Z' fill='url(%23g)'/%3E%3Cpath d='M18 126C96 112 166 84 220 46v10C164 94 96 118 18 126Z' fill='%23fff' opacity='.38'/%3E%3C/svg%3E") right top / 65% auto no-repeat,
+    linear-gradient(180deg, #fff 0, #fff 38%, #fff3ea 100%);
+  box-shadow: 0 14px 32px -16px rgb(214 98 34 / 0.3), 0 1px 2px rgb(214 98 34 / 0.08);
+}
+.svc__card--alert .svc__head {
+  background: none;
+  color: #b4501a;
+}
+.svc__card--alert .svc__no::after {
+  margin-left: calc(4 * var(--svd));
+  padding: 0.22em 0.85em 0.28em;
+  border-radius: 999px;
+  background: var(--svc-orange);
+  font-size: max(11px, calc(14 * var(--svd)));
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  color: #fff;
+}
+.svc__card--alert .svc__tags {
+  background: #fdeee3;
+}
+.svc__card--alert .svc__tags-label {
+  border: 0;
+  background: #fcdcc7;
+  color: #a63f0a;
+}
+.svc__card--alert .svc__actions {
+  gap: calc(6 * var(--svd));
+  margin-top: calc(10 * var(--svd));
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+}
+.svc__card--alert .svc__btn {
+  min-height: max(36px, calc(42 * var(--svd)));
+  border: 1.5px solid #f2a47a;
+  border-radius: max(9px, calc(10 * var(--svd)));
+  background: #fff;
+  letter-spacing: 0.06em;
+  color: var(--svc-orange);
+}
+.svc__card--alert .svc__btn + .svc__btn {
+  border-top: 1.5px solid #f2a47a;
+}
+.svc__card--alert .svc__btn svg {
+  width: max(13px, calc(16 * var(--svd)));
+  height: max(13px, calc(16 * var(--svd)));
+  stroke-width: 1.7;
+}
+.svc__card--alert .svc__btn:focus-visible {
+  outline: 2px solid var(--svc-orange);
+  outline-offset: 2px;
+  border-color: var(--svc-orange);
+  background: var(--svc-orange);
+  color: #fff;
+}
+@media (hover: hover) {
+  .svc__card--alert .svc__btn:hover {
+    border-color: var(--svc-orange);
+    background: var(--svc-orange);
+    color: #fff;
+  }
+}
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1199px) {
+  .services .section-head {
+    margin-bottom: 36px;
+  }
+}
+@media (min-width: 600px) and (max-width: 899px) {
+  .services .container {
+    --svd: 0.86px;
+  }
+}
+@media (max-width: 599px) {
+  .services .container {
+    --svd: 0.9px;
+  }
+  .services .section-label {
+    gap: 14px;
+    letter-spacing: 0.2em;
+  }
+  .services .section-label::before,
+  .services .section-label::after {
+    width: 32px;
+  }
+  .services .section-label::after {
+    margin-left: -0.2em;
+  }
+  .services .section-desc {
+    font-size: 13.5px;
+    letter-spacing: 0.05em;
+  }
+  .services .section-head {
+    margin-bottom: 28px;
+  }
+  .svc__card {
+    padding: 18px 20px 20px;
+  }
+  .svc__head {
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+}
+/* small phones: tighter tracking and shorter rules keep the label on one line */
+@media (max-width: 420px) {
+  .services .section-label {
+    gap: 10px;
+    letter-spacing: 0.1em;
+  }
+  .services .section-label::before,
+  .services .section-label::after {
+    width: 20px;
+  }
+  .services .section-label::after {
+    margin-left: -0.1em;
+  }
+}
