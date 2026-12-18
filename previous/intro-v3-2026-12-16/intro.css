@@ -1,0 +1,248 @@
+/* ============ Opening, v3 (2026-12-16) ============
+   The logo is built from glass fragments that fly in on a swirl (js/intro.js draws them on a canvas); this
+   file sets the stage around it, in the light, quiet look of the reference (intloop.com):
+   - a pale grey-blue ground in place of the blue glow, sun bloom, ripples, sparks and halo (removed from the
+     markup); the iris that opens onto the page is kept;
+   - the logo exactly in the middle of the screen, larger than before (560 px wide on desktop, was 468);
+   - the SVG logo stays hidden while the pieces fly and is shown when they have all landed (.is-formed), so
+     the mark ends up as crisp vector art; its own draw-in animation is off, the light sweep is kept;
+   - under it, the caption: the tagline in Mincho between two fine rules that draw outwards, its characters
+     rising into place one by one, and a small English line (the hero's own "Technology Studio · Tokyo —
+     Since 2010");
+   - on exit, the logo's pieces fly off and the caption simply fades (no blur: lighter without a GPU).
+   Undo: previous/intro-v2-2026-12-16/ (the first version of this opening) or previous/intro-2026-12-16/
+   (before it); see README. */
+
+.loader__bg {
+  background:
+    radial-gradient(60% 55% at 50% 50%, rgb(255 255 255 / 0.75), rgb(255 255 255 / 0) 70%),
+    linear-gradient(100deg, #f7f9fb 0%, #eef3f8 50%, #e3ebf4 100%);
+}
+
+/* While the stage covers the screen, the page under it is not drawn: without a GPU the browser otherwise
+   repaints the whole page on every frame of the pieces (measured at 1440 px: about 30 → 60 frames a second).
+   It only changes visibility, not layout; the page shows again the moment the iris starts to open (main.js
+   removes .is-loading as it adds .is-done). The iris mask, too, is only needed from then on. */
+.js body.is-loading > :not(.loader) {
+  visibility: hidden;
+}
+.loader:not(.is-done) .loader__bg {
+  -webkit-mask: none;
+  mask: none;
+}
+
+.loader__shards {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  pointer-events: none;
+}
+
+/* the logo in the exact middle; the caption hangs under it */
+.loader__inner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: block;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.6s ease;
+}
+.loader .loader__logo {
+  width: min(560px, 78vw);
+}
+
+/* ---------- the caption ---------- */
+.loader__caption {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + clamp(22px, 3vw, 40px));
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 1vw, 14px);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* the tagline: Shippori Mincho B1 (the section titles' font), deep navy, with proportional punctuation so 、 and
+   。 sit tight; the characters rise out of a mask, so the line is clipped just outside its glyphs */
+/* (the site-wide font rule in typography.css sets Noto Sans JP on every element with !important, so the fonts
+   here are set on the inner spans too, with !important and a stronger selector) */
+.loader .loader__tagline,
+.loader .loader__tagline .char {
+  font-family: "Shippori Mincho B1", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif !important;
+}
+.loader .loader__kicker,
+.loader .loader__kicker span {
+  font-family: "Montserrat", "Noto Sans JP", sans-serif !important;
+}
+.loader .loader__tagline {
+  position: static;
+  translate: none;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0.18em 0;
+  overflow: clip;
+  font-weight: 500;
+  font-size: clamp(17px, 1.85vw, 26px);
+  line-height: 1.3;
+  letter-spacing: 0.3em;
+  font-feature-settings: "palt" 1;
+  color: var(--text);
+}
+.loader .loader__tagline .char {
+  display: inline-block;
+  opacity: 0;
+  filter: none;
+  transform: translateY(115%);
+  animation: hl-rise calc(0.95s * var(--t)) cubic-bezier(0.19, 1, 0.22, 1) forwards;
+  animation-delay: calc(var(--lead, 0s) + (2.45s + var(--i) * 0.055s) * var(--t));
+}
+/* no spacing after the last character, so the rule on the right sits as close as the one on the left */
+.loader .loader__tagline .char:last-child {
+  letter-spacing: 0;
+}
+/* two fine rules that draw outwards from the text */
+.loader .loader__tagline::before,
+.loader .loader__tagline::after {
+  content: "";
+  flex: none;
+  width: clamp(22px, 4.6vw, 68px);
+  height: 1px;
+  background: linear-gradient(90deg, rgb(var(--accent-rgb) / 0), rgb(var(--accent-rgb) / 0.85));
+  transform: scaleX(0);
+  transform-origin: right center;
+  animation: hl-rule calc(1.1s * var(--t)) cubic-bezier(0.19, 1, 0.22, 1) forwards;
+  animation-delay: calc(var(--lead, 0s) + 2.35s * var(--t));
+}
+.loader .loader__tagline::before {
+  margin-right: clamp(12px, 1.5vw, 22px);
+}
+.loader .loader__tagline::after {
+  margin-left: clamp(12px, 1.5vw, 22px);
+  background: linear-gradient(270deg, rgb(var(--accent-rgb) / 0), rgb(var(--accent-rgb) / 0.85));
+  transform-origin: left center;
+}
+
+/* the English line: small capitals in Montserrat, the brand's deep blue; the spacing after the last letter is
+   balanced by the same padding before the first */
+.loader .loader__kicker {
+  margin: 0;
+  padding-left: 0.3em;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgb(10 98 196 / 0.8);
+  opacity: 0;
+  transform: translateY(6px);
+  animation: hl-fade-up calc(0.9s * var(--t)) cubic-bezier(0.19, 1, 0.22, 1) forwards;
+  animation-delay: calc(var(--lead, 0s) + 2.95s * var(--t));
+}
+/* narrow phones: two centred lines, "Technology Studio · Tokyo" over "Since 2010" (one line overflows below
+   about 400 px) */
+@media (max-width: 439px) {
+  .loader .loader__kicker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding-left: 0.22em;
+    letter-spacing: 0.22em;
+  }
+  .loader .loader__kicker-dash {
+    display: none;
+  }
+  /* the tagline a little tighter, so it keeps clear of the edges down to 320 px */
+  .loader .loader__tagline {
+    letter-spacing: 0.2em;
+  }
+  .loader .loader__tagline::before,
+  .loader .loader__tagline::after {
+    width: 16px;
+  }
+  .loader .loader__tagline::before {
+    margin-right: 9px;
+  }
+  .loader .loader__tagline::after {
+    margin-left: 9px;
+  }
+}
+
+@keyframes hl-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(115%);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes hl-rule {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes hl-fade-up {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* the vector logo: final state at once, shown when the pieces have landed */
+.intro-logo {
+  opacity: 0;
+}
+.loader.is-formed .intro-logo {
+  opacity: 1;
+}
+.intro-logo__block {
+  fill-opacity: 1;
+  stroke: none;
+  filter: none;
+  stroke-dasharray: none;
+  stroke-dashoffset: 0;
+  animation: none;
+}
+.intro-logo__knock {
+  opacity: 1;
+  animation: none;
+}
+.intro-logo__letter {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+/* while the page behind settles (before .is-running): the counter shows, the caption waits for its letters */
+.loader:not(.is-running) .loader__meta {
+  animation-play-state: running !important;
+}
+.loader:not(.is-running) .loader__caption {
+  visibility: hidden;
+}
+/* style.css pauses the loader's animations until then, but only on elements and ::before; the right-hand rule
+   is an ::after */
+.loader:not(.is-running) .loader__tagline::after {
+  animation-play-state: paused !important;
+}
+
+/* exit: the pieces take the logo away; the caption simply fades */
+.loader.is-shattering .loader__inner,
+.loader.is-done .loader__inner {
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  filter: none;
+}

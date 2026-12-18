@@ -17,6 +17,22 @@
   "use strict";
   const footer = document.querySelector(".tf");
   if (!footer) return;
+  /* While the opening plays, the page is not laid out yet (css/intro.css, js/main.js): measuring the footer then
+     would force it, and give wrong places. So everything here is set up once the page is laid out. */
+  const held = () =>
+    document.documentElement.classList.contains("js") &&
+    document.body.classList.contains("is-loading") &&
+    !document.body.classList.contains("is-staged");
+  if (held()) {
+    const mo = new MutationObserver(() => {
+      if (held()) return;
+      mo.disconnect();
+      setup();
+    });
+    mo.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  } else setup();
+
+  function setup() {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   /* ---------------- the LED board ---------------- */
@@ -392,5 +408,6 @@
     }).observe(footer);
     window.addEventListener("scroll", wake, { passive: true });
     window.addEventListener("resize", wake);
+  }
   }
 })();

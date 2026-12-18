@@ -1,0 +1,226 @@
+/* ============ Numbers band (after section 01), redesigned (2026-12-17) ============
+   Loaded last, so it overrides the band's earlier rules in style.css, typography.css, section-bg.css and
+   layout-scale.css (same selectors or stronger, later file).
+   A deep navy band between the two light sections, in the hero's and footer's blues:
+   - a faint dot matrix on the right (a nod to the footer's LED board), two soft static glows, a cyan hairline on top;
+   - four columns lined up with the Why panel above (1100 px), each opened by a thin vertical rule, cyan beside the figure;
+   - the figures in Montserrat, white fading to sky blue, "+" in the brand cyan; a short cyan bar draws in under
+     each figure as the band comes into view; the label in white, the line under it in muted sky blue.
+   No text changed; the count-up is kept. No blur, no filters, no animated backgrounds.
+   Undo: remove the numbers.css link from index.html (index.html before the change: previous/numbers-2026-12-17/). */
+
+.numbers {
+  background:
+    radial-gradient(42% 120% at 8% 0%, rgb(19 74 139 / 0.6), rgb(19 74 139 / 0) 70%),
+    radial-gradient(38% 110% at 96% 100%, rgb(10 122 184 / 0.32), rgb(10 122 184 / 0) 70%),
+    linear-gradient(180deg, #071b42 0%, #05132f 100%);
+  color: #fff;
+}
+/* section-bg.css draws pale feathers on these two; here they become the dot matrix and the top hairline */
+body .numbers::before {
+  inset: 0;
+  height: auto;
+  z-index: -1;
+  background: radial-gradient(circle, rgb(150 205 255 / 0.2) 0 1px, rgb(150 205 255 / 0) 1.6px) 0 0 / 12px 12px;
+  -webkit-mask-image: radial-gradient(48% 130% at 88% 50%, #000 0%, rgb(0 0 0 / 0.35) 55%, transparent 100%);
+  mask-image: radial-gradient(48% 130% at 88% 50%, #000 0%, rgb(0 0 0 / 0.35) 55%, transparent 100%);
+}
+body .numbers::after {
+  inset: 0 0 auto;
+  height: 1px;
+  z-index: 0;
+  background: linear-gradient(90deg, rgb(0 199 241 / 0), rgb(0 199 241 / 0.55) 30%, rgb(61 139 255 / 0.55) 70%, rgb(61 139 255 / 0));
+}
+
+.numbers__inner {
+  width: min(100% - 96px, 1100px);
+  padding: 56px 0 60px;
+}
+.numbers__grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 0;
+  row-gap: 0;
+}
+.number {
+  align-items: flex-start;
+  padding: 2px 24px 4px 28px;
+  text-align: left;
+}
+/* every column opens with a thin rule: cyan beside the figure, then a faint line that fades out */
+.number::before,
+.number + .number::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  display: block;
+  width: 1px;
+  background: linear-gradient(180deg, #00c7f1 0, #00c7f1 var(--nb-tick, 56px), rgb(255 255 255 / 0.16) var(--nb-tick, 56px), rgb(255 255 255 / 0.16) 75%, rgb(255 255 255 / 0));
+}
+
+/* the site-wide gothic rule is !important and matches the digits' own spans, so they need the same */
+.numbers .number__value > span[data-count],
+.numbers .number__value sup {
+  font-family: "Montserrat", "Noto Sans JP", sans-serif !important;
+}
+.numbers .number__value {
+  font-family: "Montserrat", "Noto Sans JP", sans-serif !important;
+  font-size: 60px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+.number__value > span[data-count] {
+  text-align: left;
+  background: linear-gradient(180deg, #ffffff 35%, #a9d8ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.number__unit {
+  margin-left: 0.06em;
+  padding: 0.02em 0 0.06em;
+}
+.number__value sup {
+  font-size: 0.4em;
+  font-weight: 400;
+  color: #00c7f1;
+}
+.number__value small {
+  font-size: 0.3em;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* the short cyan bar between the figure and the label */
+.number__label {
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #fff;
+}
+.number__label::before {
+  width: 24px;
+  height: 2px;
+  margin: 18px 0 12px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, #00c7f1, #3d8bff);
+  transform-origin: left center;
+}
+.js .numbers__grid[data-anim=stagger] .number__label::before {
+  transform: scaleX(0);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(450ms + var(--i, 0) * 110ms);
+}
+.js .numbers__grid[data-anim=stagger].is-in .number__label::before {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .numbers__grid[data-anim=stagger] .number__label::before {
+    transform: none;
+    transition: none;
+  }
+}
+.numbers .number__sub {
+  margin-top: 3px;
+  font-family: "Montserrat", "Noto Sans JP", sans-serif !important;
+  font-size: 12px;
+  line-height: 1.6;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: rgb(176 208 246 / 0.72);
+}
+
+/* a short rise for the columns (the shared stagger flies 70 px with a blur, too much for a band this size) */
+.js .numbers__grid[data-anim=stagger] > * {
+  transform: translateY(14px);
+  filter: none;
+  transition-duration: 0.9s;
+  transition-delay: calc(var(--i, 0) * 110ms);
+}
+.js .numbers__grid[data-anim=stagger].is-in > * {
+  transform: none;
+}
+
+/* ---- tablets: two by two ---- */
+@media (max-width: 1199px) {
+  .numbers__inner {
+    width: min(100% - 64px, 760px);
+    padding: 48px 0 52px;
+  }
+  .numbers__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 36px;
+  }
+  .number:nth-child(3)::before {
+    display: block;
+  }
+  .numbers .number__value {
+    font-size: 50px;
+  }
+  .number::before,
+  .number + .number::before {
+    --nb-tick: 48px;
+  }
+  .number__label {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .number__label::before {
+    width: 24px;
+    height: 2px;
+    margin: 16px 0 10px;
+  }
+  .numbers .number__sub {
+    margin-top: 3px;
+    font-size: 12px;
+  }
+}
+
+/* ---- phones ---- */
+@media (max-width: 599px) {
+  body .numbers::before {
+    -webkit-mask-image: radial-gradient(70% 60% at 100% 100%, #000 0%, rgb(0 0 0 / 0.3) 60%, transparent 100%);
+    mask-image: radial-gradient(70% 60% at 100% 100%, #000 0%, rgb(0 0 0 / 0.3) 60%, transparent 100%);
+  }
+  .numbers__inner {
+    width: calc(100% - 32px);
+    padding: 40px 0 44px;
+  }
+  .numbers__grid {
+    row-gap: 28px;
+  }
+  .number {
+    padding: 0 8px 2px 16px;
+  }
+  .number + .number::before {
+    left: 0;
+  }
+  .numbers .number__value {
+    font-size: 38px;
+  }
+  .number::before,
+  .number + .number::before {
+    --nb-tick: 36px;
+  }
+  .number__label {
+    font-size: 13px;
+    line-height: 1.55;
+    letter-spacing: 0.02em;
+    word-break: auto-phrase;
+    overflow-wrap: anywhere;
+  }
+  .number__label::before {
+    width: 20px;
+    margin: 12px 0 8px;
+  }
+  .numbers .number__sub {
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    word-break: auto-phrase;
+    overflow-wrap: anywhere;
+  }
+}

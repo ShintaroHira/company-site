@@ -1,0 +1,323 @@
+/* ============ Strengths (私たちが、得意なこと。) — the client's own design, 2026-12-14 ============
+   Built from the client's mock-up: a pale sky ground with soft white ribbons, a spaced-out label, the title in
+   navy only, a short blue rule, and six equal white cards in a 3 × 2 grid. Each card: the photo across the top,
+   a round white badge with a blue line icon on its lower edge, 「01 | title」, the text, and a pale bar at the
+   bottom.
+   The texts and photos are the section's own:
+   - the bar holds each card's figure and caption (e.g. 約4ヶ月 → 約1ヶ月 / まで短縮できたケースがあります);
+   - the English label (AI-Driven Development…) sits under the title.
+   The icons are decorative (aria-hidden) and are the only markup added.
+   From 1200 px three across, 900–1199 px two across; below 900 px they stay a swipeable row with its counter and buttons
+   (js/main.js). Loaded last, so it wins over style.css, typography.css and layout-scale.css.
+   Undo: remove the strengths.css link and the six <span class="sx__icon"> from index.html. */
+
+/* ---------- ground: pale sky with soft ribbons ---------- */
+.strengths.section {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 560'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23cfe4fa' stop-opacity='0'/%3E%3Cstop offset='.45' stop-color='%23cfe4fa'/%3E%3Cstop offset='1' stop-color='%23cfe4fa' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='1' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23d4e7fb'/%3E%3Cstop offset='1' stop-color='%23d4e7fb' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 0h420C300 60 150 150 0 250Z' fill='url(%23a)' opacity='.75'/%3E%3Cpath d='M0 300C170 170 360 60 560 0h70C410 70 200 200 0 380Z' fill='%23fff' opacity='.75'/%3E%3Cpath d='M0 420C220 250 470 90 760 0h40C500 100 240 270 0 470Z' fill='%23fff' opacity='.5'/%3E%3Cpath d='M1440 40C1330 150 1180 260 990 340c170-50 330-140 450-240Z' fill='url(%23b)' opacity='.8'/%3E%3Cpath d='M1440 150C1320 270 1160 380 960 470c210-60 370-160 480-250Z' fill='%23fff' opacity='.8'/%3E%3C/svg%3E")
+      top center / 100% auto no-repeat,
+    radial-gradient(60% 420px at 50% 18%, rgb(255 255 255 / 0.75), rgb(255 255 255 / 0)),
+    linear-gradient(180deg, var(--sg-sky-1) 0, #eaf3fd 180px, #f1f6fc 45%, #eef5fc 100%);
+}
+
+/* ---------- heading ---------- */
+.strengths .section-label {
+  gap: 20px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  word-spacing: 0;
+  color: #1b62b8;
+}
+.strengths .section-label::before,
+.strengths .section-label::after {
+  width: 50px;
+  height: 1px;
+}
+/* a touch of space after the last letter's tracking keeps the label centred between its rules */
+.strengths .section-label::after {
+  margin-left: -0.26em;
+}
+.strengths .section-title .accent {
+  color: inherit;
+}
+.strengths .title-rule {
+  width: 80px;
+  height: 4px;
+  border-radius: 2px;
+  background: #1e6fd0;
+}
+.strengths .section-desc {
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  color: #3d4a5c;
+}
+
+/* ---------- the grid (from 900 px) ---------- */
+@media (min-width: 900px) {
+  .strengths .container {
+    width: 100%;
+    max-width: 1200px;
+    padding-inline: clamp(24px, 3vw, 40px);
+  }
+  .strengths .sx {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 18px;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+  .js .strengths .sx-nav {
+    display: none;
+  }
+}
+/* three across from 1200 px; between 900 and 1199 px two across, so every 「05 | title」 stays on one line */
+@media (min-width: 1200px) {
+  .strengths .sx {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- card (every card the same, 01 and 05 included) ---------- */
+.strengths .sx__card,
+.strengths .sx__card--feature {
+  grid-column: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 5px;
+  overflow: visible;
+  isolation: auto;
+  border: 1px solid rgb(255 255 255 / 0.9);
+  border-radius: 16px;
+  background: #fdfeff;
+  box-shadow: 0 12px 30px -14px rgb(34 78 140 / 0.22), 0 1px 2px rgb(34 78 140 / 0.05);
+}
+.strengths .sx__media,
+.strengths .sx__card--feature .sx__media {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  flex: none;
+  aspect-ratio: 15 / 8;
+  border-radius: 12px 12px 0 0;
+  background: #dce9f7;
+}
+.strengths .sx__media img,
+.strengths .sx__card--feature .sx__media img {
+  object-position: 50% 40%;
+}
+.strengths .sx__card--feature:nth-child(5) .sx__media img {
+  object-position: 50% 44%;
+}
+.strengths .sx__media::after,
+.strengths .sx__card--feature .sx__media::after {
+  background: none;
+  box-shadow: inset 0 0 0 1px rgb(4 31 67 / 0.04);
+}
+
+/* round badge on the photo's lower edge */
+.strengths .sx__icon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 74px;
+  height: 74px;
+  margin: -37px auto 0;
+  border: 1px solid #eaf1f9;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 8px 18px -8px rgb(34 78 140 / 0.3);
+  color: #1f73d6;
+}
+.strengths .sx__icon svg {
+  width: 31px;
+  height: 31px;
+  stroke-width: 1.8;
+}
+
+/* ---------- text ---------- */
+.strengths .sx__body,
+.strengths .sx__card--feature .sx__body {
+  display: grid;
+  flex: 1;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto auto 1fr;
+  grid-template-areas:
+    "no title"
+    "en en"
+    "text text"
+    "proof proof";
+  align-items: center;
+  justify-content: stretch;
+  padding: 18px 27px 22px;
+}
+.strengths .sx__head {
+  display: contents;
+}
+/* 「01 |」 */
+.strengths .sx__no {
+  grid-area: no;
+  align-self: start;
+  height: 29px;
+  gap: 16px;
+  margin-right: 16px;
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: #2a88e8;
+}
+.strengths .sx__no::after {
+  width: 1px;
+  height: 18px;
+  border-radius: 0;
+  background: #b9d3ef;
+}
+.strengths .sx__title,
+.strengths .sx__card--feature .sx__title {
+  grid-area: title;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+  color: var(--title-ink);
+}
+.strengths .sx__en,
+.strengths .sx__card--feature .sx__head {
+  color: #2a88e8;
+}
+.strengths .sx__en {
+  grid-area: en;
+  margin-top: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: rgb(42 136 232 / 0.75);
+}
+.strengths .sx__text,
+.strengths .sx__card--feature .sx__text {
+  grid-area: text;
+  align-self: start;
+  max-width: none;
+  margin: 14px 0 18px;
+  font-size: 14px;
+  line-height: 1.85;
+  letter-spacing: 0.04em;
+  color: #3d4a5c;
+}
+
+/* ---------- the pale bar: the card's figure and caption ---------- */
+.strengths .sx__proof,
+.strengths .sx__card--feature .sx__proof {
+  grid-area: proof;
+  align-self: end;
+  margin: 0;
+  padding: 9px 14px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: #eef3f9;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: #56647a;
+}
+.strengths .sx__proof-in,
+.strengths .sx__card--feature .sx__proof-in {
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+.strengths .sx__proof-fig,
+.strengths .sx__card--feature .sx__proof-fig {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color: var(--title-ink);
+}
+.strengths .sx__proof-to,
+.strengths .sx__card--feature .sx__proof-to {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--title-ink);
+}
+.strengths .sx__proof-from,
+.strengths .sx__card--feature .sx__proof-from {
+  font-size: 1em;
+  font-weight: 500;
+  text-decoration: none;
+  color: #7a879a;
+}
+.strengths .sx__proof-fig i,
+.strengths .sx__card--feature .sx__proof-fig i {
+  margin-inline: 0.4em;
+  color: #2a88e8;
+}
+.strengths .sx__proof-cap {
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+.strengths .sx__proof-to small {
+  margin-left: 0.1em;
+  font-size: 0.8em;
+  font-weight: 700;
+}
+
+/* ---------- below 900 px: the swipeable row keeps its controls; cards are narrower, so the type is a step smaller ---------- */
+@media (max-width: 899px) {
+  .strengths .sx__card,
+  .strengths .sx__card--feature {
+    box-shadow: 0 10px 24px -12px rgb(34 78 140 / 0.26), 0 1px 2px rgb(34 78 140 / 0.05);
+  }
+  .strengths .sx__body,
+  .strengths .sx__card--feature .sx__body {
+    padding: 16px 20px 20px;
+  }
+  .strengths .sx__no,
+  .strengths .sx__title,
+  .strengths .sx__card--feature .sx__title {
+    font-size: 18px;
+  }
+  .strengths .sx__no {
+    height: 26px;
+    gap: 12px;
+    margin-right: 12px;
+  }
+  .strengths .sx__text,
+  .strengths .sx__card--feature .sx__text {
+    font-size: 13.5px;
+  }
+}
+@media (max-width: 599px) {
+  .strengths .section-label {
+    gap: 14px;
+    letter-spacing: 0.2em;
+  }
+  .strengths .section-label::before,
+  .strengths .section-label::after {
+    width: 32px;
+  }
+  .strengths .section-label::after {
+    margin-left: -0.2em;
+  }
+  .strengths .section-desc {
+    font-size: 13.5px;
+    letter-spacing: 0.05em;
+  }
+  .strengths .sx__icon {
+    width: 64px;
+    height: 64px;
+    margin-top: -32px;
+  }
+  .strengths .sx__icon svg {
+    width: 26px;
+    height: 26px;
+  }
+}

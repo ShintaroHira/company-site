@@ -1,0 +1,599 @@
+/* ============ Typography (2026-12-13) ============
+   Loaded after style.css and section-grounds.css, before section-titles.css.
+
+   1. One everyday font: every text on the top page except the section titles is set in Noto Sans JP,
+      the most widely used Japanese web font. The English labels, figures and counters use it too.
+      The section titles keep their own font (section-titles.css).
+   2. Smaller sizes (2026-12-14, second step): every font-size in style.css is repeated below, smaller, in the
+      same order and inside the same media queries, so the same rule wins as before. Large type shrinks more
+      than body text: up to 16 px a size becomes 0.883 of the original, easing to 0.773 at 40 px and above
+      (headings about 16 % below the first step, body text about 4 %). Text over 13.5 px never goes below
+      13 px, and nothing goes below 12 px; sizes of 12 px and less stay as they are. Kept (marked "kept"):
+      em sizes (they follow their parent), the phone pictures in Products (drawn to scale in their own unit),
+      and the form fields (16 px or more, so phones do not zoom in when a field is tapped).
+   Undo: remove the typography.css link from index.html and put back the earlier Google Fonts link
+   (Archivo, IBM Plex Mono, Outfit, Noto Sans JP 500/700/900, Zen Kaku Gothic New; see README). */
+
+body,
+body *:not(:is(.section-title, .why__title, .section-title *, .why__title *)),
+body *:not(:is(.section-title, .why__title, .section-title *, .why__title *))::before,
+body *:not(:is(.section-title, .why__title, .section-title *, .why__title *))::after {
+  font-family: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif !important;
+}
+/* the opening counter runs 0x00 to 0x64: equal-width figures keep it from jittering */
+#loaderCount {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Footer wordmark: in Noto Sans JP the crossbar of the A is a separate shape, and the outline drew it inside
+   the letter. A copy of the word (::after) lies on top, filled with the same gradient made opaque over the
+   footer's light sky (#e6f1f8), so only the outer half of the outline shows; the outline is 2 px so that half
+   stays the 1 px line it was. */
+.footer__big {
+  position: relative;
+  -webkit-text-stroke-width: 2px;
+}
+.footer__big::after {
+  content: "HACKLAB";
+  position: absolute;
+  inset: 0;
+  -webkit-text-stroke-width: 0;
+  color: transparent;
+  background: linear-gradient(180deg, color-mix(in srgb, rgb(var(--accent-rgb)) 35%, var(--sg-sky-2)), var(--sg-sky-2) 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  pointer-events: none;
+}
+
+/* ---------- sizes (generated from style.css) ---------- */
+body {
+  font-size: 14px;
+}
+.loader__tagline {
+  font-size: max(min(clamp(13px, 1.8vw, 20px), 13px), calc(clamp(13px, 1.8vw, 20px) * 0.8647));
+}
+.loader__meta {
+  font-size: 11px; /* kept */
+}
+.brand__name {
+  font-size: 12px;
+}
+.nav ul a {
+  font-size: 13.5px;
+}
+@media (max-width: 1099px) {
+  .nav ul a {
+    font-size: 20.5px;
+  }
+}
+.hero__notice {
+  font-size: 12px;
+}
+.hero__notice b {
+  font-size: 11px; /* kept */
+}
+.hero__eyebrow {
+  font-size: 12px; /* kept */
+}
+.hero__title {
+  font-size: max(min(clamp(42px, min(7.2vw, 12.4svh), 116px), 13px), calc(clamp(42px, min(7.2vw, 12.4svh), 116px) * 0.773));
+}
+.hero__lead {
+  font-size: max(min(clamp(15px, 1.2vw, 17.5px), 13px), calc(clamp(15px, 1.2vw, 17.5px) * 0.8761));
+}
+.hero__products a {
+  font-size: 13px;
+}
+.hero__products small {
+  font-size: 11px; /* kept */
+}
+.hero__scroll {
+  font-size: 10px; /* kept */
+}
+.hero__vbtn {
+  font-size: 10px; /* kept */
+}
+@media (max-width: 599px) {
+  .hero__notice {
+    font-size: 12px; /* kept */
+  }
+  .hero__eyebrow {
+    font-size: 10px; /* kept */
+  }
+  .hero__title {
+    font-size: max(min(clamp(36px, 11.4vw, 46px), 13px), calc(clamp(36px, 11.4vw, 46px) * 0.773));
+  }
+  .hero__lead {
+    font-size: 13px;
+  }
+  .hero__cta .btn {
+    font-size: 13px;
+  }
+  .hero__products a {
+    font-size: 12px;
+  }
+  .hero__products small {
+    font-size: 9.5px; /* kept */
+  }
+  .hero__scroll {
+    font-size: 9px; /* kept */
+  }
+}
+@media (min-width: 600px) and (max-height: 820px) {
+  .hero__title {
+    font-size: max(min(clamp(42px, min(7.2vw, 11svh), 116px), 13px), calc(clamp(42px, min(7.2vw, 11svh), 116px) * 0.773));
+  }
+  .hero__lead {
+    font-size: 13px;
+  }
+}
+@media (max-width: 599px) and (max-height: 700px) {
+  .hero__title {
+    font-size: max(min(clamp(32px, 10vw, 40px), 13px), calc(clamp(32px, 10vw, 40px) * 0.773));
+  }
+  .hero__lead {
+    font-size: 12px;
+  }
+}
+@media (max-width: 399px) {
+  .hero__products a {
+    font-size: max(min(min(12.5px, 3.2vw), 12px), calc(min(12.5px, 3.2vw) * 0.883));
+  }
+  .hero__products small {
+    font-size: max(min(min(9.5px, 2.5vw), 12px), calc(min(9.5px, 2.5vw) * 0.883));
+  }
+}
+.btn {
+  font-size: 13px;
+}
+.btn--sm {
+  font-size: 13px;
+}
+.section-label {
+  font-size: max(min(calc(28.5 * var(--uf, var(--u))), 13px), calc(calc(28.5 * var(--uf, var(--u))) * 0.8257));
+}
+.section-desc {
+  font-size: max(min(clamp(15px, 1.4vw, 17px), 13px), calc(clamp(15px, 1.4vw, 17px) * 0.8784));
+}
+@media (max-width: 1199px) {
+  .section-label {
+    font-size: 15px;
+  }
+}
+@media (max-width: 599px) {
+  .section-label {
+    font-size: 13px;
+  }
+}
+.card__num {
+  font-size: 13px;
+}
+.card h3 {
+  font-size: 19px;
+}
+.card p {
+  font-size: 13px;
+}
+.card__tags li {
+  font-size: 11px; /* kept */
+}
+.feature__tag {
+  font-size: 12px; /* kept */
+}
+.text-link {
+  font-size: 13px;
+}
+.store span {
+  font-size: 15.5px;
+}
+.store small {
+  font-size: 10px; /* kept */
+}
+.why__label {
+  font-size: max(min(calc(28.5 * var(--uf, var(--u))), 13px), calc(calc(28.5 * var(--uf, var(--u))) * 0.8257));
+}
+.why__body {
+  font-size: max(min(calc(18.5 * var(--uf, var(--u))), 13px), calc(calc(18.5 * var(--uf, var(--u))) * 0.8715));
+}
+.why__lead {
+  font-size: max(min(calc(21 * var(--uf, var(--u))), 13px), calc(calc(21 * var(--uf, var(--u))) * 0.8601));
+}
+.why__card h3 {
+  font-size: max(min(calc(28 * var(--uf, var(--u))), 13px), calc(calc(28 * var(--uf, var(--u))) * 0.828));
+}
+.why__card p {
+  font-size: max(min(calc(18.5 * var(--uf, var(--u))), 13px), calc(calc(18.5 * var(--uf, var(--u))) * 0.8715));
+}
+@media (max-width: 1199px) {
+  .why__label {
+    font-size: 15px;
+  }
+  .why__body {
+    font-size: 13.5px;
+  }
+  .why__lead {
+    font-size: 15.5px;
+  }
+  .why__card h3 {
+    font-size: 17.5px;
+  }
+  .why__card p {
+    font-size: 13px;
+  }
+}
+@media (max-width: 599px) {
+  .why__label {
+    font-size: 13px;
+  }
+  .why__body {
+    font-size: 13px;
+  }
+  .why__lead {
+    font-size: 15px;
+  }
+}
+.number__value {
+  font-size: max(min(calc(112 * var(--uf, var(--u))), 13px), calc(calc(112 * var(--uf, var(--u))) * 0.773));
+}
+.number__value small {
+  font-size: 0.3em; /* kept */
+}
+.number__value sup {
+  font-size: 0.42em; /* kept */
+}
+.number__label {
+  font-size: max(min(calc(22 * var(--uf, var(--u))), 13px), calc(calc(22 * var(--uf, var(--u))) * 0.8555));
+}
+.number__sub {
+  font-size: max(min(max(13px, 16.5 * var(--uf, var(--u))), 13px), calc(max(13px, 16.5 * var(--uf, var(--u))) * 0.8807));
+}
+@media (max-width: 1199px) {
+  .number__value {
+    font-size: 55.5px;
+  }
+  .number__label {
+    font-size: 15px;
+  }
+  .number__sub {
+    font-size: 12px;
+  }
+}
+@media (max-width: 599px) {
+  .number__value {
+    font-size: 40px;
+  }
+  .number__label {
+    font-size: 13px;
+  }
+  .number__sub {
+    font-size: 12px; /* kept */
+  }
+}
+.sx__no {
+  font-size: max(min(max(14px, calc(19 * var(--uf, var(--u)))), 13px), calc(max(14px, calc(19 * var(--uf, var(--u)))) * 0.8692));
+}
+.sx__en {
+  font-size: max(min(max(10px, calc(12.5 * var(--uf, var(--u)))), 12px), calc(max(10px, calc(12.5 * var(--uf, var(--u)))) * 0.883));
+}
+.sx__title {
+  font-size: max(min(max(19px, calc(27 * var(--uf, var(--u)))), 13px), calc(max(19px, calc(27 * var(--uf, var(--u)))) * 0.8326));
+}
+.sx__text {
+  font-size: max(min(max(14px, calc(16.5 * var(--uf, var(--u)))), 13px), calc(max(14px, calc(16.5 * var(--uf, var(--u)))) * 0.8807));
+}
+.sx__proof {
+  font-size: max(min(max(12px, calc(13.5 * var(--uf, var(--u)))), 12px), calc(max(12px, calc(13.5 * var(--uf, var(--u)))) * 0.883));
+}
+.sx__proof-fig {
+  font-size: max(min(max(27px, calc(42 * var(--uf, var(--u)))), 13px), calc(max(27px, calc(42 * var(--uf, var(--u)))) * 0.773));
+}
+.sx__proof-from {
+  font-size: 0.5em; /* kept */
+}
+.sx__proof-to small {
+  font-size: 0.42em; /* kept */
+}
+.sx__card--feature .sx__title {
+  font-size: max(min(max(22px, calc(38 * var(--uf, var(--u)))), 13px), calc(max(22px, calc(38 * var(--uf, var(--u)))) * 0.7822));
+}
+.sx__card--feature .sx__proof-fig {
+  font-size: max(min(max(28px, calc(48 * var(--uf, var(--u)))), 13px), calc(max(28px, calc(48 * var(--uf, var(--u)))) * 0.773));
+}
+@media (max-width: 1199px) {
+  .sx__card--feature .sx__proof-fig {
+    font-size: 26px;
+  }
+}
+.sx-nav__count {
+  font-size: 13px;
+}
+.feature__tag {
+  font-size: 12px; /* kept */
+}
+.svc__no {
+  font-size: max(min(max(19px, calc(23 * var(--uf, var(--u)))), 13px), calc(max(19px, calc(23 * var(--uf, var(--u)))) * 0.8509));
+}
+.svc__no span {
+  font-size: max(min(max(9.5px, calc(10.5 * var(--uf, var(--u)))), 12px), calc(max(9.5px, calc(10.5 * var(--uf, var(--u)))) * 0.883));
+}
+.svc__title {
+  font-size: max(min(max(17px, calc(21 * var(--uf, var(--u)))), 13px), calc(max(17px, calc(21 * var(--uf, var(--u)))) * 0.8601));
+}
+.svc__text {
+  font-size: max(min(max(14px, calc(15 * var(--uf, var(--u)))), 13px), calc(max(14px, calc(15 * var(--uf, var(--u)))) * 0.883));
+}
+.svc__tags {
+  font-size: max(min(max(12px, calc(13 * var(--uf, var(--u)))), 12px), calc(max(12px, calc(13 * var(--uf, var(--u)))) * 0.883));
+}
+.svc__btn {
+  font-size: max(min(max(13.5px, calc(15 * var(--uf, var(--u)))), 13px), calc(max(13.5px, calc(15 * var(--uf, var(--u)))) * 0.883));
+}
+.svc__card--alert .svc__no::after {
+  font-size: max(min(max(11px, calc(12.5 * var(--uf, var(--u)))), 12px), calc(max(11px, calc(12.5 * var(--uf, var(--u)))) * 0.883));
+}
+.prd__tag {
+  font-size: max(min(max(11px, calc(13 * var(--uf, var(--u)))), 12px), calc(max(11px, calc(13 * var(--uf, var(--u)))) * 0.883));
+}
+.prd__name h3 {
+  font-size: max(min(max(26px, calc(38 * var(--uf, var(--u)))), 13px), calc(max(26px, calc(38 * var(--uf, var(--u)))) * 0.7822));
+}
+.prd__catch {
+  font-size: max(min(max(16px, calc(20 * var(--uf, var(--u)))), 13px), calc(max(16px, calc(20 * var(--uf, var(--u)))) * 0.8647));
+}
+.prd__text {
+  font-size: max(min(max(14px, calc(15.5 * var(--uf, var(--u)))), 13px), calc(max(14px, calc(15.5 * var(--uf, var(--u)))) * 0.883));
+}
+.prd__points li {
+  font-size: max(min(max(14px, calc(15.5 * var(--uf, var(--u)))), 13px), calc(max(14px, calc(15.5 * var(--uf, var(--u)))) * 0.883));
+}
+.prd__meta {
+  font-size: max(min(max(12.5px, calc(13.5 * var(--uf, var(--u)))), 12px), calc(max(12.5px, calc(13.5 * var(--uf, var(--u)))) * 0.883));
+}
+.prd__body .store span {
+  font-size: max(min(max(15px, calc(18 * var(--uf, var(--u)))), 13px), calc(max(15px, calc(18 * var(--uf, var(--u)))) * 0.8738));
+}
+.prd__body .store small {
+  font-size: max(min(max(9px, calc(10 * var(--uf, var(--u)))), 12px), calc(max(9px, calc(10 * var(--uf, var(--u)))) * 0.883));
+}
+.prd__actions .btn {
+  font-size: max(min(max(14px, calc(15 * var(--uf, var(--u)))), 13px), calc(max(14px, calc(15 * var(--uf, var(--u)))) * 0.883));
+}
+.prd__link {
+  font-size: max(min(max(13.5px, calc(14.5 * var(--uf, var(--u)))), 13px), calc(max(13.5px, calc(14.5 * var(--uf, var(--u)))) * 0.883));
+}
+.prd__note {
+  font-size: max(min(max(14px, calc(15.5 * var(--uf, var(--u)))), 13px), calc(max(14px, calc(15.5 * var(--uf, var(--u)))) * 0.883));
+}
+.phone__status {
+  font-size: calc(14 * var(--pp)); /* kept */
+}
+.app-bar__name {
+  font-size: calc(13 * var(--pp)); /* kept */
+}
+.app-bar__name small {
+  font-size: calc(10 * var(--pp)); /* kept */
+}
+.app-bar__name small::before {
+  font-size: calc(8 * var(--pp)); /* kept */
+}
+.app-chat__date {
+  font-size: calc(10 * var(--pp)); /* kept */
+}
+.app-input__field {
+  font-size: calc(11 * var(--pp)); /* kept */
+}
+.chat {
+  font-size: calc(12 * var(--pp)); /* kept */
+}
+@media (max-width: 599px) {
+  .prd__name h3 {
+    font-size: max(min(clamp(21px, 6vw, 25px), 13px), calc(clamp(21px, 6vw, 25px) * 0.8417));
+  }
+}
+@media (max-width: 374px) {
+  .prd__name h3 {
+    font-size: max(min(clamp(18px, 6vw, 25px), 13px), calc(clamp(18px, 6vw, 25px) * 0.8417));
+  }
+  .prd__points li {
+    font-size: max(min(clamp(13px, 4.2vw, 14px), 13px), calc(clamp(13px, 4.2vw, 14px) * 0.883));
+  }
+  .prd__actions .btn {
+    font-size: max(min(clamp(12.5px, 3.9vw, 13px), 12px), calc(clamp(12.5px, 3.9vw, 13px) * 0.883));
+  }
+}
+.work__metric {
+  font-size: 12px;
+}
+.work__big {
+  font-size: max(min(clamp(50px, 5.6vw, 78px), 13px), calc(clamp(50px, 5.6vw, 78px) * 0.773));
+}
+.work__big small {
+  font-size: 0.42em; /* kept */
+}
+.work__cat {
+  font-size: 12px; /* kept */
+}
+.work h3 {
+  font-size: max(min(clamp(18px, 2vw, 24px), 13px), calc(clamp(18px, 2vw, 24px) * 0.8463));
+}
+.work p {
+  font-size: 13px;
+}
+.work__shots figcaption {
+  font-size: 12px; /* kept */
+}
+.work__link {
+  font-size: 12px;
+}
+.ind__note {
+  font-size: 12px; /* kept */
+}
+.ind__tab-no {
+  font-size: 11px; /* kept */
+}
+.ind__tab-ja {
+  font-size: 13px;
+}
+.ind__tab-en {
+  font-size: 10px; /* kept */
+}
+.ind__caption {
+  font-size: max(min(clamp(24px, 3.6vw, 48px), 13px), calc(clamp(24px, 3.6vw, 48px) * 0.773));
+}
+.ind__caption span {
+  font-size: 11px; /* kept */
+}
+.ind__ui-tag {
+  font-size: 9px; /* kept */
+}
+.ind__ui-label {
+  font-size: 11px; /* kept */
+}
+.ind__ui-value {
+  font-size: 24.5px;
+}
+.ind__ui-value small {
+  font-size: 12px;
+}
+.ind__ui-sub {
+  font-size: 10.5px; /* kept */
+}
+.ind__credit {
+  font-size: 10px; /* kept */
+}
+.ind__kicker {
+  font-size: 12px; /* kept */
+}
+.ind__intro h3 {
+  font-size: max(min(clamp(20px, 2.2vw, 28px), 13px), calc(clamp(20px, 2.2vw, 28px) * 0.828));
+}
+.ind__intro > p:not(.ind__kicker) {
+  font-size: 13px;
+}
+.ind__tech li {
+  font-size: 11.5px; /* kept */
+}
+.ind__cases-title {
+  font-size: 12px; /* kept */
+}
+.ind__cases ol li {
+  font-size: 13px;
+}
+.ind__cases ol li span {
+  font-size: 11px; /* kept */
+}
+.tl time {
+  font-size: max(min(clamp(32px, 4vw, 48px), 13px), calc(clamp(32px, 4vw, 48px) * 0.773));
+}
+.tl h3 {
+  font-size: 16.5px;
+}
+.tl p {
+  font-size: 13px;
+}
+.member__index {
+  font-size: 34px;
+}
+.member__role {
+  font-size: 12px;
+}
+.member h3 {
+  font-size: 22px;
+}
+.member__en {
+  font-size: 12px;
+}
+.school h3 {
+  font-size: max(min(clamp(19px, 3.2vw, 40px), 13px), calc(clamp(19px, 3.2vw, 40px) * 0.773));
+}
+.company__table dt {
+  font-size: 13px;
+}
+.company__table dd {
+  font-size: 13px;
+}
+.ct__points li {
+  font-size: max(min(max(15px, calc(18.5 * var(--uf, var(--u)))), 13px), calc(max(15px, calc(18.5 * var(--uf, var(--u)))) * 0.8715));
+}
+.ct__flow-title {
+  font-size: max(min(max(13px, calc(14 * var(--uf, var(--u)))), 13px), calc(max(13px, calc(14 * var(--uf, var(--u)))) * 0.883));
+}
+.ct__steps li {
+  font-size: max(min(max(13px, calc(14.5 * var(--uf, var(--u)))), 13px), calc(max(13px, calc(14.5 * var(--uf, var(--u)))) * 0.883));
+}
+.ct__steps b {
+  font-size: max(min(max(18px, calc(22 * var(--uf, var(--u)))), 13px), calc(max(18px, calc(22 * var(--uf, var(--u)))) * 0.8555));
+}
+.cform__label {
+  font-size: max(min(var(--ct-lab), 13px), calc(var(--ct-lab) * 0.883));
+}
+.tag {
+  font-size: max(min(max(12px, calc(12.5 * var(--uf, var(--u)))), 12px), calc(max(12px, calc(12.5 * var(--uf, var(--u)))) * 0.883));
+}
+.chip span {
+  font-size: max(min(max(14px, calc(15 * var(--uf, var(--u)))), 13px), calc(max(14px, calc(15 * var(--uf, var(--u)))) * 0.883));
+}
+.cform__sub {
+  font-size: max(min(max(13px, calc(13.5 * var(--uf, var(--u)))), 12px), calc(max(13px, calc(13.5 * var(--uf, var(--u)))) * 0.883));
+}
+.cfield__input {
+  font-size: var(--ct-in); /* kept */
+}
+.cfield__count {
+  font-size: max(min(max(12px, calc(12.5 * var(--uf, var(--u)))), 12px), calc(max(12px, calc(12.5 * var(--uf, var(--u)))) * 0.883));
+}
+.cfield__error {
+  font-size: max(min(max(13px, calc(13.5 * var(--uf, var(--u)))), 12px), calc(max(13px, calc(13.5 * var(--uf, var(--u)))) * 0.883));
+}
+.ct .cform__submit {
+  font-size: max(min(max(15px, calc(17 * var(--uf, var(--u)))), 13px), calc(max(15px, calc(17 * var(--uf, var(--u)))) * 0.8784));
+}
+.cform__note {
+  font-size: max(min(max(12.5px, calc(13 * var(--uf, var(--u)))), 12px), calc(max(12.5px, calc(13 * var(--uf, var(--u)))) * 0.883));
+}
+.cform__status {
+  font-size: max(min(max(13.5px, calc(14 * var(--uf, var(--u)))), 13px), calc(max(13.5px, calc(14 * var(--uf, var(--u)))) * 0.883));
+}
+.cform__done h3 {
+  font-size: max(min(max(22px, calc(30 * var(--uf, var(--u)))), 13px), calc(max(22px, calc(30 * var(--uf, var(--u)))) * 0.8188));
+}
+.cform__done p {
+  font-size: max(min(max(14px, calc(15 * var(--uf, var(--u)))), 13px), calc(max(14px, calc(15 * var(--uf, var(--u)))) * 0.883));
+}
+@media (max-width: 599px), (min-width: 900px) and (max-width: 1365px) {
+  .ct__steps b {
+    font-size: 15.5px;
+  }
+}
+@media (max-width: 599px) {
+  .ct__points li {
+    font-size: 13px;
+  }
+  .chip span {
+    font-size: 13px;
+  }
+}
+.footer__big {
+  font-size: max(min(13.2vw, 13px), calc(13.2vw * 0.883));
+}
+.footer__brand p {
+  font-size: 12px;
+}
+.footer__nav {
+  font-size: 13px;
+}
+.footer__legal {
+  font-size: 11px; /* kept */
+}
+.footer__bottom {
+  font-size: 12px; /* kept */
+}
+
+/* ---------- line breaks (2026-12-14) ---------- */
+/* with the smaller sizes, two blocks ended on a lone word on some phones (「5階」 in the address at 360 px,
+   「開校」 in the History heading at 430 px); break between phrases and avoid a short last line */
+.company__table dd,
+.tl h3 {
+  word-break: auto-phrase;
+  text-wrap: pretty;
+}

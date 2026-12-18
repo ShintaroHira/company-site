@@ -914,7 +914,7 @@ html:not(.js) .loader {
 }
 
 /* ============ Main visual — renewal (2026-12-05) ============
-   The client's film (assets/MV-VIDEO.mp4, re-encoded as assets/video/mv-*.mp4) runs edge to edge behind the whole first
+   The client's film (assets/MV-vi.mp4 since 2026-12-18, re-encoded as assets/video/mv-vi-*.mp4) runs edge to edge behind the whole first
    screen. The copy sits on a dark stage on the left and along the bottom, below the people at the top of the film
    and away from the typing hands on the right, so the film stays clear where it matters. The stage uses the site's
    dark navy (--inv-bg). No backdrop blur and no animated blur: the
@@ -940,7 +940,7 @@ html:not(.js) .loader {
   inset: 0;
   z-index: -2;
   overflow: hidden;
-  background: var(--inv-bg) url("../assets/video/mv-poster.webp") 50% 50% / cover no-repeat;
+  background: var(--inv-bg) url("../assets/video/mv-vi-poster.webp") 50% 50% / cover no-repeat;
 }
 .hero__video video {
   display: block;
@@ -955,7 +955,7 @@ html:not(.js) .loader {
 }
 @media (max-aspect-ratio: 4/5) {
   .hero__video {
-    background-image: url("../assets/video/mv-poster-portrait.webp");
+    background-image: url("../assets/video/mv-vi-poster-portrait.webp");
   }
 }
 

@@ -1,0 +1,152 @@
+/* ============ One continuous ground for the page (2026-12-14) ============
+   The sections used to meet at curved joins in alternating colours, and their own ribbons and photos stopped
+   at the section edge, so the page read as a stack of separate bands. Now:
+   - Most sections stand on one shared pale-sky ground (--pg). Each keeps its own ground and photos, which fade
+     into --pg near its top and bottom edges (the "feathers", ::before at the top, ::after at the bottom). Both
+     sides of a join are therefore the same colour.
+   - Between Strengths, Development & Support, Products and Works, the silk ribbons cross the join: each ribbon
+     piece (assets/backgrounds/ribbons/, one SVG per side and join) is drawn twice, once at the bottom of the
+     upper section and once at the top of the lower one, both centred on the join line, so the two halves meet
+     exactly. These replace the old corner ribbons that faded out at the section edges.
+   - Left exactly as they were: the hero's bottom edge (the Why photo still meets it), the whole History section
+     (its photo and its curves to Works and Team), and the arch from Contact into the footer.
+   Static images and gradients only: no blur and no animation. Loaded last.
+   Undo: remove the page-ground.css link from index.html (and put back the ribbon layers listed in README). */
+
+:root {
+  --pg: #f1f6fc;
+  --pg-feather: clamp(110px, 11vw, 210px);
+  /* height of a ribbon piece; half of it lies on each side of the join */
+  --rb-h: clamp(320px, 40vw, 780px);
+}
+
+body :is(.why, .numbers, .strengths, .services, .products, .works, .team, .company, .contact) {
+  position: relative;
+  isolation: isolate;
+}
+
+/* ---------- the feathers ---------- */
+body :is(.numbers, .strengths, .team, .company, .contact)::before,
+body :is(.why, .numbers, .works, .team, .company)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  height: var(--pg-feather);
+  border-radius: 0;
+  pointer-events: none;
+}
+body :is(.numbers, .strengths, .team, .company, .contact)::before {
+  top: 0;
+  bottom: auto;
+  background: linear-gradient(180deg,
+    var(--pg-top, var(--pg)) 0%,
+    var(--pg-top, var(--pg)) 10%,
+    color-mix(in srgb, var(--pg-top, var(--pg)) 72%, transparent) 38%,
+    color-mix(in srgb, var(--pg-top, var(--pg)) 30%, transparent) 68%,
+    transparent 100%);
+}
+body :is(.why, .numbers, .works, .team, .company)::after {
+  top: auto;
+  bottom: 0;
+  background: linear-gradient(0deg,
+    var(--pg-bot, var(--pg)) 0%,
+    var(--pg-bot, var(--pg)) 10%,
+    color-mix(in srgb, var(--pg-bot, var(--pg)) 72%, transparent) 38%,
+    color-mix(in srgb, var(--pg-bot, var(--pg)) 30%, transparent) 68%,
+    transparent 100%);
+}
+
+/* ---------- the ribbon joins: Strengths | Development & Support | Products | Works ---------- */
+body :is(.strengths, .services, .products)::after,
+body :is(.services, .products, .works)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  height: var(--rb-h);
+  border-radius: 0;
+  pointer-events: none;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-size: auto 100%, auto 100%, 100% var(--pg-feather);
+}
+/* the upper half: centred on the section's bottom edge, the rest is clipped by the section */
+body :is(.strengths, .services, .products)::after {
+  top: auto;
+  bottom: calc(var(--rb-h) / -2);
+  background-position: left center, right center, 0 calc(var(--rb-h) / 2 - var(--pg-feather));
+}
+/* the lower half: centred on the section's top edge */
+body :is(.services, .products, .works)::before {
+  top: calc(var(--rb-h) / -2);
+  bottom: auto;
+  background-position: left center, right center, 0 calc(var(--rb-h) / 2);
+}
+body .strengths::after,
+body .services::after,
+body .products::after {
+  --rb-feather: linear-gradient(0deg,
+    var(--pg) 0%, var(--pg) 10%,
+    color-mix(in srgb, var(--pg) 72%, transparent) 38%,
+    color-mix(in srgb, var(--pg) 30%, transparent) 68%,
+    transparent 100%);
+}
+body .services::before,
+body .products::before,
+body .works::before {
+  --rb-feather: linear-gradient(180deg,
+    var(--pg) 0%, var(--pg) 10%,
+    color-mix(in srgb, var(--pg) 72%, transparent) 38%,
+    color-mix(in srgb, var(--pg) 30%, transparent) 68%,
+    transparent 100%);
+}
+body .strengths::after,
+body .services::before {
+  background-image: url("../assets/backgrounds/ribbons/j1-l.svg"), url("../assets/backgrounds/ribbons/j1-r.svg"), var(--rb-feather);
+}
+body .services::after,
+body .products::before {
+  background-image: url("../assets/backgrounds/ribbons/j2-l.svg"), url("../assets/backgrounds/ribbons/j2-r.svg"), var(--rb-feather);
+}
+body .products::after,
+body .works::before {
+  background-image: url("../assets/backgrounds/ribbons/j3-l.svg"), url("../assets/backgrounds/ribbons/j3-r.svg"), var(--rb-feather);
+}
+
+/* phones: one ribbon per join, alternating sides (both sides would cross over the whole width) */
+@media (max-width: 599px) {
+  body .strengths::after,
+  body .services::before {
+    background-image: url("../assets/backgrounds/ribbons/j1-l.svg"), none, var(--rb-feather);
+  }
+  body .services::after,
+  body .products::before {
+    background-image: none, url("../assets/backgrounds/ribbons/j2-r.svg"), var(--rb-feather);
+  }
+  body .products::after,
+  body .works::before {
+    background-image: url("../assets/backgrounds/ribbons/j3-l.svg"), none, var(--rb-feather);
+  }
+}
+
+/* ---------- photos under the feathers (History keeps its own) ---------- */
+body .company .sbg,
+body .why__bg {
+  z-index: -2;
+}
+
+/* ---------- exceptions ---------- */
+/* Why: its photo still meets the bottom of the hero */
+body .why::before {
+  content: none;
+}
+/* Works ends in the colour of History's curve; Team starts in the white of History's lower curve */
+body .works {
+  --pg-bot: var(--sg-sky-1);
+}
+body .team {
+  --pg-top: var(--sg-white);
+}

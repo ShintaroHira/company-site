@@ -49,6 +49,10 @@ reports to the company's Cloudflare Web Analytics. A copy must not do either.
 Everything else is unchanged: `canonical` / `og:` URLs, the public Web3Forms key in the markup, external links
 (8x9.jp, App Store, Google Play, Unsplash credits, the Google Form fallback link).
 
+Since 2026-12-18 the top page's form lives on its own page, `contact/index.html` (see "Inquiry page" below). Points 2–4
+apply there in the same way: it loads `js/replica-guard.js`, its form `action` is `#`, and it has the `noindex` tag.
+When the site goes live, the Google Form URL goes back into the `action` of `contact/index.html`.
+
 ## Verification (2026-12-03)
 
 - **Files:** all 80 non-HTML files are byte-identical to the live server (SHA-256). The 9 HTML pages equal the
@@ -96,7 +100,7 @@ sections are still the replica.
   `assets/favicon.svg` and `theme-color` stays `#d3e7fb`; both are exactly what the sky theme had set, so nothing
   else changes on screen.
 
-**Main visual (`#hero`, 2026-12-05)**, rebuilt around the client's film (since 2026-12-12 `assets/MV-VIDEO.mp4`; see
+**Main visual (`#hero`, 2026-12-05)**, rebuilt around the client's film (since 2026-12-18 `assets/MV-vi.mp4`; see
 "Film replaced" at the end of this entry):
 
 - The film runs edge to edge behind the whole first screen. The copy sits on a dark stage (`.hero__shade`: gradients
@@ -138,6 +142,26 @@ sections are still the replica.
   - Checked in Chrome at 1440×900, 1920×1080, 1280×720, 390×844 and 768×1024: the right file is chosen, only one is
     downloaded, it plays, and it wraps round from the end to the start.
   - The previous encodes are not in the project any more.
+- **Film replaced again (2026-12-18)** with the client's `assets/MV-vi.mp4`: a presenter in a pink suit at a
+  "System Architecture" screen, with an audience in the foreground; 1280×720, 24 fps, 10.0 s, with a sound track.
+  Only the film changed; the markup, `js/main.js`, the opening and the button are as before.
+  - New files under new names, so a browser that has the old film cached can't keep showing it:
+    `mv-vi-720-hq.mp4` (large screens, CRF 22, 1.5 MB), `mv-vi-720.mp4` (other landscape screens, CRF 27, 0.8 MB),
+    `mv-vi-portrait.mp4` (540×720 crop at x = 740, around the presenter, CRF 24, 0.65 MB), and the stills
+    `mv-vi-poster.webp` / `mv-vi-poster-portrait.webp` (the film's first frame). Same x264 settings otherwise
+    (veryslow, 2 s keyframes, 4 / 2 Mbit/s caps), no sound, fast start. SSIM against the source: 0.993 / 0.987 / 0.988.
+  - The source is only 720p, so the "large screens" file is a cleaner 720p encode, not 1080p; upscaling would add
+    bytes and decoding work without adding detail.
+  - The film loops on its own (the last frame leads into the first like any other pair of frames), so it is used
+    whole, without a cross-fade.
+  - Changed: `index.html` (the three `data-src-*`, the two poster preloads, the `style.css` version, a comment) and
+    `css/style.css` (the two poster URLs, a comment). The footer's faint backdrop still uses the old still
+    `mv-poster.webp`, so the old `mv-*.mp4` / `mv-poster*.webp` files are kept.
+  - Checked in Chrome at 1440×900, 1920×1080, 1024×768, 1280×720, 768×1024 and 390×844: the right file is chosen,
+    only one film is downloaded, it plays, and it wraps from the end to the start; no console errors.
+  - Undo: copy `index.html` and `css/style.css` back from `previous/mv-before-2026-12-18/`.
+  - The same day the hero was redesigned around this film; see "Main visual redesigned for the new film
+    (2026-12-18)" near the end of this file (new film copies `mv-vi2-*`).
 
 **Section 01 "Why HackLab" (`#intro`, 2026-12-04)**, built from the 1672 px design image:
 
@@ -1121,6 +1145,366 @@ Request: the client wanted the footer's moving network of dots and cubes replace
   - live resize, the pointer glow, reduced motion and the pause off screen all work.
   - CPU, measured in headless Chrome without a GPU (median of 3 runs, whole page): about the same as or below the old animation on desktop (1600 px 268 vs 325 ms/s, 1920 px 369 vs 373, 1536 px at 125 % 318 vs 376). A 3× phone measured 366 vs 317, because the dots are drawn at 1.5× for sharpness; at 1× it is 272.
 - **Undo:** `previous/footer-v4-2026-12-14/` holds the v4 script (the network) and CSS. Copy `footer-backdrop.js` back and set `?v=1` in `index.html`.
+
+### Opening: fragments form the logo (2026-12-16, opening v2)
+
+Request: an opening in the style of intloop.com, where fragments come together to form "0x48 HackLab" in the centre of the screen. intloop's opening is a pre-rendered video; this one is drawn live on a canvas.
+
+- **What it shows:**
+  - a pale blue-grey stage, with the counter and "CLICK TO SKIP" at the bottom as before;
+  - the logo is cut into about 220 triangular fragments; they fly in on a swirl from outside the screen, turning in 3D, and lock together left to right into the exact logo;
+  - flying fragments are blue glass whose highlight shifts as they turn; they take on the logo's colours as they land, each with a brief white glint;
+  - around them, about 60–150 loose shards in the brand blues spiral in and fade, with three tapered light ribbons;
+  - once every piece has landed, the vector logo takes over (pixel-matched, so the swap doesn't show), the existing light sweep runs, and the tagline types in;
+  - when the counter reaches 0x64, the logo breaks apart from its centre outwards and the pieces are carried off; 0.3 s later the page opens with the existing iris.
+- **Files:** `js/intro.js?v=7` (new; the animation), `css/intro.css?v=2` (new; stage and loader layout), `js/main.js` (timing), `index.html` (loader markup, two new links).
+- **Removed from the old opening:** the bloom, ripples, rising sparks and yellow halo, and the blur on exit.
+- **Other changes:**
+  - the logo is now truly centred (the old decorative layers pushed it about 135 px below centre);
+  - the tagline no longer flashes up before its animation;
+  - the counter runs 3.0 s (was 3.4 s).
+- **Timing:**
+  - the opening waits until the page behind it has loaded and settled (load event, web fonts, then three smooth frames; at most 4 s), so the fragments don't stutter while the browser lays out the long page;
+  - after that, about 2.1 s to form, a 1.6 s hold, then the exit;
+  - repeat visits in the same session run at half length;
+  - a click or key press skips at any point: before the start the page opens at once, otherwise the pieces break apart from wherever they are;
+  - visitors who ask for less motion get no opening, as before.
+- **Speed:** while the opening runs, the page under the loader is hidden (`visibility: hidden`); without a GPU the browser otherwise repainted it every frame. In headless Chrome on this VM at 1440 px, run back to back:
+
+  | Phase | Old opening | New opening |
+  |---|---|---|
+  | Logo build | 6–8 fps | 60 fps |
+  | Hold | 20–22 fps | 60 fps |
+  | Page opening | 12–19 fps | 16–17 fps |
+
+  The page opening is limited by the page's own start (the hero video and entrance animations), not by the canvas.
+- **Checks:**
+  - pieces at rest compared with the vector logo at 1440 @1, 390 @3, 1366 @1.25 and 1280 @2: mean difference below 1/255; what remains is one row of edge anti-aliasing;
+  - first visit, repeat visit, skip before start, during assembly and after forming, resize mid-opening, reduced motion: the page ends visible and interactive, with no console errors.
+- **Undo:** `previous/intro-2026-12-16/` holds the old `index.html` and `js/main.js`. Copy them back and delete `js/intro.js` and `css/intro.css`.
+
+#### Opening revised after the client's review (2026-12-16, opening v3)
+
+Request: a slight delay before the effects begin, more impressive effects, and a better look for the text that appears towards the end. The figures and timings below replace those of v2 where they differ.
+
+- **Delay:** the opening now starts with a 0.6 s quiet beat on the empty stage, while a soft light gathers where the logo will appear. It is the same length on repeat visits (everything else still runs at half length there).
+- **Effects (`js/intro.js?v=9`):**
+  - everything turns in one shared vortex, a tilted disc around the logo (rounder on tall screens), so the motion reads as one 3D whirl; whatever is on its near half is drawn larger;
+  - the logo is cut into smaller pieces, about 240–255 (was about 220); about a quarter start close to the camera, large, and shrink into place;
+  - each shard is cut glass with two lit facets;
+  - streams of small streaking shards trace the spiral, with loose tumbling shards, three wide crescent ribbons, and a few large out-of-focus shards passing close to the camera (blurred once when built, not on every frame);
+  - every piece is home at the same moment (2.2 s after the beat on a first visit), so the last ones snap in together. At that moment the logo gets a flash of light, a horizontal flare, two rings spreading on the disc, a spray of sparks, and its light sweep;
+  - the logo is larger: 560 px wide on desktop (was 468) and 78 % of the width on phones (was 70 %).
+- **Text at the end (`css/intro.css?v=6`, markup in `index.html`):**
+  - the tagline 丁寧に作り、長く守る。 is set in Shippori Mincho B1 (the section titles' font) in deep navy, 26 px on desktop and 17 px on phones. Its characters rise one by one out of a mask, between two fine blue rules that draw outwards;
+  - under it, a new small line in Montserrat capitals, brand blue: "Technology Studio · Tokyo — Since 2010" (the hero's own line). On screens under 440 px it is set on two lines, with no dash;
+  - the site-wide font rule in `typography.css` forces Noto Sans JP onto every element with `!important`, so the caption's fonts are set on its inner spans too.
+- **Timing (first visit, after the page has settled):** beat 0–0.6 s, pieces fly 0.6–2.8 s, lock-in at 2.8 s, tagline from 3.05 s, English line from 3.55 s, logo breaks apart at 5.0 s, page opens at 5.3 s. That is about 1.3 s longer than v2. Repeat visits: lock-in 1.7 s, break-apart 2.8 s.
+- **Checks:**
+  - frame rate at 1440 px with the machine busy (load 7 on 5 cores): beat 60 fps, flight 53–58, lock-in and hold 56. The script costs about 4.5 ms a frame. As before, the page opening runs slower because of the page's own start;
+  - pieces at rest compared with the vector logo, after the lock-in effects: mean difference 0.2–1.4 / 255 at 1440 @1, 390 @3, 1366 @1.25 and 1280 @2. What remains is edge anti-aliasing, and the swap happens under the flash;
+  - caption widths at 320–1920 px: at least 24 px from the edges;
+  - the rendered fonts were confirmed in the browser;
+  - first visit, repeat visit, reduced motion, skip before the start, during the flight and after forming, and resize mid-opening: the page ends visible and usable, with no console errors.
+- **Undo:** `previous/intro-v2-2026-12-16/` holds v2's `intro.js`, `intro.css`, `index.html` and `main.js`; copy them back.
+
+#### Opening refined for a calmer, more polished look (2026-12-16, opening v4)
+
+Request: the client liked v3 but found it a little awkward and asked for a more polished, sophisticated style. Only `js/intro.js` changed (now `?v=10`); the CSS, the text, `main.js` and all timings are as in v3.
+
+- **Even vortex:** all pieces now set off together (within 0.4 s of the beat) from all round the disc, instead of the left-hand ones first from one corner. They still land left to right, so the mark reads 0x48 → Hack → Lab, and the last lands at the same moment as before.
+- **Motion:** pieces ease in softly at the edge, glide, and settle calmly (was: a fast rush, then a long crawl around the logo).
+- **Glass:** a lighter palette (more pale and light blue, less navy). Pieces close to the camera are paler and more see-through instead of large solid triangles. Far out the glass is clear blue; nearing home it shifts to the colour of its part of the logo, and the glass clears sooner as the logo shows through, so the noisy block of glass over the mark just before lock-in is gone.
+- **Less clutter:**
+  - the three wide crescent ribbons became four fine tapering trails of light;
+  - out-of-focus foreground shards: 3 (2 on phones), was 5 (3), paler and softer;
+  - loose shards: fewer and smaller;
+  - the streams and loose shards are gone by lock-in, so nothing crosses the tagline;
+  - lock-in rings: thinner and fainter; sparks: fewer and finer.
+- **Checks:**
+  - every check listed for v3 was run again: first visit (lock-in +2.8 s, page open +5.4 s), repeat, reduced motion, the three skips, resize mid-opening and a phone at 390 px. Each ended with the page visible and usable, with no console errors;
+  - pieces at rest compared with the vector logo: mean difference 0.94 / 255 at 1440 @1 and 0.92 at 390 @3, the same as v3;
+  - frame rate at 1440 px with the machine busy (load 10–12): beat 57 fps, flight 57, lock-in and hold 59, page opening 17.
+- **Undo:** `previous/intro-v3-2026-12-16/` holds v3's `intro.js`, `intro.css`, `index.html` and `main.js`; copy them back.
+
+#### Opening starts sooner, with a calm exit (2026-12-16, opening v5)
+
+Request: the animation started too late, and the break-up of the logo at the end felt awkward; make it more professional, suited to a business site.
+
+- **Why it started late:** before the pieces could fly, the opening waited for the whole page to load (every image) and settle, because laying out this long page, and again each time a web font arrived (0.2–0.5 s each on this VM), would have made the pieces stutter. Then came a 0.6 s quiet beat.
+- **Starting sooner:**
+  - the page behind the stage is now not laid out or drawn while the opening plays (`content-visibility: hidden` in `css/intro.css`), so the opening starts as soon as the stage is on screen and runs without those blocks;
+  - the quiet beat is 0.3 s (was 0.6), and the first pieces set off right at its end;
+  - start-up measurements that would force the hidden page's layout now wait for it: the hero headline's character offsets, the services row and the scroll handler in `js/main.js`, and the whole set-up of `js/footer-backdrop.js`;
+  - measured on this VM: the animation starts about 0.8 s after navigation, against 2.9–4.4 s before; the first paint is also earlier.
+- **Where the page's cost went:** the page is laid out once the logo stands still (after its light sweep, which `main.js` now waits for), while the tagline writes itself. Then it is drawn under the still-closed stage and its video starts. The tagline's CSS animation keeps running meanwhile. On a slow machine this can hold the finished logo a little longer; the exit waits for it.
+- **Exit (no break-up):** the tagline and then the logo lift slightly (10–14 px) and fade out together; the stage then opens from the centre onto the page, starting at once (the old opening spent its first second unseen, which the flying pieces used to cover). A skip during the flight fades the pieces where they are.
+- **Lock-in tightened:** the flash, flare, rings and sparks are over in about 0.9 s (was 1.5 s); the logo's light sweep takes 1.0 s (was 1.4 s).
+- **Fixed on the way:** a skip during the quiet beat was ignored by the canvas, which then still formed the logo behind the opened page (also present in v4).
+- **Side effect:** while the opening plays the page has no height, so reloading while scrolled down now opens at the top.
+- **Checks (headless Chrome on this VM, one browser at a time):**
+  - first visit (start +0.8 s, lock-in +3.3 s, page open +6.8–7.0 s), repeat visit, reduced motion, skip before the start, during the quiet beat, during the flight and after the lock-in, resize mid-opening, and a phone at 390 px: each ended with the page visible and usable, with no console errors;
+  - after opening: the hero headline's gradient offsets, the services row (and its buttons on a phone), the hero video, the scroll-dependent header and nav, and the footer's dot board all work;
+  - pieces at rest compared with the vector logo: mean difference 0.94 / 255 at 1440 @1, 0.92 at 390 @3, 1.37 at 1366 @1.25, the same as v4;
+  - frame rate at 1440 px (load 4–7): flight 47–57 fps, lock-in 60; the exit (fade and stage opening) 8–20, limited by drawing the page and its video without a GPU, as before; no long script tasks during the flight or the exit;
+  - recorded videos checked frame by frame for the start, the light sweep and the exit.
+- **Undo:** `previous/intro-v4-2026-12-16/` holds v4's `intro.js`, `intro.css`, `index.html`, `main.js` and `footer-backdrop.js`; copy them back (`footer-backdrop.js` into `js/`).
+
+### Why HackLab (01) refined: smaller, one panel (2026-12-17)
+
+Request: the elements of 「つくったあとも、長く付き合える開発会社でありたい。」 were far too large; make the section more refined and easy to take in at a glance.
+
+- **Why it looked large:** from 1200 px up the whole section was scaled to the window (87 % of its width). On a 1920 px screen the content was 1664 px wide, the title 57 px, the paragraphs 18.5 px and each of the four cards 404 × 333 px with an 89 px icon.
+- **Now (`css/why.css`, loaded last):**
+  - from 1200 px the content is a fixed 1200 px column; sizes no longer grow with the window;
+  - heading: same pattern (label between lines, Mincho title with the blue accent, rule), a step smaller: title 30–36 px (was 42.6 px at 1440, 57 px at 1920), label 14 px, a thin 44 px rule;
+  - one panel holds the message and the key points: the two paragraphs read down the left (lead line in bold, then the text, with a hairline between them); the four points are a compact list on the right, each an outlined 44 px icon, a heading and one line of text;
+  - below 900 px the points move under the message in two columns, and on phones into one column;
+  - the points enter with a short rise (14 px) instead of the shared 70 px fly-in with blur.
+- **Height of the section:** 851 px at 1440 (was 839), 853 at 1920 (was 1117), 847 at 1024 (was 1206), 1341 at 390 (was 1800).
+- **Markup:** one wrapper, `.why__panel`, around `.why__body` and `.why__cards` in `index.html`. No text was added or removed. The small blue dashes above the lead lines and under the card headings were dropped (decoration only).
+- **Not changed:** the photo behind the section, the numbers band below it, and every other section.
+- **Checks:** screenshots at 1920, 1440, 1280, 1024, 820, 390 and 320 px, the entrance animation with normal motion, and the join with the numbers band; no console errors.
+- **Undo:** remove the `why.css` link from `index.html` (the wrapper does nothing without it).
+
+#### Why HackLab (01) in the client's design (2026-12-17, v2)
+
+Request: reproduce the section from the client's image (1774 × 887 px), as close to the pixel as possible.
+
+- **Scale:** from 1200 px up, every size in `css/why.css` is a multiple of one image pixel (`--u`), so the section is the image scaled to the window, and exactly its size from 1774 px up (887 px tall there, as in the image). Below 1200 px it reflows with fixed sizes: the points go under the message, and the text stays at 13 px or more.
+- **Background:** `assets/backgrounds/why-silk.webp` (23 KB), made from the client's image with its text and panel filled in smoothly, so the silk waves are the image's own. The team photo is no longer shown in this section; `why.webp` is kept.
+- **Heading:** serif label (Shippori Mincho B1) between fading lines; Mincho title 66 px with tight spacing; 開発会社 at 81 px in a blue gradient; a diamond between two fading lines under it.
+- **Panel:** white, 28 px corners; on the left the two paragraphs, each opened by a bold lead line with a blue bar, a light line between them (the second paragraph is set smaller, as in the image); on the right the four points as stacked cards, each with its icon on a soft octagon (`assets/icons/why-octagon.svg`), a short blue divider, a heading and one line.
+- **Measured against the image at 1774 px:** section 887 px tall, panel at 320 to 830 px, title line 1 within 5 px of the image, rule centre at 298 px, cards 110 px high.
+- **Kept from the site, not the image:** all text (the image's Japanese sample text was placeholder text), and the icons (the image shows a shield and a headset for the second and fourth points; the site's layers and refresh icons were kept because they match the points' meaning).
+- **Checks:** renders at 1920, 1774, 1440, 1200, 1199, 820, 390 and 320 px; the animations with normal motion; the join with the numbers band; the opening still ends with the page shown; no console errors.
+- **Undo:** to go back to v1, copy `previous/why-v1-2026-12-17/why.css` into `css/` (and set `why.css?v=1` in `index.html`); to remove both, delete the `why.css` link.
+
+#### Why HackLab (01) made compact (2026-12-17, v3)
+
+Request: the v2 sizes were far too large; scale everything down so the section looks neat and compact.
+
+- **Why it was large:** v2 grew with the window to match the 1774 px image, so at 1440 px the title was 54 px, the lead lines 24 px and the body 16 px, bigger than every other section (titles 43 px, text 14 to 15 px).
+- **Now:** fixed pixel sizes that no longer grow with the window. Label 14 px, title 34 px (開発会社 40 px), lead lines 17 px, body 14.5 px, point headings 15 px, point text 13 px, icons 48 px, panel up to 1100 px wide with 18 px corners, thin 1 px rules and dividers. Both paragraphs are now the same size.
+- **Tablets (600 to 1199 px):** title 30 px; the points sit under the message in two columns. **Phones:** title 22 px or less, the points in one column, text 13 px or more.
+- **Same design as v2:** silk background, serif label, gradient 開発会社, diamond rule, one white panel, octagon icons. No text changed.
+- **Checks:** renders at 1920, 1440, 1200, 1199, 820, 390 and 320 px; normal-motion entrance and the join with the numbers band; the opening still ends with the page shown; no console errors.
+- **Undo:** v2 is in `previous/why-v2-2026-12-17/` (copy its `why.css` into `css/` and set `why.css?v=2`).
+
+### Numbers band redesigned (2026-12-17)
+
+Request: the band under Why HackLab (16+ / 2 / 10年+ / 12+) looked plain; make it more striking and sophisticated.
+
+- **Ground:** a deep navy band in the hero's and footer's blues, between the two light sections: two soft static glows, a faint dot matrix on the right (a nod to the footer's LED board) and a cyan hairline along the top. The pale feathers section-bg.css drew on this band are replaced.
+- **Layout:** four columns lined up with the Why panel above (1100 px wide), left-aligned. Each column opens with a thin vertical rule, cyan beside the figure, then fading out.
+- **Type:** figures in Montserrat (already loaded for the footer; Outfit was never loaded, so they had fallen back to Noto Sans JP) at 60 px, white fading to sky blue, "+" in the brand cyan (#00c7f1). Label 15 px bold white, the line under it 12 px in muted sky blue.
+- **Motion:** the columns rise 14 px (no blur), the count-up is kept, and a short cyan bar draws in under each figure. With reduced motion everything is shown at once.
+- **Tablets:** 2 × 2, figures 50 px. **Phones:** 2 × 2, figures 38 px, labels wrap inside their column.
+- No text changed. New file `css/numbers.css`, linked after `why.css` in `index.html`.
+- **Checks:** renders at 1920, 1440, 1199, 820, 390 and 320 px; no text overflows its column; entrance with normal and reduced motion; the opening still ends with the page shown; no console errors.
+- **Undo:** remove the `numbers.css` link from `index.html` (the page before the change: `previous/numbers-2026-12-17/index.html`).
+
+### Sky redesign of the whole page (2026-12-18)
+
+Request: redesign everything except the main visual (hero), the footer and the opening, in the style of
+meteornova.co.jp, with a background like that site's but in light sky blue; palette white and light sky blue.
+
+- **Background:** a fixed backdrop behind the page: white to pale sky, a sky dot grid every 30 px, three wide faint
+  rings, and five slow meteors (one crosses a short stretch every few seconds; none with reduced motion). Over it, a
+  layer that scrolls with the page: soft sky blobs, three wave bands with a thin line, light diagonal streaks and
+  pills (all static). The sections no longer have their own grounds; Strengths, History and Contact (and Products,
+  Company in a paler tone) carry a translucent sky band that fades in and out.
+- **Headings (all sections):** a spaced English eyebrow in Montserrat between gradient lines and four-point stars,
+  a Mincho title 36 px (30 px on tablets, 24 px or less on phones) with a sky-gradient accent, a 15 px lead. History
+  and Company put the heading on the left of their two columns, with the eyebrow line on one side only.
+- **Cards:** white with a thin sky border, soft blue shadow, 20 to 28 px corners; numerals in Mincho with a sky
+  gradient; pill tags and pill buttons in a sky gradient.
+- **Per section:** Why (panel and cards), Numbers (now a light band: Mincho figures in a sky gradient, hairline
+  separators, a short bar drawing in under each label; replaces the navy band of 2026-12-17), Strengths (glass icon
+  orbs, sky proof panels), Services (sky glow cards, pill buttons; the 緊急 badge stays coral, the shield icon is
+  recoloured sky), Products, Works (cases, the light feature card), Industries (sky pill tabs, card stage, numbered
+  examples), History (each year a white card on a sky rail that fills as you scroll; the latest year highlighted),
+  Team (member cards with the photos in a sky duotone, full colour on hover; the 8x9 card with a still sky pixel
+  grid), Company (the table as one white card; it was white text on a ground that is now gone), Contact (white form
+  card, mid sky-blue panel, sky fields, chips and send button). Header: recoloured only (white bar with a sky
+  hairline, sky underline and progress line, sky menu panel); its layout and the cyan 無料で相談する button stay.
+- **Text:** no text added or removed (checked against the backup). Hidden, files kept: the Why silk background,
+  the History city photo and the Company photo.
+- **Fonts:** Montserrat 500 and 600 added to the existing Google Fonts request (only 400 was loaded).
+- **Files:** new `css/sky.css` (loaded last, every rule starts with `html.sky`); `css/numbers.css` rewritten;
+  `index.html`: `class="sky"` on `<html>`, the backdrop and blob shapes before the header, the decoration layer as
+  the first child of `<main>` (all `aria-hidden`), the shield icon's colours, the font request, version bumps.
+- **Motion and cost:** one new animation (the meteors, small elements, transform and opacity only); the 8x9 card's
+  drifting grid was stopped. No blur or backdrop-filter.
+- **Checks:** 1920, 1440, 1199, 820, 390 and 320 px: no sideways overflow, no text cut off in any card; every
+  animated element ends visible with normal motion; reduced motion shows everything and no meteors; the opening
+  still ends on the hero; hero → Why and Contact → footer joins; about 60 fps idle and scrolling in headless Chrome
+  at 1440; no console errors. Not checked: Safari, Firefox, real phones.
+- **Undo:** removing the `sky.css` link and `class="sky"` from `index.html` takes off most of it (the numbers band
+  stays light). For the exact page before the change, copy `index.html` and `css/` back from
+  `previous/sky-before-2026-12-18/` (it also holds `js/main.js`, unchanged).
+
+#### Sky redesign refined (2026-12-18, sky v2)
+
+Request: review the work and make everything (except hero, footer and opening) more compelling and premium.
+
+- **Header:** no bar once scrolled. The logo, the menu button and the 無料で相談する button float as white islands
+  with a fine sky line; from 1100 px the links sit in one white pill, each with a small sky dot (current section:
+  deeper dot with a halo, pale sky pill). Over the film the pill is clear with a thin white line. The cyan button
+  keeps its colour, icon and halo, now pill-shaped. The English words that slid in on hover are no longer shown
+  (still in the markup). Uneven link spacing fixed (links are now as wide as their text).
+- **Cards:** every card has a white inner edge with a fine sky line just outside and a longer, softer shadow, so
+  they read as lit glass (one change to the card tokens).
+- **Headings:** a soft white light behind each section heading lifts it off the rings and dots; the same behind each
+  figure in the numbers band.
+- **Company:** the heading is centred over one wide card: a sky brand plate with the logo (rings, dot grid, a star;
+  decoration only) beside the table. Below 900 px the plate is a band above the table.
+- **Contact:** the three reassurances are white pills (from 900 px).
+- **Background:** a periwinkle tint in four of the blobs, a richer aqua, and twelve small four-point sparkles in the
+  margins (five breathe slowly; still with reduced motion).
+- **Markup:** `index.html`: the Company card wrapper and brand plate, the sparkles, four blob classes. No text added
+  or removed (checked against the backup).
+- **Checks:** 1920, 1440, 1199, 1100, 820, 390, 320 px: no overflow, no clipped text; header in all three states
+  (over the film, scrolled, phone menu); every animated element ends visible; opening ends on the hero; about
+  60 fps in headless Chrome; no console errors. Not checked: Safari, Firefox, real phones.
+- **Undo (to v1):** copy `index.html` and `css/sky.css` back from `previous/sky-v1-2026-12-18/`.
+
+### Inquiry page (2026-12-18)
+
+Request: give the inquiry form a page of its own, take the section off the top page, and send every call-to-action
+button there.
+
+- **New page `contact/index.html`** (URL `/contact/`, like `/privacy/`): the same header, sky backdrop and footer as
+  the top page, no opening animation. The contact section is moved there with its markup unchanged (same text,
+  same form, same Web3Forms key and Google Form fields), so `css/contact.css` and `css/sky.css` style the card as
+  before. Its heading is now the page heading (`h1`, 40 px from 1200 px; the "09" index, which was hidden, is gone).
+- **New on that page** (`css/contact-page.css`, `js/contact-page.js`):
+  - from 1200 px a dotted orbit round the heading; a paper plane in a white disc flies once along it as the page
+    opens and leaves a sky comet trail (about 2.6 s; still under reduced motion, where it simply sits at the end);
+  - a ring round step 01 (フォームを送信) fills a third for each required field completed; at three of three the send
+    button lights up (a deeper glow and one light sweep); after sending, step 01 is ticked and step 02
+    (担当者よりご連絡) glows softly until 別の内容を送る;
+  - the header shows its floating islands from the start (there is no film behind it here);
+  - links can preset the form: `?topic=` (an option's value) ticks that option, `?industry=` writes 【業界】… into
+    the message, as the top page's Works tabs did before.
+  - Page title お問い合わせ | 株式会社ハックラボ and a meta description built from the section's own sentences.
+- **Top page:** the section is removed; `css/contact.css` is no longer loaded there. Every button and link to it now
+  opens `contact/`: the header button, the hero button, the footer link and footer button, the Services card's
+  相談する (`?topic=レガシーシステム刷新`) and the eleven industry links in Works (`?industry=…`). The product links
+  (ほいくのわ / AIダイエットコーチ) still go to the product pages' own forms, as before.
+- **Closing banner (new, top page):** the page now ends on a slim sky banner above the footer, as the reference's
+  top page does: the section's eyebrow, heading and two lead sentences in white, a white 無料で相談する pill to
+  `contact/`, and a still orbit with the paper plane round the button (`css/sky.css`, "closing banner").
+- **Links from elsewhere:** `privacy/` (two links) and `lp/hnavi-conference-2026/` now point to `contact/`; an old
+  link to `/#contact` (bookmarks, other sites) is sent on to `contact/` by one line in the top page's head.
+  `sitemap.xml` lists `/contact/`.
+- **Fixed on the way:** a link from another page to a section of the top page (`../#works`) used to end on the hero
+  after the opening (the browser cannot scroll while the opening holds the page). The opening now ends on that
+  section (`js/main.js`, `toLinkedSection`); the opening itself is unchanged. The form code and the industry
+  pre-fill moved from `js/main.js` to `js/contact-page.js`.
+- **Checks:** 1920, 1440, 1199, 1100, 820, 390, 320 px on both pages: no overflow, no clipped text, no console errors;
+  the form end to end (validation, the ring, the ready state, sending, the thank-you, 別の内容を送る) with every
+  outside request blocked: nothing was sent; topic and industry presets; all 67 local links and assets answer 200;
+  `/#works`, `/#company`, `/#strengths` land on their sections after the opening; `/#contact` opens the new page;
+  the opening runs as before; about 60 fps during the plane's flight. Not checked: Safari, Firefox, real phones.
+- **Undo:** delete `contact/`, `css/contact-page.css` and `js/contact-page.js`, remove the "closing banner" block at the
+  end of `css/sky.css`, and copy `index.html`, `js/main.js`, `sitemap.xml`, `privacy/index.html` and
+  `lp/hnavi-conference-2026/index.html` back from `previous/contact-page-before-2026-12-18/`.
+
+### Company redesigned, and motion across the page (2026-12-18)
+
+Request: add polished animation effects that suit the page's content, and make the Company section (会社概要) as
+clean as possible.
+
+- **Company (`css/company.css`, new; markup in `index.html`):** one card in two parts. On the left the company's
+  identity on a pale sky panel: the logo, 株式会社ハックラボ in the titles' serif, HAKKU LABO, K.K. and the corporate
+  number in Montserrat, and a few orbit rings in the corner. On the right the other four facts in a 2 × 2 sheet with
+  a fine cross between them, each under a small line icon (calendar, person, pin, briefcase). Same facts and words
+  as before; the establishment note and the postcode now sit on their own smaller lines, and the three lines of
+  事業内容 are a list. From 1100 px the identity is a column; 600–1099 px it is a band on top; below 600 px
+  everything is stacked. The old brand plate and table rules were taken out of `css/sky.css`.
+- **Company entrance:** the card stays in place and fills itself in: the orbit turns into place (the planet swings
+  along its ring), the identity lines rise one by one, the cross grows out from its centre, the icons pop in, the
+  values rise and the corporate number rolls into place digit by digit (`js/motion.js`; the number stays readable
+  for screen readers and is plain text again at the end). About 1.9 s.
+- **Motion elsewhere (`css/motion.css`, `js/motion.js`, both new):** every section eyebrow draws its two lines
+  outwards from the word (the star first); the sky-blue words of every section title and of Why's title catch one
+  soft light once the title is in; Strengths' icon orbs spring in on the photo's edge and send out one ring;
+  Development & Support's illustrations float up into their cards and lift a little on hover; the Ray Kids phones
+  slide up out of their panel and each case's icon tile pops in; each History dot sends out one ripple as it lights
+  up and its year catches the light; in the closing banner the paper plane flies its orbit once, drawing its trail,
+  and its halo pulses as it lands. The eyebrow and title effects also apply on `contact/`.
+- **Limits:** everything plays once (nothing loops) and only moves transform, opacity, clip-path or a small
+  background, on small boxes; both orbits are drawn on their own layer while they move. Everything sits inside
+  `prefers-reduced-motion: no-preference` and needs the `js` class: with reduced motion or without script the page
+  shows the finished state.
+- **Checks:** 1920 to 320 px: no overflow, no clipped text, no console errors, every Company line on one line at 16
+  widths; same words as before (only the line splits changed); fonts confirmed with CDP (Shippori Mincho B1 for the
+  name, Montserrat for the English name and number); frames of every effect looked at; `/#company`, `/#history`
+  still land on their sections after the opening. Cost on this GPU-less VM, as Chrome CPU time over the 3 s in which
+  Company and the banner come in: median 491 ticks against 408 for the page before (the first version cost 557; the
+  ring drawing was replaced by a turn and the timings tightened); the flight alone about 60 ticks. Not checked:
+  Safari, Firefox, real phones.
+- **Undo:** remove the `company.css`, `motion.css` and `motion.js` links (and the `motion.css` link in
+  `contact/index.html`), then copy `index.html`, `css/sky.css` and `contact/index.html` back from
+  `previous/motion-company-before-2026-12-18/`.
+
+### Strengths: new pictures in the six cards (2026-12-18)
+
+Request: put the client's six new pictures into the six Strengths cards (01–06).
+
+- **Placement:** in the client's order, except that the 3rd and 4th pictures were swapped at the client's choice, so
+  each picture matches its card: 01 AI (laptop and glowing AI head), 02 mobile (phone, code, Android and Flutter),
+  03 full stack (servers and cloud among front-end, back-end and cloud logos), 04 operations (gear with refresh
+  arrows, checklist, flowchart), 05 legacy (レガシーシステム → モダンなシステム), 06 education (cap and learning icons).
+- **Files:** `assets/strengths/s0N-…-visual-640.webp` and `-1280.webp`, all 16:9. The browser picks the 640 file on
+  normal screens and the 1280 file on sharp ones (`srcset`/`sizes`). The 7th picture (education) was not 16:9, so
+  it is cropped from its top edge to keep the light-bulb tile clear of the card's edge. The old `*-tone.webp` photos
+  are kept and no longer used.
+- **Text:** no visible text changed. The six `alt` texts now describe the new pictures. Picture 05 has Japanese
+  words inside it (レガシーシステム, モダンなシステム, コスト削減, パフォーマンス向上, 運用の効率化); its `alt` repeats them.
+- **Checks:** 1440 (3 across), 1100 (2 across), 390 at 2× and 320: framing, the icon orb on each picture, the
+  file chosen, no failed requests or console errors.
+- **Undo:** copy `index.html` back from `previous/strengths-photos-before-2026-12-18/`.
+
+### Main visual redesigned for the new film (2026-12-18)
+
+Request: make the main visual work with the new film: text style and size in tune with it, better buttons with a
+more natural effect, a better treatment around the film so the film itself looks better, as refined as possible.
+
+- **Around the film (`css/hero.css`, new):** the three flat navy layers (left 90 %, top, bottom) made the left
+  half muddy, with the slide showing through behind the title. Now: a pool of shade centred on the copy (an
+  ellipse, 84 % in the middle), a light veil from the left that ends well before the presenter, and thin top and
+  bottom edges for the header and the controls. Every layer eases out along a curve (13 stops), so no band shows.
+  The presenter and the right half of the slide are not shaded at all.
+- **The film itself:** new copies `mv-vi2-1080.mp4` (1920×1080, 2.9 MB), `mv-vi2-720.mp4` (0.9 MB),
+  `mv-vi2-portrait.mp4` (810×1080, 1.2 MB) and stills `mv-vi2-poster*.webp`. Scaled up with Lanczos and lightly
+  sharpened (Chrome's own stretch of the 720p source was soft: hair, eyes and the earring lost detail), plus a
+  very light grade (+4 % contrast, +6 % saturation, a little blue in the shadows) so it meets the navy shade.
+  All baked into the files: nothing runs per frame. Same x264 settings as before (veryslow, 2 s keyframes).
+  The `mv-vi-*` files from earlier today stay for the undo.
+- **Type:** the title in Shippori Mincho B1 ExtraBold (the site's serif for figures and the company name), 62 px
+  at 1920, 52 px at 1440, 34 px on a 390 px phone (it was 80–90 px black gothic), spaced 0.07 em; 長く守る。 in pale
+  sky. Its letters now rise into their lines (no 3D flip). The English line, SCROLL and BG VIDEO are in Montserrat
+  (their IBM Plex Mono was never loaded, so they showed in the gothic). The lead is 15 px on two lines; its key
+  phrase has a thin sky underline instead of the highlighter.
+- **Buttons:** pills. 無料で相談する is white with navy type and a cyan disc (the header button's cyan); on hover the
+  pill turns pale sky and the arrow slides out while a second one slides in. 頼めることを見る is a hairline pill that
+  fills faintly on hover. The colour wipe is gone. Both follow the pointer by at most 6 × 4 px and their labels a
+  little more, then ease back (`js/hero.js`, new; these two buttons left main.js's stronger `magnetic` pull, which
+  every other button keeps). The notice, product links and video button got the same calm hover (colour and a
+  3 px arrow nudge).
+- **Text:** no words changed. The → character in 無料で相談する is now a drawn arrow in the disc.
+- **Checks:** 15 sizes from 1920×1080 to 320×568 (plus 600–767 px tablets): the hero fits the first screen
+  everywhere (320×568 included, which used to grow), no sideways overflow, the copy clear of the SCROLL cue and the
+  video button; fonts confirmed with CDP; hover and pointer-follow measured; the letters' entrance looked at frame
+  by frame; the right film per screen, one download, plays and loops; without script and with reduced motion the
+  finished hero shows over the graded still. Chrome CPU at 1920×944 without GPU (median of 3, VM under heavy
+  load): steady playback 842 ticks per 6 s against 806 before (decoding 1080p costs more, compositing it at
+  native size costs less); the first 3 s with the title coming in 591 against 477. Not checked: Safari, Firefox,
+  real phones.
+- **Undo:** remove the `hero.css` link and the `hero.js` script, then copy `index.html` back from
+  `previous/hero-before-2026-12-18/`.
 
 ## Found on the live site (for the renewal)
 

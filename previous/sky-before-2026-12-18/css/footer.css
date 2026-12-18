@@ -1,0 +1,208 @@
+/* ============ Footer, v4 (2026-12-14): built to the footer of tectory-seven.vercel.app ============
+   Same structure, sizes, colours, type and motion as the reference; only the texts (this site's links and
+   details) and the photo in the backdrop (this site's main visual, assets/video/mv-poster.webp) differ.
+   - a blue diagonal gradient; behind it at 6 % the photo, which drifts with the scroll; a canvas with an LED dot
+     board (js/footer-backdrop.js, v2 of 12-14: a sweeping band of light that writes and wipes 0x48; it replaced
+     the reference's turning network of dots and cubes, which is kept in previous/footer-v4-2026-12-14/); a veil;
+   - a 1200 px container with clamp(20px, 4vw, 40px) gutters; from 1240 px: logo + tagline (240 px), the link
+     columns behind a thin rule, and a ghost button; the copyright (Montserrat) and the privacy link under a rule.
+   Values are the reference's computed values. Loaded last; the site-wide rules that would leak in (the gothic
+   !important font rule, body letter-spacing, the brand/logo hover) are reset here.
+   The arch from Contact is switched off: the reference footer starts with a straight edge.
+   Undo: previous/footer-v3-2026-12-14/ (CSS, script and markup of the version before). */
+
+/* Contact ends straight, as the section above the reference footer does */
+body .contact::after {
+  content: none;
+}
+
+.tf {
+  --tf-gutter: clamp(20px, 4vw, 40px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(135deg, #134a8b 0%, #0a7ab8 50%, #00c7f1 100%);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.8;
+  font-weight: 400;
+  letter-spacing: normal;
+  font-feature-settings: "palt";
+  word-break: auto-phrase;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- backdrop ---------- */
+.tf__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(135deg, #134a8b 0%, #0a7ab8 50%, #00c7f1 100%);
+}
+.tf__photo {
+  position: absolute;
+  inset: -20% 0;
+  opacity: 0.06;
+  background: url("../assets/video/mv-poster.webp") 50% / cover no-repeat;
+}
+.tf__drift {
+  will-change: transform;
+}
+.tf__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.tf__veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0) 50%, rgb(0 0 0 / 0.2));
+}
+
+/* ---------- layout ---------- */
+.tf__container {
+  width: 100%;
+  max-width: calc(1200px + var(--tf-gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--tf-gutter);
+}
+.tf__top {
+  display: grid;
+  gap: 40px;
+  padding-block: 64px 48px;
+}
+@media (min-width: 1240px) {
+  .tf__top {
+    grid-template-columns: 240px minmax(0, 1fr) auto;
+    align-items: start;
+  }
+}
+
+/* ---------- brand ---------- */
+.tf__brand {
+  display: inline-block;
+  border-radius: 4px;
+  /* the logo in white, its 0x48 in the gradient's deep blue */
+  --logo-main: #fff;
+  --logo-ink: #fff;
+  --logo-knock: #134a8b;
+}
+.tf__logo {
+  display: block;
+  width: auto;
+  max-width: none;
+  height: 44px;
+}
+.tf__tagline {
+  max-width: 260px;
+  margin: 16px 0 0;
+  font-size: 13px;
+}
+.tf__nw {
+  white-space: nowrap;
+}
+
+/* ---------- link columns ---------- */
+.tf__cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 28px 24px;
+}
+@media (min-width: 1240px) {
+  .tf__cols {
+    grid-template-columns: repeat(5, auto);
+    justify-content: space-between;
+    padding-left: 40px;
+    border-left: 1px solid rgb(255 255 255 / 0.22);
+  }
+}
+.tf__colTitle {
+  margin: 0 0 12px;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.tf__cols ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tf__cols li + li {
+  margin-top: 6px;
+}
+.tf__cols a,
+.tf__bottom a {
+  color: inherit;
+  font-size: 13.5px;
+  text-decoration: none;
+  text-shadow: 0 1px 2px rgb(4 30 70 / 0.35);
+  text-underline-offset: 3px;
+}
+.tf__cols a:hover,
+.tf__bottom a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- ghost button ---------- */
+.tf__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 26px;
+  border: 1px solid rgb(255 255 255 / 0.55);
+  border-radius: 6px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, box-shadow 0.25s, color 0.2s, filter 0.2s;
+}
+.tf__btn:hover {
+  background: rgb(255 255 255 / 0.08);
+  border-color: #fff;
+}
+.tf__btnIcon {
+  display: block;
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  transition: translate 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- bottom row ---------- */
+.tf__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-block: 22px 30px;
+  border-top: 1px solid rgb(255 255 255 / 0.22);
+  font-size: 12.5px;
+}
+.tf__bottom p {
+  margin: 0;
+  letter-spacing: 0.04em;
+}
+/* Montserrat, as in the reference (the site-wide gothic rule is !important, so this needs the same) */
+body .tf .tf__bottom p {
+  font-family: "Montserrat", "Noto Sans JP", sans-serif !important;
+}
+
+/* ---------- focus ---------- */
+.tf :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+  border-radius: 4px;
+}

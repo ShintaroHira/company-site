@@ -1,0 +1,100 @@
+/* ============ Opening, v2 (2026-12-16) ============
+   The logo is built from glass fragments that fly in on a swirl (js/intro.js draws them on a canvas); this
+   file sets the stage around it, in the light, quiet look of the reference (intloop.com):
+   - a pale grey-blue ground in place of the blue glow, sun bloom, ripples, sparks and halo (removed from the
+     markup); the iris that opens onto the page is kept;
+   - the logo exactly in the middle of the screen (it sat 135 px low before: the old decorative layers took
+     grid rows), the tagline under it;
+   - the SVG logo stays hidden while the pieces fly and is shown when they have all landed (.is-formed), so
+     the mark ends up as crisp vector art; its own draw-in animation is off, the light sweep is kept;
+   - on exit the tagline fades without the old blur (lighter on machines without a GPU).
+   Undo: remove this file's tag and js/intro.js (see previous/intro-2026-12-16/). */
+
+.loader__bg {
+  background:
+    radial-gradient(60% 55% at 50% 50%, rgb(255 255 255 / 0.75), rgb(255 255 255 / 0) 70%),
+    linear-gradient(100deg, #f7f9fb 0%, #eef3f8 50%, #e3ebf4 100%);
+}
+
+/* While the stage covers the screen, the page under it is not drawn: without a GPU the browser otherwise
+   repaints the whole page on every frame of the pieces (measured at 1440 px: about 30 → 60 frames a second).
+   It only changes visibility, not layout; the page shows again the moment the iris starts to open (main.js
+   removes .is-loading as it adds .is-done). The iris mask, too, is only needed from then on. */
+.js body.is-loading > :not(.loader) {
+  visibility: hidden;
+}
+.loader:not(.is-done) .loader__bg {
+  -webkit-mask: none;
+  mask: none;
+}
+
+.loader__shards {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  pointer-events: none;
+}
+
+/* the logo in the exact middle; the tagline hangs under it */
+.loader__inner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: block;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.6s ease;
+}
+.loader__tagline {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + clamp(18px, 2.7vw, 30.6px));
+  translate: -50% 0;
+}
+.loader__tagline .char {
+  animation-delay: calc((2.3s + var(--i) * 0.05s) * var(--t));
+}
+
+/* the vector logo: final state at once, shown when the pieces have landed */
+.intro-logo {
+  opacity: 0;
+}
+.loader.is-formed .intro-logo {
+  opacity: 1;
+}
+.intro-logo__block {
+  fill-opacity: 1;
+  stroke: none;
+  filter: none;
+  stroke-dasharray: none;
+  stroke-dashoffset: 0;
+  animation: none;
+}
+.intro-logo__knock {
+  opacity: 1;
+  animation: none;
+}
+.intro-logo__letter {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+/* while the page behind settles (before .is-running): the counter shows, the tagline waits for its letters */
+.loader:not(.is-running) .loader__meta {
+  animation-play-state: running !important;
+}
+.loader:not(.is-running) .loader__tagline {
+  visibility: hidden;
+}
+
+/* exit: the pieces take the logo away; the tagline simply fades */
+.loader.is-shattering .loader__inner,
+.loader.is-done .loader__inner {
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  filter: none;
+}

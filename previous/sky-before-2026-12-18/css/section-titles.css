@@ -1,0 +1,36 @@
+/* ============ Section titles in Mincho (2026-12-13) ============
+   Loaded last (after style.css, section-grounds.css and typography.css). Changes only how the section titles
+   look: the Why statement, every .section-title, and the Works industry heading. The text, the colours
+   (navy ink + blue accent), the white glow, the reveal and the rule under the titles stay as they were.
+   Font: Shippori Mincho B1 (Google Fonts) in ExtraBold 800, an elegant Mincho common on refined Japanese
+   sites. It replaces the Yuji Syuku brush font tried earlier the same day.
+   Sizes (2026-12-14, second step, the same curve as typography.css): 49.5/1672 of the section width from
+   1200 px (originally 64, then 59), 34 px on tablets (44, then 40), 24.5 px on phones (30, then 28).
+   Letter-spacing 0.04em (0.03em on tablets, 0.02em on phones), so the titles break into the same lines as before.
+   Undo: remove the section-titles.css link from index.html. */
+.section-title,
+.why__title {
+  font-family: "Shippori Mincho B1", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  font-weight: 800;
+  font-synthesis: none;
+  font-feature-settings: normal;
+  font-size: calc(49.5 * var(--uf, var(--u)));
+  line-height: calc(67 * var(--uf, var(--u)));
+  letter-spacing: 0.04em;
+}
+@media (max-width: 1199px) {
+  .section-title,
+  .why__title {
+    font-size: 34px;
+    line-height: 1.36;
+    letter-spacing: 0.03em;
+  }
+}
+@media (max-width: 599px) {
+  .section-title,
+  .why__title {
+    font-size: 24.5px;
+    line-height: 1.42;
+    letter-spacing: 0.02em;
+  }
+}

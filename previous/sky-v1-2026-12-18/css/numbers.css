@@ -1,0 +1,200 @@
+/* ============ Numbers band (after section 01), sky redesign (2026-12-18) ============
+   Loaded after style.css, typography.css, section-bg.css and layout-scale.css (same selectors or stronger, later file).
+   Part of the sky redesign (css/sky.css): open on the page's sky backdrop, straight under the Why panel, like the
+   reference site's numbered lists:
+   - four columns lined up with the Why panel (1100 px), divided by thin sky hairlines that fade at both ends;
+   - the figures in Shippori Mincho (the titles' serif) with a sky gradient, "+" in sky blue; a short sky bar draws in
+     under each figure as the band comes into view; the label in the page's navy, the line under it muted.
+   No text changed; the count-up is kept. No blur, no filters.
+   The navy version of 2026-12-17 is in previous/sky-before-2026-12-18/css/numbers.css.
+   Undo: remove the numbers.css link from index.html. */
+
+.numbers {
+  background: none;
+  color: var(--sky-ink, #0f2446);
+}
+.numbers__inner {
+  width: min(100% - 96px, 1100px);
+  padding: 8px 0 72px;
+}
+.numbers__grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 0;
+  row-gap: 0;
+}
+.number {
+  align-items: center;
+  padding: 6px 16px 8px;
+  text-align: center;
+}
+.number::before,
+.number + .number::before {
+  content: none;
+}
+.number + .number::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 0;
+  display: block;
+  width: 1px;
+  background: linear-gradient(180deg, rgb(118 184 236 / 0), rgb(118 184 236 / 0.55) 30%, rgb(118 184 236 / 0.55) 70%, rgb(118 184 236 / 0));
+}
+
+/* the site-wide gothic rule is !important and matches the digits' own spans, so they need the same */
+.numbers .number__value > span[data-count] {
+  font-family: "Shippori Mincho B1", "Noto Serif JP", serif !important;
+}
+.numbers .number__value sup {
+  font-family: "Montserrat", "Noto Sans JP", sans-serif !important;
+}
+.numbers .number__value {
+  font-family: "Shippori Mincho B1", "Noto Serif JP", serif !important;
+  font-size: 58px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: #196cbc;
+}
+.number__value > span[data-count] {
+  text-align: center;
+  background: linear-gradient(170deg, #1767c4 10%, #2f95e6 55%, #6cc2f6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.number__unit {
+  margin-left: 0.08em;
+  padding: 0.02em 0 0.08em;
+}
+.number__value sup {
+  font-size: 0.42em;
+  font-weight: 400;
+  color: #45a6ec;
+}
+.number__value small {
+  font-size: 0.3em;
+  font-weight: 700;
+  color: #196cbc;
+}
+
+/* the short sky bar between the figure and the label */
+.number__label {
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #0f2446;
+}
+.number__label::before {
+  width: 28px;
+  height: 2px;
+  margin: 18px auto 12px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, #1a72cf, #5cbaf4);
+  transform-origin: center;
+}
+.js .numbers__grid[data-anim=stagger] .number__label::before {
+  transform: scaleX(0);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(450ms + var(--i, 0) * 110ms);
+}
+.js .numbers__grid[data-anim=stagger].is-in .number__label::before {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .numbers__grid[data-anim=stagger] .number__label::before {
+    transform: none;
+    transition: none;
+  }
+}
+.numbers .number__sub {
+  margin-top: 3px;
+  font-family: "Montserrat", "Noto Sans JP", sans-serif !important;
+  font-size: 12px;
+  line-height: 1.6;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: #6b7a94;
+}
+
+/* a short rise for the columns (the shared stagger flies 70 px with a blur, too much for a band this size) */
+.js .numbers__grid[data-anim=stagger] > * {
+  transform: translateY(14px);
+  filter: none;
+  transition-duration: 0.9s;
+  transition-delay: calc(var(--i, 0) * 110ms);
+}
+.js .numbers__grid[data-anim=stagger].is-in > * {
+  transform: none;
+}
+
+/* ---- tablets: two by two ---- */
+@media (max-width: 1199px) {
+  .numbers__inner {
+    width: min(100% - 64px, 760px);
+    padding: 8px 0 64px;
+  }
+  .numbers__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 36px;
+  }
+  .number:nth-child(3)::before {
+    content: none;
+  }
+  .numbers .number__value {
+    font-size: 50px;
+  }
+  .number__label {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .number__label::before {
+    width: 26px;
+    height: 2px;
+    margin: 16px auto 10px;
+  }
+  .numbers .number__sub {
+    margin-top: 3px;
+    font-size: 12px;
+  }
+}
+
+/* ---- phones ---- */
+@media (max-width: 599px) {
+  .numbers__inner {
+    width: calc(100% - 32px);
+    padding: 4px 0 56px;
+  }
+  .numbers__grid {
+    row-gap: 28px;
+  }
+  .number {
+    padding: 0 8px 2px;
+  }
+  .number + .number::before {
+    top: 6px;
+    bottom: 6px;
+  }
+  .numbers .number__value {
+    font-size: 40px;
+  }
+  .number__label {
+    font-size: 13px;
+    line-height: 1.55;
+    letter-spacing: 0.02em;
+    word-break: auto-phrase;
+    overflow-wrap: anywhere;
+  }
+  .number__label::before {
+    width: 22px;
+    margin: 12px auto 8px;
+  }
+  .numbers .number__sub {
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    word-break: auto-phrase;
+    overflow-wrap: anywhere;
+  }
+}

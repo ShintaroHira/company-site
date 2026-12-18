@@ -1,0 +1,647 @@
+/* ============ Industries (業界ごとの課題に、合わせてつくります。) — renewal, 2026-12-14 ============
+   The block at the foot of Works, restyled in the language of the Works cards above it:
+   - the heading as in Works: "—— INDUSTRIES ——", the title in the shared Mincho size, the note, a short blue bar;
+   - the eleven industries as one white index bar, a numbered cell each; the chosen one is blue, and during the
+     autoplay a thin line fills along its foot (the line's animation still drives the rotation in main.js);
+     below 1100 px the bar becomes a row of pills that scrolls sideways;
+   - the chosen industry in one white card: the photo on the left with its number, its English name, the
+     sample UI and the photo credit, and on the right the kicker, the heading, the text, the technologies,
+     the three development examples and the consult button. Below 1100 px the photo sits on top.
+   No markup, text or behaviour changed. The slow zoom on the photo (a 16 s animation repainting the whole
+   picture) is gone; a new photo now fades in. Every rule is scoped to #industries so the older .ind rules in
+   style.css, typography.css and layout-scale.css cannot reach through. Loaded last.
+   Undo: README, "Industries renewal". */
+
+#industries {
+  --k: 1px;
+  --ink: #0b1a38;
+  --body: #4b5567;
+  --blue: #0a55d6;
+  --line: #e3eaf4;
+  margin-top: clamp(84px, 9vw, 140px);
+}
+@media (min-width: 900px) {
+  #industries {
+    --k: min(1px, calc((100cqw - 112px) / 1168));
+  }
+}
+
+/* ---------- heading (as in Works) ---------- */
+#industries .ind__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: calc(44 * var(--k));
+  text-align: center;
+}
+#industries .ind__head .section-label {
+  order: 1;
+  gap: 20px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  word-spacing: 0;
+  color: #0a55e0;
+}
+#industries .ind__head .section-label::before,
+#industries .ind__head .section-label::after {
+  width: 48px;
+  height: 1.5px;
+  background: #4f86ef;
+}
+#industries .ind__head .section-label::after {
+  margin-left: -0.1em;
+}
+#industries .ind__title {
+  order: 2;
+  margin-top: 14px;
+}
+#industries .ind__title .accent {
+  color: #0558e0;
+}
+#industries .ind__note {
+  order: 3;
+  margin-top: 14px;
+  font-size: 13px;
+  line-height: 1.9;
+  letter-spacing: 0.06em;
+  color: #4f5d75;
+}
+#industries .ind__head .title-rule {
+  order: 4;
+  width: 72px;
+  height: 4px;
+  margin-top: 20px;
+  border-radius: 2px;
+  background: #0a5ef0;
+}
+/* the first line of the note reads as the description, the ※ line stays small */
+@media (min-width: 768px) {
+  #industries .ind__note::first-line {
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    color: #24395a;
+  }
+}
+@media (min-width: 1200px) {
+  #industries .ind__head {
+    --ph: calc(100cqw / 1920);
+  }
+  #industries .ind__head .section-label {
+    gap: calc(24 * var(--ph));
+    font-size: max(16px, calc(24.5 * var(--ph)));
+  }
+  #industries .ind__head .section-label::before,
+  #industries .ind__head .section-label::after {
+    width: calc(62 * var(--ph));
+  }
+  #industries .ind__title {
+    margin-top: calc(22 * var(--ph));
+  }
+  #industries .ind__note {
+    margin-top: calc(16 * var(--ph));
+    font-size: max(13px, calc(14.5 * var(--ph)));
+  }
+  #industries .ind__note::first-line {
+    font-size: max(15px, calc(19.5 * var(--ph)));
+    letter-spacing: 0.1em;
+  }
+  #industries .ind__head .title-rule {
+    width: calc(95 * var(--ph));
+    height: max(3px, calc(4.5 * var(--ph)));
+    margin-top: calc(24 * var(--ph));
+  }
+}
+
+/* ---------- layout: the index bar above the card ---------- */
+#industries .ind__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(20 * var(--k));
+}
+
+/* ---------- the industries: pills that scroll sideways (below 1100 px) ---------- */
+#industries .ind__tabs {
+  position: static;
+  display: flex;
+  gap: 8px;
+  margin: 0 calc(-1 * clamp(14.4px, 3.6vw, 36px));
+  padding: 4px clamp(14.4px, 3.6vw, 36px) 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+}
+#industries .ind__tab {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: baseline;
+  gap: 8px;
+  height: auto;
+  padding: 10px 18px 11px;
+  border: 1px solid #dce6f2;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 6px 14px -10px rgb(28 74 140 / 0.35);
+  color: #26344d;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  scroll-snap-align: start;
+  transition: background-color 0.25s, border-color 0.25s, color 0.25s;
+}
+#industries .ind__tab-no {
+  grid-row: auto;
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: #5f6c82;
+}
+#industries .ind__tab-ja {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+#industries .ind__tab-en {
+  display: none;
+}
+#industries .ind__tab:hover {
+  border-color: #b9cdea;
+  background: #f5f9ff;
+  color: var(--ink);
+}
+#industries .ind__tab[aria-selected="true"] {
+  border-color: transparent;
+  background: linear-gradient(180deg, #1272ea 0%, #0349c8 100%);
+  box-shadow: 0 10px 20px -12px rgb(0 70 200 / 0.75);
+  color: #fff;
+}
+#industries .ind__tab[aria-selected="true"] .ind__tab-no {
+  color: #fff;
+}
+#industries .ind__tab:focus-visible {
+  outline: 2px solid #0a5ef0;
+  outline-offset: 3px;
+}
+/* the autoplay line along the foot of the chosen industry */
+#industries .ind__tab-bar {
+  left: 18px;
+  right: 18px;
+  bottom: 5px;
+  width: auto;
+  height: 2px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.75);
+}
+
+/* ---------- the industries: one white index bar (from 1100 px) ---------- */
+@media (min-width: 1100px) {
+  #industries .ind__tabs {
+    display: grid;
+    grid-template-columns: repeat(11, minmax(0, 1fr));
+    gap: calc(4 * var(--k));
+    margin: 0;
+    padding: calc(6 * var(--k));
+    overflow: visible;
+    border: 1px solid #e1e9f4;
+    border-radius: calc(18 * var(--k));
+    background: #fff;
+    box-shadow: 0 calc(12 * var(--k)) calc(30 * var(--k)) calc(-14 * var(--k)) rgb(28 74 140 / 0.17), 0 1px 2px rgb(28 74 140 / 0.04);
+  }
+  #industries .ind__tab {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: calc(3 * var(--k));
+    min-height: calc(66 * var(--k));
+    padding: calc(10 * var(--k)) 4px calc(12 * var(--k));
+    border: 0;
+    border-radius: calc(13 * var(--k));
+    background: transparent;
+    box-shadow: none;
+    text-align: center;
+  }
+  /* hairlines between the cells, hidden next to the chosen one */
+  #industries .ind__tab + .ind__tab::before {
+    content: "";
+    position: absolute;
+    left: calc(-2.5 * var(--k));
+    top: 50%;
+    width: 1px;
+    height: 34%;
+    translate: 0 -50%;
+    background: #e3eaf4;
+  }
+  #industries .ind__tab[aria-selected="true"]::before,
+  #industries .ind__tab[aria-selected="true"] + .ind__tab::before {
+    content: none;
+  }
+  #industries .ind__tab-no {
+    font-size: max(11px, calc(12 * var(--k)));
+  }
+  #industries .ind__tab-ja {
+    font-size: max(13px, calc(15.5 * var(--k)));
+    letter-spacing: 0.04em;
+  }
+  #industries .ind__tab:hover {
+    background: #f3f7fd;
+  }
+  #industries .ind__tab[aria-selected="true"] {
+    background: linear-gradient(180deg, #1272ea 0%, #0349c8 100%);
+  }
+  #industries .ind__tab-bar {
+    left: 22%;
+    right: 22%;
+    bottom: calc(7 * var(--k));
+  }
+}
+
+/* ---------- the card ---------- */
+#industries .ind__stage {
+  padding: calc(10 * var(--k));
+  border: 1px solid #e1e9f4;
+  border-radius: calc(24 * var(--k));
+  background: #fff;
+  box-shadow: 0 calc(24 * var(--k)) calc(50 * var(--k)) calc(-26 * var(--k)) rgb(28 74 140 / 0.28), 0 1px 2px rgb(28 74 140 / 0.04);
+  overflow: visible;
+}
+/* every panel sits in the same cell, so the card is as tall as the tallest industry and the page below does
+   not jump while the industries rotate; the hidden ones are invisible (and out of the accessibility tree),
+   and their photos are not rendered, so they still load only when shown */
+#industries .ind__stage {
+  display: grid;
+}
+#industries .ind__panel {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+#industries .ind__panel[hidden] {
+  display: grid;
+  visibility: hidden;
+}
+#industries .ind__panel[hidden] .ind__media img {
+  display: none;
+}
+@media (min-width: 1100px) {
+  #industries .ind__panel {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    min-height: calc(560 * var(--k));
+  }
+  #industries .ind__body {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+/* the photo with its number, name, sample UI and credit */
+#industries .ind__media {
+  position: relative;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  border-radius: calc(16 * var(--k));
+  background: #12233f;
+  clip-path: none;
+}
+@media (min-width: 1100px) {
+  #industries .ind__media {
+    aspect-ratio: auto;
+    min-height: 100%;
+  }
+}
+#industries .ind__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: none;
+}
+#industries .ind__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgb(6 18 40 / 0.82) 0, rgb(6 18 40 / 0.68) calc(80 * var(--k) + 30px), rgb(6 18 40 / 0.26) calc(130 * var(--k) + 40px), transparent calc(190 * var(--k) + 50px)),
+    linear-gradient(0deg, rgb(6 18 40 / 0.84) 0, rgb(6 18 40 / 0.55) 44px, transparent 24%);
+  pointer-events: none;
+}
+#industries .ind__caption {
+  position: absolute;
+  left: calc(30 * var(--k));
+  top: calc(26 * var(--k));
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: calc(8 * var(--k));
+  margin: 0;
+  font-size: max(22px, calc(30 * var(--k)));
+  font-weight: 800;
+  font-stretch: 100%;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 1px 12px rgb(0 10 30 / 0.35);
+}
+#industries .ind__caption span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  opacity: 1;
+  color: #fff;
+}
+#industries .ind__caption span::after {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: rgb(255 255 255 / 0.7);
+}
+#industries .ind__ui {
+  position: absolute;
+  right: calc(22 * var(--k));
+  bottom: calc(22 * var(--k));
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 2px 16px;
+  width: min(250px, 56%);
+  padding: 14px 16px 12px;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.96);
+  box-shadow: 0 18px 36px -18px rgb(0 12 36 / 0.6);
+  color: var(--ink);
+}
+#industries .ind__ui-tag {
+  margin-bottom: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e8f1fe;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--blue);
+}
+#industries .ind__ui-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #4f5d75;
+}
+#industries .ind__ui-value {
+  font-size: 28px;
+  font-weight: 800;
+  font-stretch: 100%;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+#industries .ind__ui-value small {
+  margin-left: 2px;
+  font-size: 13px;
+  font-weight: 700;
+}
+#industries .ind__ui-spark {
+  width: 84px;
+  height: 30px;
+}
+#industries .ind__ui-spark polyline {
+  stroke: #0a62e8;
+}
+#industries .ind__ui-sub {
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px solid #e6ecf4;
+  font-size: 11px;
+  font-weight: 500;
+  color: #4f5d75;
+}
+#industries .ind__credit {
+  left: calc(30 * var(--k));
+  bottom: calc(14 * var(--k));
+  font-size: 10.5px;
+  letter-spacing: 0.03em;
+  color: #fff;
+}
+#industries .ind__credit:hover {
+  color: #fff;
+}
+@media (max-width: 599px) {
+  #industries .ind__media {
+    aspect-ratio: 16 / 11;
+  }
+  /* a short photo: the shades are measured in pixels so they still cover the name and the credit */
+  #industries .ind__media::after {
+    background:
+      linear-gradient(180deg, rgb(6 18 40 / 0.82) 0, rgb(6 18 40 / 0.7) 64px, rgb(6 18 40 / 0.3) 104px, transparent 150px),
+      linear-gradient(0deg, rgb(6 18 40 / 0.86) 0, rgb(6 18 40 / 0.66) 34px, transparent 70px);
+  }
+  #industries .ind__ui {
+    display: none;
+  }
+  #industries .ind__caption {
+    left: 18px;
+    top: 16px;
+    font-size: min(26px, 6.6vw);
+  }
+  #industries .ind__credit {
+    left: 18px;
+  }
+}
+
+/* the text side */
+#industries .ind__body {
+  display: flex;
+  flex-direction: column;
+  gap: calc(26 * var(--k));
+  padding: calc(34 * var(--k)) calc(38 * var(--k)) calc(32 * var(--k)) calc(44 * var(--k));
+}
+/* below 1100 px the photo sits on top; from 900 px the intro and the examples share a row under it */
+@media (max-width: 1099px) {
+  #industries .ind__body {
+    gap: 26px;
+    padding: 28px 22px 22px;
+  }
+}
+@media (min-width: 900px) and (max-width: 1099px) {
+  #industries .ind__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 40px;
+    padding: 32px 30px 26px;
+  }
+  #industries .ind__body .ind__cases {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+@media (max-width: 599px) {
+  #industries .ind__body {
+    padding: 26px 14px 16px;
+  }
+}
+#industries .ind__kicker {
+  align-self: flex-start;
+  display: inline-block;
+  margin: 0 0 calc(14 * var(--k));
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: #ebf3fe;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  color: var(--blue);
+}
+#industries .ind__intro h3 {
+  margin: 0 0 calc(12 * var(--k));
+  font-size: max(21px, calc(26 * var(--k)));
+  font-weight: 900;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  word-break: auto-phrase;
+  text-wrap: balance;
+  color: var(--ink);
+}
+#industries .ind__intro > p:not(.ind__kicker) {
+  max-width: 40em;
+  font-size: max(14px, calc(15 * var(--k)));
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+  color: var(--body);
+}
+#industries .ind__tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: calc(18 * var(--k));
+}
+#industries .ind__tech li {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #f4f7fb;
+  box-shadow: inset 0 0 0 1px #dfe7f1;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #2b3a52;
+}
+#industries .ind__cases {
+  margin-top: auto;
+  padding-top: calc(22 * var(--k));
+  border-top: 1px solid var(--line);
+}
+#industries .ind__cases-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: calc(6 * var(--k));
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--blue);
+}
+#industries .ind__cases-title::after {
+  content: "";
+  width: 24px;
+  height: 1.5px;
+  background: #8fb4ef;
+}
+#industries .ind__cases ol {
+  display: grid;
+  border: 0;
+}
+#industries .ind__cases ol li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: calc(9 * var(--k)) 0;
+  border: 0;
+  font-size: max(14px, calc(15 * var(--k)));
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0.03em;
+  word-break: auto-phrase;
+  text-wrap: pretty;
+  color: #14213d;
+}
+#industries .ind__cases ol li span {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #eef4fd;
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  color: var(--blue);
+}
+#industries .ind__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: calc(18 * var(--k));
+  padding: 11px calc(26 * var(--k));
+  min-height: max(46px, calc(50 * var(--k)));
+  border-radius: 999px;
+  line-height: 1.5;
+  word-break: auto-phrase;
+  text-wrap: balance;
+  background: linear-gradient(180deg, #1272ea 0%, #0349c8 100%);
+  box-shadow: 0 12px 22px -12px rgb(0 80 200 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.25);
+  font-size: max(14px, calc(15 * var(--k)));
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #fff;
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+#industries .ind__cta i {
+  color: #fff;
+}
+#industries .ind__cta:hover {
+  background: linear-gradient(180deg, #0f66d8 0%, #023fae 100%);
+  color: #fff;
+}
+#industries .ind__cta:focus-visible {
+  outline: 2px solid #0a5ef0;
+  outline-offset: 3px;
+}
+@media (max-width: 599px) {
+  #industries .ind__cta {
+    justify-content: center;
+    width: 100%;
+    gap: 10px;
+    padding-inline: 16px;
+    font-size: 13.5px;
+    letter-spacing: 0;
+    text-align: center;
+  }
+}
+
+/* ---------- switching industries: a light fade, no slow zoom ---------- */
+#industries .ind__panel.is-active .ind__media {
+  animation: none;
+}
+#industries .ind__panel.is-active .ind__media img {
+  animation: ind-fade 0.7s ease-out both;
+}
+@keyframes ind-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

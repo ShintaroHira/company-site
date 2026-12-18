@@ -1,0 +1,507 @@
+/* ============ Why HackLab (section 01), the client's design (2026-12-17, v2) ============
+   Loaded last, so it overrides the section's earlier rules in style.css, typography.css, section-titles.css and
+   layout-scale.css (same selectors, later file). Only this section changes; the numbers band below keeps its own rules.
+   Built from the client's image (1774 x 887 px). From 1200 px up every size is a multiple of --u, one pixel of that
+   image, so the section is the image scaled to the window, and exactly its size from 1774 px up.
+   - Background: soft blue silk waves (assets/backgrounds/why-silk.webp, made from the image with its text taken out);
+     the team photo is no longer shown here (the file is kept).
+   - Heading: serif label between fading lines, Mincho title with 開発会社 larger in a blue gradient, a diamond rule.
+   - One white panel: the two paragraphs on the left, each opened by a bold lead line with a blue bar; the four key
+     points as stacked cards on the right (icon on a soft octagon, a blue divider, heading and one line).
+   - Below 1200 px the layout reflows (points under the message) with fixed sizes.
+   The text stays the site's own: the image's sample text and two of its icons (shield, headset) were placeholders.
+   The markup has one wrapper, .why__panel, around the message and the points.
+   Undo: remove the why.css link from index.html; the earlier refinement (v1) is in previous/why-v1-2026-12-17/. */
+
+.why {
+  --u: calc(min(100cqw, 1774px) / 1774);
+  background: #f6f9fe;
+}
+.why__bg {
+  background: url("../assets/backgrounds/why-silk.webp") center top / 100% 100% no-repeat, #f6f9fe;
+}
+.why__bg img,
+.why__bg::after {
+  display: none;
+}
+
+.why__inner {
+  --u: calc(min(100cqw, 1774px) / 1774);
+  width: calc(1674 * var(--u));
+  padding: calc(54 * var(--u)) 0 calc(57 * var(--u));
+}
+
+/* ---- heading ---- */
+.why .why__label {
+  gap: calc(22 * var(--u));
+  font-family: "Shippori Mincho B1", "Noto Serif JP", "Times New Roman", serif !important;
+  font-size: calc(28 * var(--u));
+  line-height: calc(36 * var(--u));
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  word-spacing: 0.05em;
+  color: #0450cd;
+}
+.why__label::before,
+.why__label::after {
+  width: calc(122 * var(--u));
+  height: max(1px, calc(2 * var(--u)));
+  background: linear-gradient(90deg, rgb(4 80 205 / 0), #0450cd 85%);
+}
+.why__label::after {
+  background: linear-gradient(270deg, rgb(4 80 205 / 0), #0450cd 85%);
+}
+.why__label span {
+  display: none;
+}
+.why__title {
+  margin-top: 0;
+  font-size: calc(66 * var(--u));
+  line-height: calc(93.5 * var(--u));
+  font-weight: 800;
+  letter-spacing: -0.09em;
+  font-feature-settings: "palt";
+  color: #0a1440;
+  text-shadow: none;
+}
+.why__accent {
+  margin-right: calc(16 * var(--u));
+  font-size: calc(81 * var(--u));
+  line-height: calc(60 * var(--u));
+  letter-spacing: 0;
+  color: #0a55cc;
+  background: linear-gradient(172deg, #3d92f6 0%, #1667e0 38%, #0a52c8 62%, #2479ec 82%, #0a4fc2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.js .why__title[data-anim=reveal].is-in {
+  clip-path: inset(-20% -6% -20% -6%);
+}
+/* the rule: a small blue diamond between two lines that fade outwards */
+.why__rule {
+  position: relative;
+  width: calc(526 * var(--u));
+  height: calc(18 * var(--u));
+  margin: calc(12 * var(--u)) auto 0;
+  border-radius: 0;
+  background: none;
+}
+.why__rule::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: max(1px, calc(3 * var(--u)));
+  transform: translateY(-50%);
+  background: linear-gradient(90deg, rgb(22 129 238 / 0) 0%, rgb(22 129 238 / 0.55) 22%, #1681ee 46.2%, transparent 46.2% 53.8%, #1681ee 53.8%, rgb(22 129 238 / 0.55) 78%, rgb(22 129 238 / 0) 100%);
+}
+.why__rule::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(15 * var(--u));
+  height: calc(15 * var(--u));
+  border-radius: calc(2 * var(--u));
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: linear-gradient(135deg, #3d95f7, #0a55d2);
+}
+
+/* ---- the panel ---- */
+.why__panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(836 * var(--u)) minmax(0, 1fr);
+  margin-top: calc(13 * var(--u));
+  border: 1px solid #fff;
+  border-radius: calc(28 * var(--u));
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.97), rgb(251 253 255 / 0.95));
+  box-shadow: 0 calc(16 * var(--u)) calc(40 * var(--u)) calc(-10 * var(--u)) rgb(56 118 214 / 0.2), 0 0 calc(26 * var(--u)) rgb(120 172 240 / 0.16);
+  text-align: left;
+}
+
+/* message */
+.why__body {
+  display: block;
+  margin: 0;
+  padding: calc(38 * var(--u)) calc(43 * var(--u)) calc(14 * var(--u)) calc(61 * var(--u));
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font-size: calc(20 * var(--u));
+  line-height: calc(33 * var(--u));
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-break: strict;
+  color: #1a2340;
+}
+.why__body p {
+  position: relative;
+  padding-inline: 0;
+}
+.why__body p + p {
+  margin-top: calc(16 * var(--u));
+  padding-top: calc(24 * var(--u));
+  border: 0;
+}
+.why__body p + p {
+  font-size: max(13px, calc(17.5 * var(--u)));
+  line-height: max(21px, calc(28 * var(--u)));
+}
+.why__body p + p .why__lead {
+  line-height: calc(38 * var(--u));
+}
+.why__body p + p::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(-23 * var(--u));
+  right: calc(-5 * var(--u));
+  height: max(1px, calc(2 * var(--u)));
+  background: linear-gradient(90deg, rgb(188 224 254 / 0), #bce0fe 12%, #bce0fe 80%, rgb(188 224 254 / 0));
+}
+.why__lead {
+  position: relative;
+  display: block;
+  margin-bottom: calc(17 * var(--u));
+  max-width: calc(670 * var(--u));
+  padding-left: calc(9 * var(--u));
+  font-size: calc(29 * var(--u));
+  line-height: calc(45 * var(--u));
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  word-break: auto-phrase;
+  text-wrap: wrap;
+  color: #0d1433;
+}
+.why__lead::before {
+  content: "";
+  position: absolute;
+  left: calc(-22 * var(--u));
+  top: calc(4 * var(--u));
+  bottom: calc(4 * var(--u));
+  width: calc(6 * var(--u));
+  height: auto;
+  margin: 0;
+  border-radius: calc(3 * var(--u));
+  background: linear-gradient(180deg, #0c86ec, #0b58cf);
+}
+.why__lead strong {
+  white-space: nowrap;
+}
+.why__body strong {
+  font-weight: 700;
+  color: #0d1433;
+  background: none;
+}
+
+/* key points */
+.why__cards {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(6 * var(--u));
+  margin: 0;
+  padding: calc(17 * var(--u)) 0 calc(23 * var(--u)) calc(42 * var(--u));
+  border: 0;
+  background: none;
+  text-align: left;
+}
+/* the thin line between the message and the points */
+.why__cards::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(35 * var(--u));
+  bottom: calc(25 * var(--u));
+  width: max(1px, calc(2 * var(--u)));
+  background: linear-gradient(180deg, rgb(93 169 244 / 0), rgb(93 169 244 / 0.75) 12%, rgb(93 169 244 / 0.75) 88%, rgb(93 169 244 / 0));
+}
+.why__card {
+  display: grid;
+  grid-template-columns: calc(101 * var(--u)) max(1px, calc(2 * var(--u))) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: calc(29 * var(--u));
+  align-content: center;
+  align-items: center;
+  min-height: calc(110 * var(--u));
+  margin-right: -1px;
+  padding: calc(5 * var(--u)) calc(24 * var(--u)) calc(5 * var(--u)) calc(15 * var(--u));
+  border: 1px solid rgb(255 255 255 / 0.95);
+  border-radius: calc(26 * var(--u));
+  background: linear-gradient(180deg, #fdfefe, #f3f9fe);
+  box-shadow: 0 calc(8 * var(--u)) calc(22 * var(--u)) calc(-6 * var(--u)) rgb(56 118 214 / 0.2), 0 1px 0 #fff inset;
+}
+.why__card:first-child {
+  border-top: 1px solid rgb(255 255 255 / 0.95);
+}
+.why__icon {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  width: calc(101 * var(--u));
+  height: calc(98 * var(--u));
+  margin: 0;
+  border-radius: 0;
+  background: url("../assets/icons/why-octagon.svg") center / 100% 100% no-repeat;
+  box-shadow: none;
+  color: #0a5fd6;
+}
+.why__icon::before {
+  width: 70%;
+  height: 70%;
+}
+/* the short blue divider between the icon and the text */
+.why__card::before {
+  content: "";
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  width: max(1px, calc(2 * var(--u)));
+  height: calc(76 * var(--u));
+  background: linear-gradient(180deg, rgb(18 88 224 / 0.25), #1258e0 18%, #1258e0 82%, rgb(18 88 224 / 0.25));
+}
+.why__card h3 {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: end;
+  display: block;
+  min-height: 0;
+  margin: 0;
+  font-size: calc(25 * var(--u));
+  line-height: calc(36 * var(--u));
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  word-break: auto-phrase;
+  text-wrap: wrap;
+  color: #0d1433;
+}
+.why__card p {
+  grid-column: 3;
+  grid-row: 2;
+  align-self: start;
+  margin-top: calc(9 * var(--u));
+  font-size: max(13px, calc(17 * var(--u)));
+  line-height: 1.6;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  word-break: auto-phrase;
+  text-wrap: wrap;
+  color: #1f2944;
+}
+.why__card p::before {
+  content: none;
+}
+
+/* a short rise for the points (the shared stagger flies 70 px with a blur, too much inside a panel) */
+.js .why__cards[data-anim=stagger] > * {
+  transform: translateY(14px);
+  filter: none;
+  transition-duration: 0.8s;
+  transition-delay: calc(120ms + var(--i, 0) * 90ms);
+}
+.js .why__cards[data-anim=stagger].is-in > * {
+  transform: none;
+}
+
+/* ---- tablets: the points move under the message ---- */
+@media (max-width: 1199px) {
+  /* the image keeps its proportions at the top and fades into the ground below */
+  .why__bg {
+    background:
+      linear-gradient(180deg, rgb(246 249 254 / 0) 40%, #f6f9fe 96%) center top / 100% calc(max(100cqw, 1200px) / 2 + 2px) no-repeat,
+      url("../assets/backgrounds/why-silk.webp") center top / max(100%, 1200px) auto no-repeat,
+      #f6f9fe;
+  }
+  .why__inner {
+    --u: 0.62px;
+    width: min(100% - 64px, 880px);
+    padding: 72px 0 84px;
+  }
+  .why .why__label {
+    gap: 16px;
+    font-size: 18px;
+    line-height: 24px;
+  }
+  .why__label::before,
+  .why__label::after {
+    width: 72px;
+    height: 2px;
+  }
+  .why__title {
+    margin-top: 16px;
+    font-size: 40px;
+    line-height: 1.4;
+  }
+  .why__accent {
+    font-size: 56px;
+    line-height: 1.1;
+  }
+  .why__rule {
+    width: 320px;
+    height: 14px;
+    margin-top: 18px;
+  }
+  .why__rule::before {
+    height: 2px;
+  }
+  .why__rule::after {
+    width: 11px;
+    height: 11px;
+  }
+  .why__panel {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 32px;
+    border-radius: 22px;
+    box-shadow: 0 14px 34px -10px rgb(56 118 214 / 0.2), 0 0 20px rgb(120 172 240 / 0.14);
+  }
+  .why__body {
+    padding: 36px 36px 30px 56px;
+    font-size: 15px;
+    line-height: 1.85;
+  }
+  .why__body p + p {
+    margin-top: 22px;
+    padding-top: 24px;
+  }
+  .why__body p + p::before {
+    left: -22px;
+    height: 1px;
+  }
+  .why__body p + p {
+    font-size: 15px;
+    line-height: 1.85;
+  }
+  .why__lead,
+  .why__body p + p .why__lead {
+    max-width: none;
+    margin-bottom: 12px;
+    padding-left: 0;
+    font-size: 21px;
+    line-height: 1.6;
+  }
+  .why__lead::before {
+    left: -20px;
+    top: 4px;
+    bottom: 4px;
+    width: 5px;
+  }
+  .why__cards {
+    gap: 8px;
+    padding: 0 20px 22px;
+  }
+  .why__cards::before {
+    content: none;
+  }
+  .why__card {
+    grid-template-columns: 76px 2px minmax(0, 1fr);
+    column-gap: 22px;
+    min-height: 96px;
+    margin-right: 0;
+    padding: 10px 24px 10px 12px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px -8px rgb(56 118 214 / 0.22), 0 1px 0 #fff inset;
+  }
+  .why__icon {
+    width: 76px;
+    height: 74px;
+  }
+  .why__card::before {
+    width: 2px;
+    height: 56px;
+  }
+  .why__card h3 {
+    font-size: 18px;
+    line-height: 1.5;
+  }
+  .why__card p {
+    margin-top: 4px;
+    font-size: 14px;
+  }
+}
+
+/* ---- phones ---- */
+@media (max-width: 599px) {
+  .why__inner {
+    width: calc(100% - 32px);
+    padding: 60px 0 72px;
+  }
+  .why .why__label {
+    gap: 12px;
+    font-size: 15px;
+    line-height: 20px;
+  }
+  .why__label::before,
+  .why__label::after {
+    width: 40px;
+  }
+  .why__title {
+    margin-top: 12px;
+    font-size: min(24px, calc((100vw - 32px) / 14.6));
+    line-height: 1.5;
+  }
+  .why__accent {
+    font-size: min(33px, calc((100vw - 32px) / 10.6));
+  }
+  .why__rule {
+    width: 220px;
+    height: 12px;
+    margin-top: 14px;
+  }
+  .why__rule::after {
+    width: 9px;
+    height: 9px;
+  }
+  .why__panel {
+    margin-top: 26px;
+    border-radius: 18px;
+  }
+  .why__body {
+    padding: 28px 20px 24px 36px;
+    font-size: 14px;
+    line-height: 1.85;
+  }
+  .why__body p + p::before {
+    left: -16px;
+  }
+  .why__body p + p {
+    font-size: 14px;
+  }
+  .why__lead,
+  .why__body p + p .why__lead {
+    font-size: 17.5px;
+  }
+  .why__lead::before {
+    left: -16px;
+    width: 4px;
+  }
+  .why__cards {
+    gap: 8px;
+    padding: 0 12px 14px;
+  }
+  .why__card {
+    grid-template-columns: 52px 2px minmax(0, 1fr);
+    column-gap: 12px;
+    min-height: 0;
+    padding: 14px 16px 14px 10px;
+    border-radius: 16px;
+  }
+  .why__icon {
+    width: 52px;
+    height: 50px;
+  }
+  .why__card::before {
+    height: 48px;
+  }
+  .why__card h3 {
+    font-size: 15px;
+    text-wrap: balance;
+  }
+  .why__card p {
+    font-size: 13px;
+    line-height: 1.65;
+  }
+}

@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="sky">
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex, nofollow">
   <script src="js/replica-guard.js"></script>
   <script>
+    // the contact section moved to its own page (2026-12-18): old links to it go there
+    if (location.hash === "#contact") location.replace("contact/");
     // flags JS before first paint
     document.documentElement.classList.add("js");
   </script>
@@ -20,12 +22,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- fonts load without blocking the opening animation -->
-  <link rel="preload" as="image" href="assets/video/mv-poster.webp" type="image/webp" media="(min-aspect-ratio: 4/5)">
-  <link rel="preload" as="image" href="assets/video/mv-poster-portrait.webp" type="image/webp" media="(max-aspect-ratio: 4/5)">
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700;800;900&family=Shippori+Mincho+B1:wght@500;800&family=Montserrat:wght@400&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700;800;900&family=Shippori+Mincho+B1:wght@500;800&family=Montserrat:wght@400&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700;800;900&family=Shippori+Mincho+B1:wght@500;800&family=Montserrat:wght@400&display=swap"></noscript>
-  <link rel="stylesheet" href="css/style.css?v=ed4b1fbc">
+  <link rel="preload" as="image" href="assets/video/mv-vi2-poster.webp" type="image/webp" media="(min-aspect-ratio: 4/5)">
+  <link rel="preload" as="image" href="assets/video/mv-vi2-poster-portrait.webp" type="image/webp" media="(max-aspect-ratio: 4/5)">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700;800;900&family=Shippori+Mincho+B1:wght@500;800&family=Montserrat:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700;800;900&family=Shippori+Mincho+B1:wght@500;800&family=Montserrat:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700;800;900&family=Shippori+Mincho+B1:wght@500;800&family=Montserrat:wght@400;500;600&display=swap"></noscript>
+  <link rel="stylesheet" href="css/style.css?v=ed4b1fbc-mv1">
   <link rel="stylesheet" href="css/section-grounds.css?v=1">
   <link rel="stylesheet" href="css/typography.css?v=4">
   <link rel="stylesheet" href="css/section-titles.css?v=4">
@@ -35,10 +37,16 @@
   <link rel="stylesheet" href="css/products.css?v=6">
   <link rel="stylesheet" href="css/works.css?v=6">
   <link rel="stylesheet" href="css/industries.css?v=1">
-  <link rel="stylesheet" href="css/contact.css?v=6">
   <link rel="stylesheet" href="css/section-bg.css?v=5">
   <link rel="stylesheet" href="css/header-cta.css?v=1">
   <link rel="stylesheet" href="css/footer.css?v=4">
+  <link rel="stylesheet" href="css/intro.css?v=9">
+  <link rel="stylesheet" href="css/why.css?v=3">
+  <link rel="stylesheet" href="css/numbers.css?v=2">
+  <link rel="stylesheet" href="css/sky.css?v=5">
+  <link rel="stylesheet" href="css/company.css?v=1">
+  <link rel="stylesheet" href="css/motion.css?v=1">
+  <link rel="stylesheet" href="css/hero.css?v=1">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -65,14 +73,10 @@
   <!-- ============ Opening ============ -->
   <div class="loader" id="loader" aria-hidden="true">
     <div class="loader__bg"></div>
-    <div class="loader__bloom"></div>
-    <div class="loader__ripples"><i></i><i></i><i></i></div>
-    <div class="loader__sparks" id="loaderSparks"></div>
-    <div class="loader__halo"></div>
     <div class="loader__inner">
       <div class="loader__logo">
       <svg class="intro-logo" viewBox="0 0 167 48" aria-hidden="true">
-  <defs><linearGradient id="intro-shine" gradientUnits="userSpaceOnUse" x1="-80" y1="0" x2="-20" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/><animate id="intro-shine-x1" attributeName="x1" from="-80" to="190" dur="1.4s" begin="indefinite" fill="freeze"/><animate id="intro-shine-x2" attributeName="x2" from="-20" to="250" dur="1.4s" begin="indefinite" fill="freeze"/></linearGradient></defs>
+  <defs><linearGradient id="intro-shine" gradientUnits="userSpaceOnUse" x1="-80" y1="0" x2="-20" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/><animate id="intro-shine-x1" attributeName="x1" from="-80" to="190" dur="1s" begin="indefinite" fill="freeze"/><animate id="intro-shine-x2" attributeName="x2" from="-20" to="250" dur="1s" begin="indefinite" fill="freeze"/></linearGradient></defs>
   <path class="intro-logo__block" id="il-block" pathLength="1" d="M8 10C8 8.89543 8.89543 8 10 8H23.555C24.0414 8 24.5049 8.20679 24.8299 8.56878C28.9142 13.119 36.0438 13.119 40.1281 8.56878C40.453 8.20679 40.9165 8 41.403 8H71.2773C72.3819 8 73.2773 8.89543 73.2773 10V35.0979C73.2773 36.2024 72.3819 37.0979 71.2773 37.0979H41.3062C40.8729 37.0979 40.4514 37.2386 40.1049 37.4988L39.6867 37.813C35.4169 41.0207 29.5411 41.0207 25.2713 37.813L24.8531 37.4988C24.5066 37.2386 24.0851 37.0979 23.6518 37.0979H10C8.89543 37.0979 8 36.2024 8 35.0979V10Z"/>
   <path class="intro-logo__knock" d="M23.1111 15.8938C23.2844 15.8938 23.4378 15.9605 23.5711 16.0938L25.9911 18.5138C26.1244 18.6471 26.1911 18.8005 26.1911 18.9738V27.5338C26.1911 27.7071 26.1244 27.8605 25.9911 27.9938L23.5711 30.4338C23.4511 30.5538 23.2978 30.6138 23.1111 30.6138H17.1911C17.0044 30.6138 16.8511 30.5538 16.7311 30.4338L14.2911 27.9938C14.1711 27.8738 14.1111 27.7205 14.1111 27.5338V18.9738C14.1111 18.7871 14.1711 18.6338 14.2911 18.5138L16.7311 16.0938C16.8644 15.9605 17.0178 15.8938 17.1911 15.8938H23.1111ZM22.3111 28.0538L23.6311 26.7538V19.7738L22.3111 18.4538H17.9711L16.6711 19.7738V26.7538L17.9711 28.0538H22.3111Z"/>
   <path class="intro-logo__knock" d="M29.3317 30.6138C29.2117 30.6138 29.0584 30.6205 28.8717 30.6338C28.6984 30.6471 28.5317 30.6405 28.3717 30.6138C28.2117 30.5738 28.0717 30.5071 27.9517 30.4138C27.845 30.3205 27.7917 30.1738 27.7917 29.9738V29.0738C27.7917 28.8871 27.8517 28.7338 27.9717 28.6138L30.7717 25.8138L27.9717 23.0138C27.8517 22.8938 27.7917 22.7405 27.7917 22.5538C27.7917 22.4338 27.785 22.2871 27.7717 22.1138C27.7584 21.9271 27.765 21.7538 27.7917 21.5938C27.8317 21.4338 27.8984 21.3005 27.9917 21.1938C28.085 21.0738 28.2317 21.0138 28.4317 21.0138H29.3317C29.505 21.0138 29.6584 21.0805 29.7917 21.2138L32.5917 24.0138L35.3917 21.2138C35.525 21.0805 35.6784 21.0138 35.8517 21.0138C35.9717 21.0138 36.1184 21.0071 36.2917 20.9938C36.4784 20.9805 36.6517 20.9938 36.8117 21.0338C36.9717 21.0605 37.105 21.1205 37.2117 21.2138C37.3317 21.3071 37.3917 21.4538 37.3917 21.6538V22.5538C37.3917 22.7138 37.3317 22.8671 37.2117 23.0138L34.3917 25.8138L37.2117 28.6138C37.3317 28.7605 37.3917 28.9138 37.3917 29.0738C37.3917 29.1938 37.3984 29.3471 37.4117 29.5338C37.425 29.7071 37.4117 29.8738 37.3717 30.0338C37.345 30.1938 37.285 30.3338 37.1917 30.4538C37.0984 30.5605 36.9517 30.6138 36.7517 30.6138H35.8517C35.665 30.6138 35.5117 30.5538 35.3917 30.4338L32.5917 27.6338L29.7917 30.4338C29.6717 30.5538 29.5184 30.6138 29.3317 30.6138Z"/>
@@ -88,7 +92,10 @@
   <g class="intro-logo__shine" fill="url(#intro-shine)"><path d="M8 10C8 8.89543 8.89543 8 10 8H23.555C24.0414 8 24.5049 8.20679 24.8299 8.56878C28.9142 13.119 36.0438 13.119 40.1281 8.56878C40.453 8.20679 40.9165 8 41.403 8H71.2773C72.3819 8 73.2773 8.89543 73.2773 10V35.0979C73.2773 36.2024 72.3819 37.0979 71.2773 37.0979H41.3062C40.8729 37.0979 40.4514 37.2386 40.1049 37.4988L39.6867 37.813C35.4169 41.0207 29.5411 41.0207 25.2713 37.813L24.8531 37.4988C24.5066 37.2386 24.0851 37.0979 23.6518 37.0979H10C8.89543 37.0979 8 36.2024 8 35.0979V10Z"/><path d="M89.52 16.3855C89.6933 16.3855 89.84 16.4522 89.96 16.5855C90.0933 16.7055 90.16 16.8522 90.16 17.0255V30.4655C90.16 30.6522 90.0933 30.8055 89.96 30.9255C89.84 31.0455 89.6933 31.1055 89.52 31.1055H88.24C88.0533 31.1055 87.9 31.0455 87.78 30.9255C87.66 30.8055 87.6 30.6522 87.6 30.4655V25.0255H80.56V30.4655C80.56 30.6522 80.5 30.8055 80.38 30.9255C80.26 31.0455 80.1067 31.1055 79.92 31.1055H78.64C78.4533 31.1055 78.3 31.0455 78.18 30.9255C78.06 30.8055 78 30.6522 78 30.4655V17.0255C78 16.8522 78.06 16.7055 78.18 16.5855C78.3 16.4522 78.4533 16.3855 78.64 16.3855H79.92C80.1067 16.3855 80.26 16.4522 80.38 16.5855C80.5 16.7055 80.56 16.8522 80.56 17.0255V22.4655H87.6V17.0255C87.6 16.8522 87.66 16.7055 87.78 16.5855C87.9 16.4522 88.0533 16.3855 88.24 16.3855H89.52Z"/><path d="M94.9741 27.2255L96.2941 28.5455H99.4541V24.0655H96.2941L94.9741 25.3855V27.2255ZM95.4941 31.1055C95.3074 31.1055 95.1541 31.0455 95.0341 30.9255L92.5941 28.4855C92.4741 28.3655 92.4141 28.2122 92.4141 28.0255V24.5855C92.4141 24.3988 92.4741 24.2455 92.5941 24.1255L95.0341 21.7055C95.1674 21.5722 95.3207 21.5055 95.4941 21.5055H101.374C101.547 21.5055 101.694 21.5722 101.814 21.7055C101.947 21.8255 102.014 21.9722 102.014 22.1455V30.4655C102.014 30.6522 101.947 30.8055 101.814 30.9255C101.694 31.0455 101.547 31.1055 101.374 31.1055H95.4941Z"/><path d="M106.81 25.3855V27.2255L108.13 28.5455H111.93C112.117 28.5455 112.27 28.6122 112.39 28.7455C112.51 28.8655 112.57 29.0122 112.57 29.1855V30.4655C112.57 30.6522 112.51 30.8055 112.39 30.9255C112.27 31.0455 112.117 31.1055 111.93 31.1055H107.33C107.143 31.1055 106.99 31.0455 106.87 30.9255L104.43 28.4855C104.31 28.3655 104.25 28.2122 104.25 28.0255V24.5855C104.25 24.3988 104.31 24.2455 104.43 24.1255L106.87 21.7055C107.003 21.5722 107.157 21.5055 107.33 21.5055H111.93C112.117 21.5055 112.27 21.5722 112.39 21.7055C112.51 21.8255 112.57 21.9722 112.57 22.1455V23.4255C112.57 23.6122 112.51 23.7655 112.39 23.8855C112.27 24.0055 112.117 24.0655 111.93 24.0655H108.13L106.81 25.3855Z"/><path d="M116.424 16.3855C116.611 16.3855 116.764 16.4522 116.884 16.5855C117.004 16.7055 117.064 16.8522 117.064 17.0255V26.7455L119.304 24.5055L122.104 21.7055C122.237 21.5722 122.391 21.5055 122.564 21.5055C122.684 21.5055 122.831 21.4988 123.004 21.4855C123.191 21.4722 123.364 21.4855 123.524 21.5255C123.684 21.5522 123.817 21.6122 123.924 21.7055C124.044 21.7988 124.104 21.9455 124.104 22.1455V23.0455C124.104 23.2322 124.044 23.3855 123.924 23.5055L121.104 26.3055L123.924 29.1055C124.044 29.2255 124.104 29.3788 124.104 29.5655C124.104 29.6855 124.111 29.8388 124.124 30.0255C124.137 30.1988 124.124 30.3655 124.084 30.5255C124.057 30.6855 123.997 30.8255 123.904 30.9455C123.811 31.0522 123.664 31.1055 123.464 31.1055H122.564C122.377 31.1055 122.224 31.0455 122.104 30.9255L119.304 28.1255L116.504 30.9255C116.384 31.0455 116.231 31.1055 116.044 31.1055C115.644 31.1055 115.337 31.0988 115.124 31.0855C114.924 31.0722 114.777 31.0188 114.684 30.9255C114.591 30.8322 114.537 30.6855 114.524 30.4855C114.511 30.2722 114.504 29.9655 114.504 29.5655V17.0255C114.504 16.8522 114.564 16.7055 114.684 16.5855C114.804 16.4522 114.957 16.3855 115.144 16.3855H116.424Z"/><path d="M127.303 16.3855C127.489 16.3855 127.643 16.4522 127.763 16.5855C127.883 16.7055 127.943 16.8522 127.943 17.0255V28.5455H135.623C135.796 28.5455 135.943 28.6122 136.063 28.7455C136.196 28.8655 136.263 29.0122 136.263 29.1855V30.4655C136.263 30.6522 136.196 30.8055 136.063 30.9255C135.943 31.0455 135.796 31.1055 135.623 31.1055H126.023C125.836 31.1055 125.683 31.0455 125.563 30.9255C125.443 30.8055 125.383 30.6522 125.383 30.4655V17.0255C125.383 16.8522 125.443 16.7055 125.563 16.5855C125.683 16.4522 125.836 16.3855 126.023 16.3855H127.303Z"/><path d="M139.603 27.2255L140.923 28.5455H144.083V24.0655H140.923L139.603 25.3855V27.2255ZM140.123 31.1055C139.936 31.1055 139.783 31.0455 139.663 30.9255L137.223 28.4855C137.103 28.3655 137.043 28.2122 137.043 28.0255V24.5855C137.043 24.3988 137.103 24.2455 137.223 24.1255L139.663 21.7055C139.796 21.5722 139.95 21.5055 140.123 21.5055H146.003C146.176 21.5055 146.323 21.5722 146.443 21.7055C146.576 21.8255 146.643 21.9722 146.643 22.1455V30.4655C146.643 30.6522 146.576 30.8055 146.443 30.9255C146.323 31.0455 146.176 31.1055 146.003 31.1055H140.123Z"/><path d="M155.978 25.3855L154.658 24.0655H151.497V27.2255L152.817 28.5455H154.658L155.978 27.2255V25.3855ZM155.457 21.5055C155.631 21.5055 155.784 21.5722 155.918 21.7055L158.338 24.1255C158.471 24.2588 158.537 24.4122 158.537 24.5855V28.0255C158.537 28.1988 158.471 28.3522 158.338 28.4855L155.918 30.9255C155.798 31.0455 155.644 31.1055 155.457 31.1055H152.018C151.831 31.1055 151.678 31.0455 151.558 30.9255L149.118 28.4855C148.998 28.3655 148.938 28.2122 148.938 28.0255V17.0255C148.938 16.8522 148.998 16.7055 149.118 16.5855C149.238 16.4522 149.391 16.3855 149.577 16.3855H150.857C151.044 16.3855 151.197 16.4522 151.317 16.5855C151.437 16.7055 151.497 16.8522 151.497 17.0255V21.5055H155.457Z"/></g>
 </svg>
       </div>
-      <p class="loader__tagline" id="loaderTagline">丁寧に作り、長く守る。</p>
+      <div class="loader__caption">
+        <p class="loader__tagline" id="loaderTagline">丁寧に作り、長く守る。</p>
+        <p class="loader__kicker"><span>Technology Studio · Tokyo</span><span class="loader__kicker-dash"> — </span><span class="loader__kicker-since">Since 2010</span></p>
+      </div>
     </div>
     <div class="loader__meta">
       <span id="loaderCount">0x00</span>
@@ -100,6 +107,23 @@
   <!-- ============ Progress ============ -->
   <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
   <div class="noise" aria-hidden="true"></div>
+
+  <!-- ============ Sky backdrop (2026-12-18): fixed behind the page; dot grid, three soft rings, slow meteors ============ -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="sky-blob-1" viewBox="0 0 600 600"><path d="M553 276C552 338 523 459 472 496C420 533 312 504 245 499C178 494 95 512 70 466C44 419 55 290 91 221C128 152 224 69 289 53C353 38 433 89 477 126C521 164 554 214 553 276Z"/></symbol>
+    <symbol id="sky-blob-2" viewBox="0 0 600 600"><path d="M556 296C553 372 475 471 423 514C370 557 298 565 242 552C186 539 119 498 87 434C56 370 33 225 54 167C76 109 152 104 217 85C281 67 384 22 441 57C498 92 559 219 556 296Z"/></symbol>
+    <symbol id="sky-blob-3" viewBox="0 0 600 600"><path d="M591 345C592 405 465 448 406 480C347 511 288 549 238 534C189 520 135 443 107 390C79 338 50 273 69 219C88 165 166 84 222 67C277 50 339 71 400 117C462 163 591 285 591 345Z"/></symbol>
+  </svg>
+  <div class="sky-backdrop" aria-hidden="true">
+    <svg class="sky-backdrop__rings" viewBox="0 0 1000 1000"><circle cx="500" cy="500" r="220"/><circle cx="500" cy="500" r="330"/><circle cx="500" cy="500" r="440"/></svg>
+    <div class="sky-meteors">
+      <span style="left:90%;top:10%;--d:1s"></span>
+      <span class="is-pale" style="left:62%;top:18%;--d:4s"></span>
+      <span style="left:100%;top:44%;--d:7s"></span>
+      <span class="is-pale" style="left:44%;top:12%;--d:10s"></span>
+      <span style="left:78%;top:30%;--d:13s"></span>
+    </div>
+  </div>
 
   <!-- ============ Header ============ -->
   <header class="header" id="header">
@@ -116,7 +140,7 @@
           <li><a href="#works"><span>実績</span><em>Works</em></a></li>
           <li><a href="#company"><span>会社情報</span><em>Company</em></a></li>
         </ul>
-        <a href="#contact" class="btn btn--glow btn--sm magnetic"><svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m21.5 7-8.5 5.6a1.9 1.9 0 0 1-2 0L2.5 7"/></svg><span>無料で相談する</span></a>
+        <a href="contact/" class="btn btn--glow btn--sm magnetic"><svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m21.5 7-8.5 5.6a1.9 1.9 0 0 1-2 0L2.5 7"/></svg><span>無料で相談する</span></a>
       </nav>
       <button class="menu-toggle" id="menuToggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav">
         <span></span><span></span><span></span>
@@ -126,13 +150,65 @@
 
   <main id="top">
 
+    <!-- ============ Sky decoration (2026-12-18): soft blobs, wave bands and light streaks behind the sections ============ -->
+    <div class="sky-flow" aria-hidden="true">
+      <svg class="sky-blob sky-blob--sky" style="top:9%;left:-14vw;--w:44vw" viewBox="0 0 600 600"><use href="#sky-blob-1"/></svg>
+      <svg class="sky-blob sky-blob--lilac" style="top:11%;right:-12vw;--w:32vw" viewBox="0 0 600 600"><use href="#sky-blob-2"/></svg>
+      <svg class="sky-blob sky-blob--aqua" style="top:17.5%;right:-14vw;--w:40vw" viewBox="0 0 600 600"><use href="#sky-blob-3"/></svg>
+      <svg class="sky-blob sky-blob--sky" style="top:24%;left:-12vw;--w:36vw" viewBox="0 0 600 600"><use href="#sky-blob-2"/></svg>
+      <svg class="sky-blob sky-blob--lilac" style="top:30%;right:-10vw;--w:42vw" viewBox="0 0 600 600"><use href="#sky-blob-1"/></svg>
+      <svg class="sky-blob sky-blob--sky" style="top:37%;left:-14vw;--w:40vw" viewBox="0 0 600 600"><use href="#sky-blob-3"/></svg>
+      <svg class="sky-blob sky-blob--aqua" style="top:45%;right:-12vw;--w:34vw" viewBox="0 0 600 600"><use href="#sky-blob-2"/></svg>
+      <svg class="sky-blob sky-blob--lilac" style="top:53%;left:-10vw;--w:44vw" viewBox="0 0 600 600"><use href="#sky-blob-1"/></svg>
+      <svg class="sky-blob sky-blob--ice" style="top:61%;right:-14vw;--w:42vw" viewBox="0 0 600 600"><use href="#sky-blob-3"/></svg>
+      <svg class="sky-blob sky-blob--sky" style="top:68%;left:-12vw;--w:34vw" viewBox="0 0 600 600"><use href="#sky-blob-2"/></svg>
+      <svg class="sky-blob sky-blob--aqua" style="top:76%;right:-8vw;--w:40vw" viewBox="0 0 600 600"><use href="#sky-blob-1"/></svg>
+      <svg class="sky-blob sky-blob--sky" style="top:84%;left:-14vw;--w:42vw" viewBox="0 0 600 600"><use href="#sky-blob-3"/></svg>
+      <svg class="sky-blob sky-blob--lilac" style="top:91%;right:-12vw;--w:36vw" viewBox="0 0 600 600"><use href="#sky-blob-2"/></svg>
+      <svg class="sky-band" style="top:15%" viewBox="0 0 1440 460" preserveAspectRatio="none"><path class="sky-band__fill" d="M0 170 C 300 70 560 90 760 180 S 1200 310 1440 130 L 1440 280 C 1200 440 960 400 760 340 S 300 240 0 330 Z"/><path class="sky-band__line" d="M0 250 C 300 150 560 170 760 258 S 1200 375 1440 205"/></svg>
+      <svg class="sky-band" style="top:49%" viewBox="0 0 1440 460" preserveAspectRatio="none"><path class="sky-band__fill" d="M0 170 C 300 70 560 90 760 180 S 1200 310 1440 130 L 1440 280 C 1200 440 960 400 760 340 S 300 240 0 330 Z"/><path class="sky-band__line" d="M0 250 C 300 150 560 170 760 258 S 1200 375 1440 205"/></svg>
+      <svg class="sky-band" style="top:79%" viewBox="0 0 1440 460" preserveAspectRatio="none"><path class="sky-band__fill" d="M0 170 C 300 70 560 90 760 180 S 1200 310 1440 130 L 1440 280 C 1200 440 960 400 760 340 S 300 240 0 330 Z"/><path class="sky-band__line" d="M0 250 C 300 150 560 170 760 258 S 1200 375 1440 205"/></svg>
+      <span class="sky-streak" style="top:3%;left:-2%"></span>
+      <span class="sky-streak is-pale is-late" style="top:5.5%;right:3%"></span>
+      <span class="sky-streak is-mid" style="top:12%;left:2%"></span>
+      <span class="sky-streak is-pale" style="top:19%;right:-1%"></span>
+      <span class="sky-streak is-late" style="top:27%;left:3%"></span>
+      <span class="sky-streak is-pale is-mid" style="top:34%;right:2%"></span>
+      <span class="sky-streak" style="top:42%;left:-1%"></span>
+      <span class="sky-streak is-pale is-late" style="top:50%;right:4%"></span>
+      <span class="sky-streak is-mid" style="top:58%;left:2%"></span>
+      <span class="sky-streak is-pale" style="top:66%;right:-2%"></span>
+      <span class="sky-streak is-late" style="top:73%;left:4%"></span>
+      <span class="sky-streak is-pale is-mid" style="top:81%;right:2%"></span>
+      <span class="sky-streak" style="top:88%;left:-1%"></span>
+      <span class="sky-streak is-pale is-late" style="top:95%;right:3%"></span>
+      <span class="sky-pill" style="top:7%;right:12%"></span>
+      <span class="sky-pill is-mid" style="top:22%;left:8%"></span>
+      <span class="sky-pill is-late" style="top:39%;right:6%"></span>
+      <span class="sky-pill" style="top:56%;left:5%"></span>
+      <span class="sky-pill is-mid" style="top:71%;right:9%"></span>
+      <span class="sky-pill is-late" style="top:86%;left:7%"></span>
+      <span class="sky-spark is-twinkle" style="top:6%;left:14%"></span>
+      <span class="sky-spark" style="top:13.5%;right:9%"></span>
+      <span class="sky-spark is-small" style="top:20%;left:4%"></span>
+      <span class="sky-spark is-twinkle" style="top:28.5%;right:15%"></span>
+      <span class="sky-spark" style="top:35%;left:11%"></span>
+      <span class="sky-spark is-small is-twinkle" style="top:43%;right:5%"></span>
+      <span class="sky-spark is-twinkle" style="top:51.5%;left:6%"></span>
+      <span class="sky-spark" style="top:59%;right:12%"></span>
+      <span class="sky-spark is-small" style="top:66.5%;left:13%"></span>
+      <span class="sky-spark is-twinkle" style="top:74%;right:6%"></span>
+      <span class="sky-spark" style="top:82%;left:3%"></span>
+      <span class="sky-spark is-small is-twinkle" style="top:89.5%;right:14%"></span>
+    </div>
+
     <!-- ============ Hero ============ -->
     <section class="hero" id="hero">
-      <!-- background film: assets/MV-VIDEO.mp4 (supplied by the client, 2026-12-12), re-encoded as a seamless 10-second loop without sound:
-           mv-1080.mp4 (large screens), mv-720.mp4 (smaller landscape screens), mv-portrait.mp4 (portrait crop for phones) -->
+      <!-- background film: assets/MV-vi.mp4 (supplied by the client, 2026-12-18; 1280×720), re-encoded as a seamless 10-second loop without sound,
+           sharpened and lightly graded: mv-vi2-1080.mp4 (large screens), mv-vi2-720.mp4 (smaller landscape screens), mv-vi2-portrait.mp4 (portrait crop for phones) -->
       <div class="hero__video" aria-hidden="true">
         <video id="heroVideo" muted playsinline loop preload="none" disablepictureinpicture
-          data-src-sd="assets/video/mv-720.mp4" data-src-hd="assets/video/mv-1080.mp4" data-src-portrait="assets/video/mv-portrait.mp4"></video>
+          data-src-sd="assets/video/mv-vi2-720.mp4" data-src-hd="assets/video/mv-vi2-1080.mp4" data-src-portrait="assets/video/mv-vi2-portrait.mp4"></video>
       </div>
       <div class="hero__shade" aria-hidden="true"></div>
 
@@ -149,8 +225,8 @@
           2010年から、Webシステムやモバイルアプリの開発と保守を続けてきました。<br class="sp-hide">いまは生成AIも使いながら、<strong>長く安心して使えるシステム</strong>をつくっています。
         </p>
         <div class="hero__cta" data-anim="fade-up" data-delay="1450">
-          <a href="#contact" class="btn btn--glow magnetic"><span>無料で相談する</span><i class="btn__arrow">→</i></a>
-          <a href="#services" class="btn btn--ghost magnetic"><span>頼めることを見る</span></a>
+          <a href="contact/" class="btn btn--glow hero-btn hero-btn--primary"><span>無料で相談する</span><i class="hero-btn__chip" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2.5 8h10.5M9 4l4 4-4 4"/></svg><svg viewBox="0 0 16 16"><path d="M2.5 8h10.5M9 4l4 4-4 4"/></svg></i></a>
+          <a href="#services" class="btn btn--ghost hero-btn hero-btn--ghost"><span>頼めることを見る</span></a>
         </div>
         <ul class="hero__products" data-anim="fade-up" data-delay="1550" aria-label="自社プロダクト">
           <li><a href="lp/hoikunowa/"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke-width="7" stroke-linecap="round"><path d="M24 6 A18 18 0 0 1 39.6 33" stroke="#ef8c8c"/><path d="M36 37.4 A18 18 0 0 1 10 35.6" stroke="#3fa7a3"/><path d="M7.4 31 A18 18 0 0 1 18.4 6.9" stroke="#f2b632"/></g></svg><span><small>保育施設の運営システム</small>ほいくのわ</span><i>→</i></a></li>
@@ -174,6 +250,7 @@
         <p class="why__label" data-anim="fade-up"><span>01</span>Why HackLab</p>
         <h2 class="why__title" data-anim="reveal">つくったあとも、<span class="why__phrase">長く付き合える</span><br><span class="why__accent">開発会社</span>でありたい。</h2>
         <i class="why__rule" aria-hidden="true" data-anim="fade-up"></i>
+        <div class="why__panel">
         <div class="why__body">
           <p data-anim="fade-up"><span class="why__lead">ハックラボは、2010年の創業以来、受託開発を事業の中心に据えてきた開発会社です。</span>Android黎明期からのモバイル開発、Javaを軸とした業務システム、そしてインフラ構築まで。フロントエンドからバックエンド、インフラまでを一気通貫で担うことで、<strong>チーム間の調整コストをなくし、プロダクトを最短距離で形にします。</strong></p>
           <p data-anim="fade-up"><span class="why__lead">いま私たちは、この16年の開発ノウハウに<strong>生成AI</strong>を掛け合わせています。</span>設計からテストまでAIを組み込んだ開発プロセスにより、短納期での開発や細かな仕様変更にも柔軟に対応。そして、リリース後の運用負担まで見据えた設計で、<strong>10年以上大きなトラブルなく稼働し続けているシステム</strong>もあります。</p>
@@ -200,6 +277,7 @@
             <p>リリース後の運用・保守・機能改善も継続してサポートします。</p>
           </li>
         </ul>
+        </div>
       </div>
     </section>
 
@@ -243,7 +321,7 @@
 
         <ol class="sx" id="sxTrack" aria-label="ハックラボの6つの強み">
           <li class="sx__card sx__card--feature" data-anim="rise" data-delay="0">
-            <figure class="sx__media"><img src="assets/strengths/s01-ai-tone.webp" alt="ノートパソコンでコードを書く手元" width="800" height="1000" loading="lazy" decoding="async"></figure>
+            <figure class="sx__media"><img src="assets/strengths/s01-ai-visual-640.webp" srcset="assets/strengths/s01-ai-visual-640.webp 640w, assets/strengths/s01-ai-visual-1280.webp 1280w" sizes="(min-width: 1200px) 362px, (min-width: 900px) calc(47vw - 11px), 340px" alt="ノートパソコンで開発する手元と、光で描かれたAIのイメージ" width="1280" height="720" loading="lazy" decoding="async"></figure>
             <span class="sx__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8.5 7-5 5 5 5"/><path d="m15.5 7 5 5-5 5"/><path d="m13.5 4.5-3 15"/></svg></span>
             <div class="sx__body">
               <div class="sx__head">
@@ -256,7 +334,7 @@
             </div>
           </li>
           <li class="sx__card" data-anim="rise" data-delay="120">
-            <figure class="sx__media"><img src="assets/strengths/s02-mobile-tone.webp" alt="スマートフォンで街を撮影する手元" width="800" height="1000" loading="lazy" decoding="async"></figure>
+            <figure class="sx__media"><img src="assets/strengths/s02-mobile-visual-640.webp" srcset="assets/strengths/s02-mobile-visual-640.webp 640w, assets/strengths/s02-mobile-visual-1280.webp 1280w" sizes="(min-width: 1200px) 362px, (min-width: 900px) calc(47vw - 11px), 340px" alt="スマートフォンとアプリのコード、AndroidとFlutterのアイコン" width="1280" height="720" loading="lazy" decoding="async"></figure>
             <span class="sx__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.4"/><path d="M10.5 18h3"/></svg></span>
             <div class="sx__body">
               <div class="sx__head">
@@ -269,7 +347,7 @@
             </div>
           </li>
           <li class="sx__card" data-anim="rise" data-delay="240">
-            <figure class="sx__media"><img src="assets/strengths/s03-fullstack-tone.webp" alt="複数のモニターで作業するエンジニア" width="800" height="1000" loading="lazy" decoding="async"></figure>
+            <figure class="sx__media"><img src="assets/strengths/s03-fullstack-visual-640.webp" srcset="assets/strengths/s03-fullstack-visual-640.webp 640w, assets/strengths/s03-fullstack-visual-1280.webp 1280w" sizes="(min-width: 1200px) 362px, (min-width: 900px) calc(47vw - 11px), 340px" alt="サーバーとクラウドを囲む、フロントエンド・バックエンド・クラウドの技術ロゴ" width="1280" height="720" loading="lazy" decoding="async"></figure>
             <span class="sx__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 8 12 13l9.5-5Z"/><path d="m2.5 12 9.5 5 9.5-5"/><path d="m2.5 16 9.5 5 9.5-5"/></svg></span>
             <div class="sx__body">
               <div class="sx__head">
@@ -282,7 +360,7 @@
             </div>
           </li>
           <li class="sx__card" data-anim="rise" data-delay="0">
-            <figure class="sx__media"><img src="assets/strengths/s04-ops-tone.webp" alt="夜のオフィスでシステムを確認する二人" width="800" height="1000" loading="lazy" decoding="async"></figure>
+            <figure class="sx__media"><img src="assets/strengths/s04-ops-visual-640.webp" srcset="assets/strengths/s04-ops-visual-640.webp 640w, assets/strengths/s04-ops-visual-1280.webp 1280w" sizes="(min-width: 1200px) 362px, (min-width: 900px) calc(47vw - 11px), 340px" alt="歯車と更新の矢印、チェックリストとフローチャートのイメージ" width="1280" height="720" loading="lazy" decoding="async"></figure>
             <span class="sx__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></span>
             <div class="sx__body">
               <div class="sx__head">
@@ -295,7 +373,7 @@
             </div>
           </li>
           <li class="sx__card sx__card--feature" data-anim="rise" data-delay="120">
-            <figure class="sx__media"><img src="assets/strengths/s05-legacy-tone.webp" alt="ブラウン管モニターの古いコンピューター" width="800" height="1000" loading="lazy" decoding="async"></figure>
+            <figure class="sx__media"><img src="assets/strengths/s05-legacy-visual-640.webp" srcset="assets/strengths/s05-legacy-visual-640.webp 640w, assets/strengths/s05-legacy-visual-1280.webp 1280w" sizes="(min-width: 1200px) 362px, (min-width: 900px) calc(47vw - 11px), 340px" alt="レガシーシステムからモダンなシステムへの移行を表すイメージ（コスト削減・パフォーマンス向上・運用の効率化）" width="1280" height="720" loading="lazy" decoding="async"></figure>
             <span class="sx__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></span>
             <div class="sx__body">
               <div class="sx__head">
@@ -308,7 +386,7 @@
             </div>
           </li>
           <li class="sx__card" data-anim="rise" data-delay="240">
-            <figure class="sx__media"><img src="assets/strengths/s06-education-tone.webp" alt="ロボットに手を伸ばす子ども" width="800" height="1000" loading="lazy" decoding="async"></figure>
+            <figure class="sx__media"><img src="assets/strengths/s06-education-visual-640.webp" srcset="assets/strengths/s06-education-visual-640.webp 640w, assets/strengths/s06-education-visual-1280.webp 1280w" sizes="(min-width: 1200px) 362px, (min-width: 900px) calc(47vw - 11px), 340px" alt="本とノートパソコンの上に浮かぶ、学帽と学びのアイコン" width="1280" height="720" loading="lazy" decoding="async"></figure>
             <span class="sx__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span>
             <div class="sx__body">
               <div class="sx__head">
@@ -357,7 +435,7 @@
         </defs>
         <symbol id="svc-dev" viewBox="0 0 120 90"><ellipse cx="62" cy="81" rx="48" ry="4.5" fill="#1d62dc" opacity=".1"/><path d="M33 7.5h57a5 5 0 0 1 5 5V57H28V12.5a5 5 0 0 1 5-5Z" fill="url(#svc-g-deep)"/><rect x="33" y="12.5" width="57" height="39.5" rx="2.5" fill="url(#svc-g-pale)"/><path d="M25 59.5h73l13 13.5a2.6 2.6 0 0 1-1.9 4.4H13.9A2.6 2.6 0 0 1 12 73Z" fill="url(#svc-g-mid)"/><path d="M12.4 73.6h98.2a2.6 2.6 0 0 1-1.5 3.8H13.9a2.6 2.6 0 0 1-1.5-3.8Z" fill="#4f8fe9"/><path d="M27.5 57h68l2.5 2.5H25Z" fill="#2d72e2"/><path d="M51.5 64.5h20l1.2 4.5H50.3Z" fill="#8fbdf7"/><path d="m54 24.5-7.5 7.5 7.5 7.5M69 24.5l7.5 7.5-7.5 7.5M64.5 22l-6 20" fill="none" stroke="#2a6fe0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
         <symbol id="svc-update" viewBox="0 0 120 90"><ellipse cx="60" cy="82" rx="40" ry="4.5" fill="#1d62dc" opacity=".1"/><path d="M60 47 95 64 60 81 25 64Z" fill="#d3e6fd"/><path d="M25 64v3l35 17 35-17v-3L60 81Z" fill="#a8cbf7"/><path d="M60 33 95 50 60 67 25 50Z" fill="url(#svc-g-mid)"/><path d="M25 50v3.5l35 17 35-17V50L60 67Z" fill="#5d9bec"/><path d="M60 8 95 25 60 42 25 25Z" fill="url(#svc-g-deep)"/><path d="M25 25v4.5l35 17 35-17V25L60 42Z" fill="url(#svc-g-side)"/></symbol>
-        <symbol id="svc-shield" viewBox="0 0 120 90"><ellipse cx="60" cy="84" rx="26" ry="3.5" fill="#ee5f1c" opacity=".12"/><path d="M60 4 89 14.5v24C89 59 77 73.5 60 81 43 73.5 31 59 31 38.5v-24Z" fill="url(#svc-g-orange)"/><path d="M60 12.5 82 20.5V39c0 15.5-8.8 27-22 33.3C46.8 66 38 54.5 38 39V20.5Z" fill="url(#svc-g-peach)"/><path d="M64.5 22.5 49 46h10.5l-4 19.5L72 40.5H61.5Z" fill="#f06a22" stroke="#f06a22" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+        <symbol id="svc-shield" viewBox="0 0 120 90"><ellipse cx="60" cy="84" rx="26" ry="3.5" fill="#1d62dc" opacity=".12"/><path d="M60 4 89 14.5v24C89 59 77 73.5 60 81 43 73.5 31 59 31 38.5v-24Z" fill="url(#svc-g-deep)"/><path d="M60 12.5 82 20.5V39c0 15.5-8.8 27-22 33.3C46.8 66 38 54.5 38 39V20.5Z" fill="url(#svc-g-pale)"/><path d="M64.5 22.5 49 46h10.5l-4 19.5L72 40.5H61.5Z" fill="#1f64dc" stroke="#1f64dc" stroke-width="1.5" stroke-linejoin="round"/></symbol>
         <symbol id="svc-legacy" viewBox="0 0 120 90"><ellipse cx="60" cy="83" rx="42" ry="4.5" fill="#1d62dc" opacity=".1"/><rect x="21" y="43" width="78" height="33" rx="6" fill="url(#svc-g-side)"/><rect x="21" y="43" width="78" height="28" rx="6" fill="url(#svc-g-deep)"/><rect x="21" y="9" width="78" height="33" rx="6" fill="url(#svc-g-side)"/><rect x="21" y="9" width="78" height="28" rx="6" fill="url(#svc-g-deep)"/><rect x="30" y="19.5" width="26" height="7" rx="3.5" fill="#fff"/><rect x="30" y="53.5" width="26" height="7" rx="3.5" fill="#fff"/><g fill="#d6e9ff"><circle cx="75" cy="23" r="2.4"/><circle cx="82" cy="23" r="2.4"/><circle cx="89" cy="23" r="2.4"/><circle cx="75" cy="57" r="2.4"/><circle cx="82" cy="57" r="2.4"/><circle cx="89" cy="57" r="2.4"/></g></symbol>
         <symbol id="svc-cloud" viewBox="0 0 120 90"><ellipse cx="60" cy="83" rx="42" ry="4.5" fill="#1d62dc" opacity=".1"/><path d="M38 72h48a18 18 0 0 0 2-35.9A26 26 0 0 0 38.5 30 21 21 0 0 0 38 72Z" fill="url(#svc-g-pale)" stroke="url(#svc-g-deep)" stroke-width="6" stroke-linejoin="round"/><path d="M53 42v19m-7-7 7 7 7-7M69 61V42m-7 7 7-7 7 7" fill="none" stroke="#1f64dc" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       </svg>
@@ -425,7 +503,7 @@
             </div>
             <div class="svc__foot">
               <p class="svc__tags"><span class="svc__tags-label">対応範囲</span><span class="svc__tags-list"><span>COBOL /</span> <span>Java /</span> <span>移行</span></span></p>
-              <div class="svc__actions"><a href="#contact" class="svc__btn" aria-describedby="svc-t4"><span>相談する</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.5 8h13M10 3.5 14.5 8 10 12.5"/></svg></a></div>
+              <div class="svc__actions"><a href="contact/?topic=レガシーシステム刷新" class="svc__btn" aria-describedby="svc-t4"><span>相談する</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.5 8h13M10 3.5 14.5 8 10 12.5"/></svg></a></div>
             </div>
           </li>
           <li class="svc__card" data-anim="rise" data-delay="320">
@@ -820,7 +898,7 @@
                 <div class="ind__cases">
                   <p class="ind__cases-title">開発例</p>
                   <ol><li><span>01</span>生産実績・設備稼働の見える化ダッシュボード</li><li><span>02</span>センサーデータ連携による異常予兆の検知</li><li><span>03</span>紙の日報・検査記録のタブレット化</li></ol>
-                  <a class="text-link ind__cta" href="#contact" data-industry="製造">製造のシステムについて相談する <i>→</i></a>
+                  <a class="text-link ind__cta" href="contact/?industry=製造">製造のシステムについて相談する <i>→</i></a>
                 </div>
               </div>
             </article>
@@ -847,7 +925,7 @@
                 <div class="ind__cases">
                   <p class="ind__cases-title">開発例</p>
                   <ol><li><span>01</span>オフライン対応の現場写真・工程管理アプリ</li><li><span>02</span>入退場記録・安全書類の電子化</li><li><span>03</span>図面・資料のクラウド共有と版管理</li></ol>
-                  <a class="text-link ind__cta" href="#contact" data-industry="建設">建設のシステムについて相談する <i>→</i></a>
+                  <a class="text-link ind__cta" href="contact/?industry=建設">建設のシステムについて相談する <i>→</i></a>
                 </div>
               </div>
             </article>
@@ -874,7 +952,7 @@
                 <div class="ind__cases">
                   <p class="ind__cases-title">開発例</p>
                   <ol><li><span>01</span>物件・契約・入居者の一元管理システム</li><li><span>02</span>内見予約と問い合わせの自動応答（生成AI）</li><li><span>03</span>NFC・スマートロック連携による鍵の受け渡し</li></ol>
-                  <a class="text-link ind__cta" href="#contact" data-industry="不動産">不動産のシステムについて相談する <i>→</i></a>
+                  <a class="text-link ind__cta" href="contact/?industry=不動産">不動産のシステムについて相談する <i>→</i></a>
                 </div>
               </div>
             </article>
@@ -901,7 +979,7 @@
                 <div class="ind__cases">
                   <p class="ind__cases-title">開発例</p>
                   <ol><li><span>01</span>スマホ・ハンディ端末対応の入出荷管理</li><li><span>02</span>配送状況と車両の管理ダッシュボード</li><li><span>03</span>取引先システムとのデータ連携（EDI）</li></ol>
-                  <a class="text-link ind__cta" href="#contact" data-industry="物流">物流のシステムについて相談する <i>→</i></a>
+                  <a class="text-link ind__cta" href="contact/?industry=物流">物流のシステムについて相談する <i>→</i></a>
                 </div>
               </div>
             </article>
@@ -928,7 +1006,7 @@
                 <div class="ind__cases">
                   <p class="ind__cases-title">開発例</p>
                   <ol><li><span>01</span>申込・審査のワークフローシステム</li><li><span>02</span>既存基幹システム（COBOL等）との連携・刷新</li><li><span>03</span>帳票・レポートの自動生成</li></ol>
-                  <a class="text-link ind__cta" href="#contact" data-industry="金融">金融のシステムについて相談する <i>→</i></a>
+                  <a class="text-link ind__cta" href="contact/?industry=金融">金融のシステムについて相談する <i>→</i></a>
                 </div>
               </div>
             </article>
@@ -955,7 +1033,7 @@
                 <div class="ind__cases">
                   <p class="ind__cases-title">開発例</p>
                   <ol><li><span>01</span>オンプレミスからクラウドへの移行</li><li><span>02</span>監視・アラート・自動復旧の仕組みづくり</li><li><span>03</span>生成AIを組み込んだ社内ツール開発</li></ol>
-                  <a class="text-link ind__cta" href="#contact" data-industry="IT・通信">IT・通信のシステムについて相談する <i>→</i></a>
+                  <a class="text-link ind__cta" href="contact/?industry=IT・通信">IT・通信のシステムについて相談する <i>→</i></a>
                 </div>
               </div>
             </article>
@@ -982,7 +1060,7 @@
                 <div class="ind__cases">
                   <p class="ind__cases-title">開発例</p>
                   <ol><li><span>01</span>Web・アプリからの予約・受付システム</li><li><span>02</span>介護記録・申し送りのモバイル化</li><li><span>03</span>画像・検査データを扱う院内ツール</li></ol>
-                  <a class="text-link ind__cta" href="#contact" data-industry="医療・福祉">医療・福祉のシステムについて相談する <i>→</i></a>
+                  <a class="text-link ind__cta" href="contact/?industry=医療・福祉">医療・福祉のシステムについて相談する <i>→</i></a>
                 </div>
               </div>
             </article>
@@ -1009,7 +1087,7 @@
                 <div class="ind__cases">
                   <p class="ind__cases-title">開発例</p>
                   <ol><li><span>01</span>学習管理（LMS）・教材配信システム</li><li><span>02</span>マインクラフトを活用したプログラミング教材</li><li><span>03</span>教室運営・請求を支える業務システム</li></ol>
-                  <a class="text-link ind__cta" href="#contact" data-industry="教育">教育のシステムについて相談する <i>→</i></a>
+                  <a class="text-link ind__cta" href="contact/?industry=教育">教育のシステムについて相談する <i>→</i></a>
                 </div>
               </div>
             </article>
@@ -1036,7 +1114,7 @@
                 <div class="ind__cases">
                   <p class="ind__cases-title">開発例</p>
                   <ol><li><span>01</span>在庫・発注の自動化</li><li><span>02</span>会員アプリ・ポイントシステム</li><li><span>03</span>店舗とECの売上データ統合</li></ol>
-                  <a class="text-link ind__cta" href="#contact" data-industry="小売">小売のシステムについて相談する <i>→</i></a>
+                  <a class="text-link ind__cta" href="contact/?industry=小売">小売のシステムについて相談する <i>→</i></a>
                 </div>
               </div>
             </article>
@@ -1063,7 +1141,7 @@
                 <div class="ind__cases">
                   <p class="ind__cases-title">開発例</p>
                   <ol><li><span>01</span>予約・客室／席の管理システム</li><li><span>02</span>モバイルオーダー・会計連携</li><li><span>03</span>多言語の問い合わせ自動対応（生成AI）</li></ol>
-                  <a class="text-link ind__cta" href="#contact" data-industry="宿泊・飲食">宿泊・飲食のシステムについて相談する <i>→</i></a>
+                  <a class="text-link ind__cta" href="contact/?industry=宿泊・飲食">宿泊・飲食のシステムについて相談する <i>→</i></a>
                 </div>
               </div>
             </article>
@@ -1090,7 +1168,7 @@
                 <div class="ind__cases">
                   <p class="ind__cases-title">開発例</p>
                   <ol><li><span>01</span>電子申請・受付フォームの構築</li><li><span>02</span>kintone等を活用した紙業務のデジタル化</li><li><span>03</span>既存システムの保守・刷新</li></ol>
-                  <a class="text-link ind__cta" href="#contact" data-industry="官公庁">官公庁のシステムについて相談する <i>→</i></a>
+                  <a class="text-link ind__cta" href="contact/?industry=官公庁">官公庁のシステムについて相談する <i>→</i></a>
                 </div>
               </div>
             </article>
@@ -1192,146 +1270,81 @@
     <!-- ============ Company ============ -->
     <section class="company section" id="company">
       <div class="sbg sbg--dark" aria-hidden="true"><img src="assets/backgrounds/company.webp" alt="" width="1680" height="1008" loading="lazy" decoding="async"></div>
-      <div class="container company__grid">
+      <div class="container corp">
         <div class="section-head">
           <p class="section-label" data-anim="fade-up"><span>08</span>Company</p>
           <h2 class="section-title" data-anim="reveal">会社概要</h2>
           <i class="title-rule" aria-hidden="true" data-anim="fade-up"></i>
         </div>
-        <dl class="company__table" data-anim="stagger">
-          <div><dt>会社名</dt><dd>株式会社ハックラボ</dd></div>
-          <div><dt>英文社名</dt><dd>HAKKU LABO, K.K.</dd></div>
-          <div><dt>法人番号</dt><dd>8140001033003</dd></div>
-          <div><dt>設立</dt><dd>2010年6月（2021年1月12日 商号変更）</dd></div>
-          <div><dt>代表取締役</dt><dd>寺園 聖文</dd></div>
-          <div><dt>所在地</dt><dd>〒150-0002<br>東京都渋谷区渋谷2丁目19番19号 ワコー宮益坂ビル5階</dd></div>
-          <div><dt>事業内容</dt><dd>システム開発・受託開発<br>プログラミング教育事業<br>教材開発</dd></div>
-        </dl>
+        <!-- one card (2026-12-18, v3, css/company.css): on the left the company's identity (the logo, the name, the
+             English name and the corporate number) on a pale sky panel with an orbit in its corner; on the right the
+             other four facts in a 2 × 2 sheet with a fine cross between them, each with a small line icon. Same
+             facts and words as before; the establishment note and the postcode sit on their own smaller lines. -->
+        <div class="corp__card" data-anim="fill">
+          <div class="corp__id">
+            <svg class="corp__orbit" viewBox="0 0 280 280" aria-hidden="true" focusable="false">
+              <circle class="corp__ring" cx="140" cy="140" r="56"/>
+              <circle class="corp__ring" cx="140" cy="140" r="94"/>
+              <circle class="corp__ring corp__ring--dot" cx="140" cy="140" r="132"/>
+              <circle class="corp__planet" cx="73.5" cy="73.5" r="4.5"/>
+              <path class="corp__star" d="M60 186c.5 4.6 2.4 6.5 7 7-4.6.5-6.5 2.4-7 7-.5-4.6-2.4-6.5-7-7 4.6-.5 6.5-2.4 7-7z"/>
+            </svg>
+            <svg class="corp__logo" viewBox="0 0 167 48" aria-hidden="true" focusable="false"><use href="#hl-logo"/></svg>
+            <dl class="corp__names">
+              <div class="corp__name"><dt>会社名</dt><dd>株式会社ハックラボ</dd></div>
+              <div class="corp__en"><dt>英文社名</dt><dd>HAKKU LABO, K.K.</dd></div>
+              <div class="corp__no"><dt>法人番号</dt><dd data-roll>8140001033003</dd></div>
+            </dl>
+          </div>
+          <dl class="corp__facts">
+            <div class="corp__fact">
+              <dt><span class="corp__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9.2 15 1.9 1.8 3.7-3.6"/></svg></span>設立</dt>
+              <dd>2010年6月<span class="corp__sub">（2021年1月12日 商号変更）</span></dd>
+            </div>
+            <div class="corp__fact">
+              <dt><span class="corp__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.9-3.9 3.7-6 7.2-6s6.3 2.1 7.2 6"/></svg></span>代表取締役</dt>
+              <dd>寺園 聖文</dd>
+            </div>
+            <div class="corp__fact">
+              <dt><span class="corp__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span>所在地</dt>
+              <dd><span class="corp__sub corp__sub--top">〒150-0002</span><span class="corp__nw">東京都渋谷区渋谷2丁目19番19号</span> <span class="corp__nw">ワコー宮益坂ビル5階</span></dd>
+            </div>
+            <div class="corp__fact">
+              <dt><span class="corp__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12.5" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3.5 12.5h17"/></svg></span>事業内容</dt>
+              <dd><ul class="corp__biz"><li>システム開発・受託開発</li><li>プログラミング教育事業</li><li>教材開発</li></ul></dd>
+            </div>
+          </dl>
+        </div>
       </div>
     </section>
 
-    <!-- ============ Contact ============ -->
-    <section class="contact section" id="contact">
+    <!-- ============ Closing banner → the inquiry page (2026-12-18) ============
+         The contact section moved to its own page (contact/); the top page now ends on this slim sky banner that
+         leads there. Its words are the section's own: the heading, the first and last sentences of its lead and
+         the button label. The orbit and the paper plane echo the inquiry page's heading (decoration only). -->
+    <section class="cta-band" aria-labelledby="cta-band-title">
       <div class="container">
-        <div class="section-head">
-          <p class="section-label" data-anim="fade-up"><span>09</span>Contact</p>
-          <h2 class="section-title" data-anim="reveal">まずは、<br><span class="accent">お話を聞かせてください。</span></h2>
-          <i class="title-rule" aria-hidden="true" data-anim="fade-up"></i>
-          <p class="section-desc contact__lead" data-anim="fade-up"><span class="ct__sent">「何を作ればいいかわからない」段階でも大丈夫です。</span><span class="ct__sent">構想段階から、お気軽にご相談ください。</span><span class="ct__sent">ご相談・お見積りは無料です。</span></p>
-          <!-- the three reassurances in one row under the lead, with dividers between -->
-          <ul class="cx-points" data-anim="fade-up">
-            <li><i class="cx-points__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4.2c4.8 0 8.6 3.2 8.6 7.2s-3.8 7.2-8.6 7.2c-1 0-2-.1-2.9-.4L4.9 20l1.2-3.6c-1.6-1.3-2.7-3.1-2.7-5 0-4 3.8-7.2 8.6-7.2z"/><circle class="dot" cx="8.4" cy="11.4" r="1.05"/><circle class="dot" cx="12" cy="11.4" r="1.05"/><circle class="dot" cx="15.6" cy="11.4" r="1.05"/></svg></i><span>ご相談・<wbr>お見積り無料</span></li>
-            <li><i class="cx-points__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.6 3.4 8 12 12.4 20.6 8z"/><path d="m3.4 12 8.6 4.4 8.6-4.4"/><path d="m3.4 16 8.6 4.4 8.6-4.4"/></svg></i><span>構想段階から<wbr>のご相談OK</span></li>
-            <li><i class="cx-points__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.2 4.8 5.9v5.6c0 4.4 3 8 7.2 9.4 4.2-1.4 7.2-5 7.2-9.4V5.9z"/><path d="m8.7 12.1 2.3 2.3 4.4-4.6"/></svg></i><span>既存システムの<wbr>改修・刷新も<wbr>ご相談ください</span></li>
-          </ul>
-          <!-- phones and tablets: the section photo, faded, behind the heading's right side -->
-          <div class="cx-headphoto" aria-hidden="true"><img src="assets/backgrounds/contact-sky-top.webp" alt="" width="960" height="440" loading="lazy" decoding="async"></div>
-        </div>
-
-        <!-- one card in two parts: a blue panel (the section photo, a short statement and what happens after
-             sending) and the form (name and company side by side, the message, a full-width send button).
-             Below 900 px the panel's photo moves behind the heading and the steps follow the form. -->
-        <div class="ct" data-anim="rise">
-          <div class="cx-panel">
-            <div class="cx-panel__photo" aria-hidden="true"><img src="assets/backgrounds/contact-sky.webp" alt="" width="1680" height="1010" loading="lazy" decoding="async"></div>
-            <div class="cx-panel__in">
-              <p class="cx-panel__copy">課題の整理から<br>最適な解決策まで、<br>丁寧にご提案します。</p>
-              <i class="cx-panel__rule" aria-hidden="true"></i>
-              <div class="cx-flow">
-                <p class="cx-flow__title">ご相談の流れ</p>
-                <ol class="cx-flow__steps">
-                  <li><b>01</b><i class="cx-flow__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.6 3.4 3.6 10.3l6.9 2.9 2.9 6.9z"/><path d="m10.5 13.2 4.6-4.6"/></svg></i><span>フォームを送信</span></li>
-                  <li><b>02</b><i class="cx-flow__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.8" y="5.2" width="16.4" height="15" rx="2"/><path d="M3.8 9.8h16.4M8 3.2v4M16 3.2v4"/><path class="dot" d="M8 13.4h.01M12 13.4h.01M16 13.4h.01M8 16.8h.01M12 16.8h.01"/></svg></i><span>担当者よりご連絡</span></li>
-                  <li><b>03</b><i class="cx-flow__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3.4" width="14" height="17.2" rx="2"/><path d="M8.6 8.4h6.8M8.6 12h6.8M8.6 15.6h4.4"/></svg></i><span>ご相談・お見積り</span></li>
-                </ol>
-              </div>
-            </div>
+        <div class="cta-band__card" data-anim="rise">
+          <svg class="cta-band__orbit" viewBox="0 0 520 260" aria-hidden="true" focusable="false">
+            <circle class="cta-band__ring" cx="300" cy="130" r="96"/>
+            <circle class="cta-band__ring" cx="300" cy="130" r="150"/>
+            <circle class="cta-band__ring" cx="300" cy="130" r="204"/>
+            <ellipse class="cta-band__path" cx="300" cy="130" rx="230" ry="82" transform="rotate(-12 300 130)"/>
+            <path class="cta-band__trail" d="M79.0 153.9A230 82 -12 0 1 397.7 36.6"/>
+            <circle class="cta-band__planet" cx="214.3" cy="68.5" r="4"/>
+            <path class="cta-band__star" d="M468 186c.5 4.6 2.4 6.5 7 7-4.6.5-6.5 2.4-7 7-.5-4.6-2.4-6.5-7-7 4.6-.5 6.5-2.4 7-7z"/>
+            <g class="cta-band__craft" transform="translate(397.7 36.6)">
+              <circle r="30" class="cta-band__glow"/>
+              <circle r="17" class="cta-band__disc"/>
+              <g class="cta-band__plane" transform="rotate(44.6)"><path d="M7.7-7.7-7.5-1.5l6.1 2.6 2.6 6.1z"/><path d="m-1.3 1.1 4.1-4.1"/></g>
+            </g>
+          </svg>
+          <div class="cta-band__text">
+            <p class="cta-band__label">Contact</p>
+            <h2 class="cta-band__title" id="cta-band-title">まずは、<span class="cta-band__nw">お話を聞かせてください。</span></h2>
+            <p class="cta-band__lead"><span>「何を作ればいいかわからない」段階でも大丈夫です。</span><span>ご相談・お見積りは無料です。</span></p>
           </div>
-
-          <div class="cform" id="cform">
-            <!-- Every submission goes two places: an e-mail to the company contact address (Web3Forms),
-                 and the company's existing Google Form, which keeps the spreadsheet record. -->
-            <form class="cform__form" id="contactForm" action="#" method="post" novalidate>
-              <!-- Access key issued by https://web3forms.com for the company contact address (see README).
-                   It is public by design — it only allows sending to that one address.
-                   Until it is filled in, submissions are recorded in the Google Form but no mail is sent. -->
-              <input type="hidden" id="cf-key" name="access_key" value="817d076e-5f68-45d0-b9b0-15c800e7d230">
-              <label class="cform__hp" aria-hidden="true"><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
-
-              <fieldset class="cform__group">
-                <legend class="cform__label">ご相談の種類 <span class="tag tag--opt">任意</span></legend>
-                <div class="chips" role="radiogroup">
-                  <label class="chip"><input type="radio" name="topic" value="AI活用型 受託開発"><span><i class="chip__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 3.6l1.8 4.9 4.9 1.8-4.9 1.8L11 17l-1.8-4.9-4.9-1.8 4.9-1.8z"/><path d="M18 14.6l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z"/></svg></i>AI活用型 受託開発</span></label>
-                  <label class="chip"><input type="radio" name="topic" value="Webシステム開発"><span><i class="chip__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4.4" y="5.2" width="15.2" height="10.4" rx="1.4"/><path d="M2.6 18.8h18.8"/></svg></i>Webシステム</span></label>
-                  <label class="chip"><input type="radio" name="topic" value="モバイルアプリ開発"><span><i class="chip__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2.8" width="10" height="18.4" rx="2.2"/><path d="M11 17.9h2"/></svg></i>モバイルアプリ</span></label>
-                  <label class="chip"><input type="radio" name="topic" value="レガシーシステム刷新"><span><i class="chip__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19.4 12a7.4 7.4 0 0 1-13 4.9M4.6 12a7.4 7.4 0 0 1 13-4.9"/><path d="M17.8 3.4v3.8H14M6.2 20.6v-3.8H10"/></svg></i>レガシー刷新</span></label>
-                  <label class="chip"><input type="radio" name="topic" value="インフラ構築・運用"><span><i class="chip__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.4 18.6h10a4.1 4.1 0 0 0 .5-8.2 5.9 5.9 0 0 0-11.4-.6 4.4 4.4 0 0 0 .9 8.8z"/></svg></i>インフラ・運用</span></label>
-                  <label class="chip"><input type="radio" name="topic" value="保守・バージョンアップ・脆弱性対応"><span><i class="chip__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.9" rx="7" ry="2.7"/><path d="M5 5.9v12.2c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7V5.9M5 12c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7"/></svg></i>保守・バージョンアップ</span></label>
-                  <label class="chip"><input type="radio" name="topic" value="その他"><span><i class="chip__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle class="dot" cx="6" cy="12" r="1.5"/><circle class="dot" cx="12" cy="12" r="1.5"/><circle class="dot" cx="18" cy="12" r="1.5"/></svg></i>その他</span></label>
-                </div>
-                <p class="cform__sub">自社プロダクトのデモ・<span class="ct__nw">お問い合わせは、</span><a href="lp/hoikunowa/#contact">ほいくのわ</a>・<a href="lp/ai-diet-coach/#contact">AIダイエットコーチ</a>の各ページからどうぞ。</p>
-              </fieldset>
-
-              <div class="cf-pair">
-                <div class="cfield">
-                  <label class="cform__label" for="cf-name">お名前 <span class="tag">必須</span></label>
-                  <div class="cfield__box">
-                    <input class="cfield__input" type="text" id="cf-name" name="entry.508185143" required autocomplete="name" placeholder="山田 太郎" aria-describedby="cf-name-err">
-                    <i class="cfield__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.8"/><path d="M4.6 20.2c.7-3.9 3.7-6.1 7.4-6.1s6.7 2.2 7.4 6.1"/></svg></i>
-                  </div>
-                  <p class="cfield__error" id="cf-name-err">お名前を入力してください</p>
-                </div>
-                <div class="cfield">
-                  <label class="cform__label" for="cf-org">会社名・団体名 <span class="tag tag--opt">任意</span></label>
-                  <div class="cfield__box">
-                    <input class="cfield__input" type="text" id="cf-org" name="entry.279623463" autocomplete="organization" placeholder="株式会社〇〇">
-                    <i class="cfield__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.2 20.6V4.2h9.2v16.4M14.4 9.4h4.4v11.2M3.4 20.6h17.2M8.2 7.8h3.2M8.2 11.2h3.2M8.2 14.6h3.2M16.6 13h0M16.6 16.4h0"/></svg></i>
-                  </div>
-                </div>
-              </div>
-
-              <div class="cfield">
-                <label class="cform__label" for="cf-email">メールアドレス <span class="tag">必須</span></label>
-                <div class="cfield__box">
-                  <input class="cfield__input" type="email" id="cf-email" name="emailAddress" required autocomplete="email" inputmode="email" placeholder="you@example.com" aria-describedby="cf-email-err">
-                  <i class="cfield__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.4" y="5.4" width="17.2" height="13.2" rx="1.6"/><path d="m4 6.4 8 6.3 8-6.3"/></svg></i>
-                </div>
-                <p class="cfield__error" id="cf-email-err">正しいメールアドレスを入力してください</p>
-              </div>
-
-              <div class="cfield cfield--area">
-                <label class="cform__label" for="cf-msg">お問い合わせ内容 <span class="tag">必須</span></label>
-                <div class="cfield__box">
-                  <textarea class="cfield__input cfield__input--area" id="cf-msg" required maxlength="2000" rows="6" placeholder="作りたいもの、現在の課題、ご希望の時期など、分かる範囲でご記入ください。" aria-describedby="cf-msg-err cf-msg-count"></textarea>
-                  <i class="cfield__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15.4 4.6a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L8.8 19.2l-4.6.8.8-4.6z"/><path d="m13.8 6.2 4 4"/></svg></i>
-                </div>
-                <div class="cfield__foot">
-                  <p class="cfield__error" id="cf-msg-err">お問い合わせ内容を入力してください</p>
-                  <span class="cfield__count" id="cf-msg-count"><b>0</b> / 2000</span>
-                </div>
-              </div>
-
-              <div class="ct__send">
-                <button type="submit" class="btn btn--glow btn--block cform__submit">
-                  <span class="cform__submit-label">送信する</span><i class="btn__arrow">→</i>
-                  <span class="cform__spinner" aria-hidden="true"></span>
-                </button>
-                <p class="cform__note">
-                  <span class="ct__sent"><i class="cform__lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 10.4V7.9a4 4 0 0 1 8 0v2.5"/><rect x="5.4" y="10.4" width="13.2" height="10.2" rx="2"/></svg></i>送信をもって<a href="privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>に同意いただいたものとみなします。</span><br>
-                  <span class="ct__sent">送信内容は担当者宛の<span class="ct__nw">メールとして</span>届きます。</span><span class="ct__sent">うまく送信できない場合は
-                  <a href="https://docs.google.com/forms/d/e/1FAIpQLScvRv7GRD_amzFjgmpO6VWGWyy5f1K6HuIdd3wyqVnsyZiBgA/viewform" target="_blank" rel="noopener">こちらのフォーム</a>をご利用ください。</span>
-                </p>
-                <p class="cform__status" id="cf-status" role="status" aria-live="polite"></p>
-              </div>
-            </form>
-
-            <div class="cform__done" id="cf-done" hidden tabindex="-1">
-              <svg class="cform__check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" pathLength="1"/><path d="M15 27l7 7 15-16" pathLength="1"/></svg>
-              <h3>送信が完了しました</h3>
-              <p>お問い合わせありがとうございます。<br>内容を確認のうえ、担当者よりご連絡いたします。</p>
-              <button type="button" class="text-link" id="cf-again">別の内容を送る <i>↺</i></button>
-            </div>
-          </div>
+          <a class="cta-band__btn magnetic" href="contact/"><span>無料で相談する</span><i aria-hidden="true">→</i></a>
         </div>
       </div>
     </section>
@@ -1384,11 +1397,11 @@
         <div>
           <p class="tf__colTitle">お問い合わせ</p>
           <ul>
-            <li><a href="#contact">お問い合わせ</a></li>
+            <li><a href="contact/">お問い合わせ</a></li>
           </ul>
         </div>
       </nav>
-      <div><a class="tf__btn" href="#contact"><svg class="tf__btnIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><rect x="2.5" y="4.5" width="19" height="15" rx="2"></rect><path d="m21.5 7-8.5 5.6a1.9 1.9 0 0 1-2 0L2.5 7"></path></svg>お問い合わせ</a></div>
+      <div><a class="tf__btn" href="contact/"><svg class="tf__btnIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><rect x="2.5" y="4.5" width="19" height="15" rx="2"></rect><path d="m21.5 7-8.5 5.6a1.9 1.9 0 0 1-2 0L2.5 7"></path></svg>お問い合わせ</a></div>
     </div>
     <div class="tf__container">
       <div class="tf__bottom">
@@ -1398,7 +1411,10 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=e630e63c" defer></script>
-  <script src="js/footer-backdrop.js?v=2" defer></script>
+  <script src="js/intro.js?v=13" defer></script>
+  <script src="js/main.js?v=e630e63c-i11" defer></script>
+  <script src="js/motion.js?v=1" defer></script>
+  <script src="js/hero.js?v=1" defer></script>
+  <script src="js/footer-backdrop.js?v=3" defer></script>
 </body>
 </html>

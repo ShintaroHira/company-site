@@ -24,14 +24,24 @@
     });
   });
 
-  // Each character paints its own slice of one shared gradient (offsetLeft ignores transforms)
+  // Each character paints its own slice of one shared gradient (offsetLeft ignores transforms). Not while the
+  // opening keeps the page from being laid out (css/intro.css): measuring would force it; it runs again when
+  // the page is laid out (stage) or opened (startPage).
+  const pageHeld = () =>
+    document.documentElement.classList.contains("js") &&
+    document.body.classList.contains("is-loading") &&
+    !document.body.classList.contains("is-staged");
   const measureChars = () => {
+    if (pageHeld()) return;
     $$("[data-split]").forEach((el) => {
       const chars = $$(".char", el);
       const x0 = chars[0]?.offsetLeft || 0;
       chars.forEach((c) => c.style.setProperty("--x", `${c.offsetLeft - x0}px`));
     });
   };
+  // what has to wait for the page to be laid out runs here (from the opening, below)
+  const whenLaidOut = [measureChars];
+  const laidOut = () => whenLaidOut.forEach((fn) => fn());
   measureChars();
   document.fonts?.ready.then(measureChars);
   addEventListener("resize", measureChars);
@@ -66,25 +76,55 @@
     tagline.appendChild(span);
   });
 
-  // rising sparks
-  const sparkBox = $("#loaderSparks");
-  const sparkColors = ["var(--accent)", "var(--orb-2)", "var(--orb-2)", "var(--accent-2)"];
-  for (let i = 0; i < 34; i++) {
-    const s = document.createElement("i");
-    const size = 1.5 + Math.random() * 3.5;
-    s.style.cssText = [
-      `--x:${Math.random() * 100}%`,
-      `--s:${size}px`,
-      `--c:${sparkColors[i % sparkColors.length]}`,
-      `--d:${4 + Math.random() * 4}s`,
-      `--delay:${Math.random() * 3}s`,
-      `--dx:${(Math.random() - 0.5) * 160}px`,
-    ].join(";");
-    sparkBox.appendChild(s);
-  }
+  // runs go once the browser is free (a few smooth frames in a row), at most maxMs after its next frame
+  const afterCalm = (go, maxMs, hardMs = maxMs + 400) => {
+    let prev = 0, calm = 0, since = 0, done = false;
+    const fire = () => {
+      if (done) return;
+      done = true;
+      go();
+    };
+    setTimeout(fire, hardMs); // in case no frames come at all (a hidden tab)
+    const watch = (now) => {
+      if (done) return;
+      if (!since) since = now;
+      calm = prev && now - prev < 50 ? calm + 1 : 0;
+      prev = now;
+      if (calm >= 3 || now - since > maxMs) fire();
+      else requestAnimationFrame(watch);
+    };
+    requestAnimationFrame(watch);
+  };
 
+  // The page behind the opening, in steps, each where it costs nothing visible (css/intro.css):
+  // 1. stage: it is laid out (.is-staged), once the logo stands still (see below);
+  // 2. reveal: it is drawn, still under the closed stage, and its video starts (.is-revealing), so that its
+  //    first, costly paint happens behind the finished logo and not as the stage opens;
+  // 3. startPage: the stage opens onto it.
+  // A link from another page to one of the sections (../#works from the inquiry page, …): the browser cannot
+  // scroll to it while the opening keeps the page from being laid out, so it is done once the page is laid out,
+  // still under the closed stage, which then opens onto that section.
+  const toLinkedSection = () => {
+    let target = null;
+    try { target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (_) { /* malformed */ }
+    if (target) target.scrollIntoView({ behavior: "instant", block: "start" });
+  };
+  const stage = () => {
+    if (document.body.classList.contains("is-staged")) return;
+    document.body.classList.add("is-staged");
+    laidOut();
+    toLinkedSection();
+  };
+  const reveal = () => {
+    if (!document.body.classList.contains("is-loading")) return; // the page is open already
+    stage();
+    if (document.body.classList.contains("is-revealing")) return;
+    document.body.classList.add("is-revealing");
+    startHeroVideo();
+  };
   const startPage = () => {
-    document.body.classList.remove("is-loading");
+    document.body.classList.remove("is-loading", "is-revealing");
+    laidOut();
     document.body.classList.add("is-ready");
     // hero reveals fire as the iris opens
     $$(".hero [data-anim]").forEach((el) => el.classList.add("is-in"));
@@ -97,9 +137,18 @@
     exited = true;
     count.textContent = "0x64";
     bar.style.width = "100%";
-    loader.classList.add("is-done");
-    startPage();
-    setTimeout(() => loader.classList.add("is-hidden"), 2300 * timeScale);
+    const open = () => {
+      loader.classList.add("is-done");
+      startPage();
+      setTimeout(() => loader.classList.add("is-hidden"), 2300 * timeScale);
+    };
+    // the logo and its caption lift a little and fade (.is-leaving; CSS, so it runs on even while the browser is
+    // busy) and js/intro.js fades what is left on its canvas; the page is drawn under the stage (already done,
+    // unless the visitor skipped early), and once the browser is free again the stage opens onto it
+    loader.classList.add("is-leaving");
+    const leaving = window.hlIntro?.exit();
+    reveal();
+    afterCalm(() => (leaving ? setTimeout(open, 160 * timeScale) : open()), 600);
   };
 
   if (reduceMotion) {
@@ -107,26 +156,67 @@
     // run after the rest of this script has initialised (video, …)
     queueMicrotask(startPage);
   } else {
-    // light sweep across the logo once it has been drawn
-    setTimeout(() => {
-      $$("#intro-shine-x1, #intro-shine-x2").forEach((a) => a.beginElement?.());
-    }, 2300 * timeScale);
+    // The opening starts as soon as the stage is on screen and the browser is free: a few smooth frames in a
+    // row (laying out the long page can block it for a while on slow machines, and the logo's pieces must not
+    // stutter), at most 0.6 s after the first frame and 2.5 s in all. It no longer waits for the page's
+    // images (the load event), which on a slow connection kept the stage empty for seconds.
+    const whenSettled = (go) => afterCalm(() => exited || go(), 600, 2500);
 
-    loader.classList.add("is-running");
-    const duration = 3400 * timeScale;
-    const hold = 700 * timeScale;
-    const t0 = performance.now();
-    const tick = (now) => {
-      if (exited) return;
-      const p = Math.min((now - t0) / duration, 1);
-      const eased = 1 - Math.pow(1 - p, 2.2);
-      const v = Math.round(eased * 100);
-      count.textContent = "0x" + v.toString(16).toUpperCase().padStart(2, "0");
-      bar.style.width = `${v}%`;
-      if (p < 1) return requestAnimationFrame(tick);
-      setTimeout(exitIntro, hold);
+    // The page behind is laid out (stage) as soon as nothing driven by script moves any more: the logo in, its
+    // lock-in light and light sweep over (js/intro.js, the SVG); then drawn (reveal). The caption is still writing
+    // itself then, but CSS animations of opacity and transform keep running while the browser works. On a slow
+    // machine this can outlast the hold; the counter, and so the exit, simply waits for it. Meanwhile the web
+    // fonts of the header and hero are fetched, so they are in by then (the page's own text does not ask for
+    // them while it is not laid out).
+    const warmFonts = () => {
+      if (!document.fonts?.load) return;
+      const text = $$("header, .hero").map((el) => el.textContent).join("").replace(/\s+/g, "");
+      [400, 500, 700, 900].forEach((w) => document.fonts.load(`${w} 16px "Noto Sans JP"`, text).catch(() => {}));
     };
-    requestAnimationFrame(tick);
+    const fontCss = $('link[rel="stylesheet"][href*="fonts.googleapis.com"]');
+    if (!fontCss || fontCss.media === "all") warmFonts();
+    else fontCss.addEventListener("load", () => setTimeout(warmFonts), { once: true });
+
+    whenSettled(() => {
+      // js/intro.js opens with a quiet beat (the same on every visit), then the glass fragments fly in and form
+      // the logo; it also runs the logo's light sweep the moment the last piece lands. The tagline's timing in
+      // css/intro.css counts from the end of the beat (--lead).
+      const lead = (window.hlIntro?.lead || 0) * 1000;
+      loader.style.setProperty("--lead", `${lead}ms`);
+      if (!window.hlIntro) {
+        setTimeout(() => {
+          $$("#intro-shine-x1, #intro-shine-x2").forEach((a) => a.beginElement?.());
+        }, 2300 * timeScale);
+      }
+
+      loader.classList.add("is-running");
+      // when the logo's light sweep (an SVG animation, which a busy browser would stop mid-way) has ended; the
+      // timer only in case it never runs
+      let staged = false;
+      const staging = () => {
+        if (staged || exited) return; // once; after a skip, exitIntro does it
+        staged = true;
+        stage();
+        afterCalm(reveal, 800);
+      };
+      $("#intro-shine-x2")?.addEventListener("endEvent", () => setTimeout(staging, 60), { once: true });
+      setTimeout(staging, lead + Math.max(4000 * timeScale, 2200 * timeScale + 1600)); // after the 1 s sweep
+      window.hlIntro?.start(timeScale);
+      const duration = lead + 3700 * timeScale;
+      const hold = 700 * timeScale;
+      const t0 = performance.now();
+      const tick = (now) => {
+        if (exited) return;
+        const p = Math.min((now - t0) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 2.2);
+        const v = Math.round(eased * 100);
+        count.textContent = "0x" + v.toString(16).toUpperCase().padStart(2, "0");
+        bar.style.width = `${v}%`;
+        if (p < 1) return requestAnimationFrame(tick);
+        setTimeout(exitIntro, hold);
+      };
+      requestAnimationFrame(tick);
+    });
 
     // let impatient visitors skip
     loader.addEventListener("click", exitIntro);
@@ -164,7 +254,8 @@
       videoBtn.setAttribute("aria-label", userPaused ? "背景動画を再生" : "背景動画を一時停止");
     };
     const update = () => {
-      if (!userPaused && inView && !document.hidden && document.body.classList.contains("is-ready")) {
+      const shown = document.body.classList.contains("is-ready") || document.body.classList.contains("is-revealing");
+      if (!userPaused && inView && !document.hidden && shown) {
         load();
         heroVideo.play().then(() => wrap.classList.add("is-playing")).catch(() => {});
       } else {
@@ -231,6 +322,7 @@
     const go = (i) => sxTrack.scrollTo({ left: targetOf(i), behavior: reduceMotion ? "auto" : "smooth" });
     const sync = () => {
       ticking = false;
+      if (pageHeld()) return; // runs again once the page is laid out
       const max = maxScroll();
       if (max <= 2) {
         sxTrack.removeAttribute("tabindex");
@@ -253,6 +345,7 @@
       prev.disabled = x <= 2;
       next.disabled = x >= max - 2;
     };
+    whenLaidOut.push(sync);
     const queue = () => {
       if (!ticking) { ticking = true; requestAnimationFrame(sync); }
     };
@@ -310,6 +403,7 @@
   };
 
   const onScroll = () => {
+    if (pageHeld()) return void (ticking = false); // runs again once the page is laid out
     const y = scrollY;
     const max = document.documentElement.scrollHeight - innerHeight;
     progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
@@ -353,6 +447,7 @@
     if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
   }, { passive: true });
   addEventListener("resize", onScroll);
+  whenLaidOut.push(onScroll);
   onScroll();
 
   /* ---------- Mobile menu ---------- */
@@ -430,136 +525,11 @@
     }, { threshold: 0.35 }).observe(ind);
     ind.addEventListener("pointerenter", () => setPaused(true));
     ind.addEventListener("pointerleave", () => setPaused(false));
-
-    // "相談する" pre-fills the contact form with the chosen industry
-    $$(".ind__cta", ind).forEach((a) => {
-      a.addEventListener("click", () => {
-        const msg = $("#cf-msg");
-        if (!msg) return;
-        const line = `【業界】${a.dataset.industry}`;
-        msg.value = msg.value.startsWith("【業界】")
-          ? msg.value.replace(/^【業界】.*$/m, line)
-          : `${line}\n${msg.value}`;
-        msg.dispatchEvent(new Event("input"));
-      });
-    });
+    // "…について相談する" opens the inquiry page with the industry in its query (contact/?industry=…);
+    // js/contact-page.js writes it into the message there
   }
 
-  /* ---------- Contact form → e-mail (Web3Forms) + the existing Google Form ---------- */
-  const MAIL_ENDPOINT = "https://api.web3forms.com/submit";
-  const MAIL_KEY_PLACEHOLDER = "PASTE_WEB3FORMS_ACCESS_KEY";
-
-  const form = $("#contactForm");
-  if (form) {
-    const box = $("#cform");
-    const done = $("#cf-done");
-    const status = $("#cf-status");
-    const msg = $("#cf-msg");
-    const counter = $("#cf-msg-count b");
-    const submit = $(".cform__submit", form);
-    const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-
-    const checks = {
-      "cf-name": (v) => v.trim().length > 0,
-      "cf-email": (v) => emailOk(v.trim()),
-      "cf-msg": (v) => v.trim().length > 0,
-    };
-    const validate = (input) => {
-      const ok = checks[input.id](input.value);
-      input.closest(".cfield").classList.toggle("is-invalid", !ok);
-      input.setAttribute("aria-invalid", String(!ok));
-      return ok;
-    };
-
-    Object.keys(checks).forEach((id) => {
-      const input = $("#" + id);
-      // validate after the first blur, then live while typing
-      input.addEventListener("blur", () => { input.dataset.touched = "1"; validate(input); });
-      input.addEventListener("input", () => { if (input.dataset.touched) validate(input); });
-    });
-
-    msg.addEventListener("input", () => { counter.textContent = msg.value.length; });
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      status.textContent = "";
-      const inputs = Object.keys(checks).map((id) => $("#" + id));
-      inputs.forEach((i) => (i.dataset.touched = "1"));
-      const bad = inputs.filter((i) => !validate(i));
-      if (bad.length) { bad[0].focus(); return; }
-
-      const topic = form.querySelector('input[name="topic"]:checked')?.value || "";
-      const name = $("#cf-name").value.trim();
-      const org = $("#cf-org").value.trim();
-      const email = $("#cf-email").value.trim();
-      const text = msg.value.trim();
-
-      // the selected topic is prepended to the message (the Google Form has a single text field)
-      const body = new URLSearchParams();
-      body.set("emailAddress", email);
-      body.set("entry.508185143", name);
-      body.set("entry.279623463", org);
-      body.set("entry.846002261", (topic ? `【ご相談の種類】${topic}\n\n` : "") + text);
-      body.set("fvv", "1");
-      body.set("pageHistory", "0");
-
-      // Google Forms does not send CORS headers: the response is opaque, so it can only
-      // be fired off. The mail below is what the submission is actually judged on.
-      const record = fetch(form.action, { method: "POST", mode: "no-cors", body }).catch(() => {});
-
-      const mail = async () => {
-        const key = $("#cf-key")?.value.trim();
-        if (!key || key === MAIL_KEY_PLACEHOLDER) {
-          console.warn(
-            "[contact] Web3Forms access key is not set in index.html — this message was recorded " +
-            "in the Google Form but no notification mail was sent."
-          );
-          return;
-        }
-        const res = await fetch(MAIL_ENDPOINT, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            access_key: key,
-            subject: `【サイトお問い合わせ】${name} 様${topic ? ` / ${topic}` : ""}`,
-            from_name: "0x48lab コーポレートサイト",
-            replyto: email,
-            botcheck: form.querySelector('input[name="botcheck"]')?.checked || false,
-            "お名前": name,
-            "会社名・団体名": org || "（未記入）",
-            "メールアドレス": email,
-            "ご相談の種類": topic || "（未選択）",
-            "お問い合わせ内容": text,
-          }),
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || data.success === false) throw new Error(data.message || `HTTP ${res.status}`);
-      };
-
-      box.classList.add("is-sending");
-      submit.disabled = true;
-      try {
-        await Promise.all([record, mail()]);
-        form.reset();
-        counter.textContent = "0";
-        form.hidden = true;
-        done.hidden = false;
-        done.focus();
-      } catch (err) {
-        console.error("[contact]", err);
-        status.textContent = "送信できませんでした。通信状況をご確認のうえ再度お試しいただくか、下記リンクのフォームをご利用ください。";
-      } finally {
-        box.classList.remove("is-sending");
-        submit.disabled = false;
-      }
-    });
-
-    $("#cf-again").addEventListener("click", () => {
-      done.hidden = true;
-      form.hidden = false;
-      $("#cf-name").focus();
-    });
-  }
+  /* ---------- Contact form: moved with the contact section to the inquiry page (contact/, js/contact-page.js) ---------- */
 
   if (reduceMotion) return;
 
