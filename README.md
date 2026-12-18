@@ -1506,6 +1506,76 @@ more natural effect, a better treatment around the film so the film itself looks
 - **Undo:** remove the `hero.css` link and the `hero.js` script, then copy `index.html` back from
   `previous/hero-before-2026-12-18/`.
 
+### Main visual → Why HackLab: through the full stop (2026-12-18, second version)
+
+Request: the move from the main visual to the next section with an effect like keitodaze.jp's, made even more
+compelling, after studying that site closely. Redone the same day, after the first version was judged awkward:
+natural, elegant and impressive.
+
+- **What keitodaze.jp does** (read from its code; it runs on WebGPU only and needs more than this machine's
+  software GPU offers, so it cannot be shown here): one 3D scene. Scrolling flies the camera from a wide view of
+  the word KEITO to its last letter, through the hole of the O and into the next scene, whose content comes in
+  after arrival.
+- **First version (dropped):** a blue 3D octagonal zero, from the 0x48 logo, flying in over the film. It read as
+  an object pasted onto the video.
+- **Now** (`js/hero-pass.js`, `css/hero-pass.css`): the letter flown through is the main visual's own, the full
+  stop that ends 丁寧に作り、長く守る。. Over the first screen of scrolling (positions at 1440×900):
+  - from the first pixels, light opens inside the full stop: the page beyond;
+  - the copy and the buttons fade, the film comes a little nearer and its shade lifts; the title glides toward the
+    camera and its letters pass and dissolve by about a quarter of the way (a canvas takes the letters over
+    exactly where they stand, so the change cannot be seen);
+  - the full stop stays. The camera turns to it, so it drifts to the middle of the screen as it grows. Through it
+    is Why HackLab, live and in its place, with its title (…開発会社でありたい。) framed in the ring halfway;
+  - as it nears, the ring gains depth: its face lit brighter toward the hole, a faint shadow on the film, an inner
+    wall shaded from the front lip to the bright far end;
+  - at about 70 % the ring's face covers the screen and the film is hidden; the camera passes through the ring's
+    depth and Why HackLab settles into its place by about 90 %.
+  Why HackLab's entrances play as the pass starts, so they are under way when it first shows in the ring; the
+  numbers count once the camera is through. Scrolling back plays it all in reverse.
+- **Layout and links:** the main visual is pinned and the sections behind it are held where they will be when the
+  pass ends, by scroll-linked CSS animations (keyframes written in pixels by the script). The scroll distance is
+  the main visual's height, so every section and anchor keeps its place. The pass is complete a little before the
+  place where a link to Why HackLab lands (the main visual's height less the header's scroll padding: 821 px at
+  1440×900), so the SCROLL cue, a link from another page and a fragment typed in the address bar all arrive at a
+  finished page. Links into the held sections, clicked or typed, are sent to the section's place in the page.
+- **Cost, on this machine without a GPU** (frame time while wheel-scrolling through, against the page before):
+  - first 60 %: 18–24 ms, against 18–22 ms;
+  - while the ring fills the screen (60–80 %): about 32 ms, against 18–21 ms;
+  - to the end: 22–24 ms, against about 18 ms;
+  - two single frames of 50–67 ms: where the pass starts and where the ring covers the screen.
+
+  What keeps it there:
+  - no blur and no backdrop filter, and the film is never cut;
+  - only Why HackLab is cut to the opening (one circle), and once the ring covers the screen not even that: the
+    canvas lies over the sections with the opening left clear;
+  - the canvas covers only what is drawn on it, and is drawn at three quarters of the resolution while the ring
+    fills most of the screen;
+  - the title is measured ahead, while the page is idle;
+  - nothing runs while the page stands still or below the main visual.
+
+  A machine with a GPU should be much lighter (not measured).
+- **`js/main.js`:** the entrances of what waits behind the main visual are released by the pass: Why HackLab's as
+  the pass starts (`hv:open`), the counting numbers once the camera is through (`hv:arrive`). Nothing else changed.
+- **Text:** no words added or removed. The canvas is `aria-hidden`; the real title is hidden only while the canvas
+  shows it.
+- **Checks:**
+  - 1440×900 frame by frame and 390×844 after the last changes; 1920×944, 1280×720 and 768×1024 earlier the same
+    day, before the last tuning;
+  - the drawn title matches the real one (mean difference 0.03 of 255), also when scrolling while its letters are
+    still rising in;
+  - SCROLL by mouse and by keyboard, the back button and the logo link;
+  - opening `/#intro` from outside, and `#intro` typed while in the middle of the pass;
+  - reload part-way (back to the top, as before);
+  - scrolling back to the top (everything undone);
+  - reduced motion (the page as before);
+  - no console errors.
+
+  Not checked: Safari, Firefox, real phones, a machine with a GPU.
+- **Known limit:** on a phone whose browser toolbar slides away during the pass, a strip of the next section may
+  show under the main visual (it is one small-viewport high; not seen on a real phone).
+- **Undo:** copy `index.html` and `js/main.js` back from `previous/hero-pass-before-2026-12-18/`, then delete
+  `css/hero-pass.css` and `js/hero-pass.js`.
+
 ## Found on the live site (for the renewal)
 
 - `lp/ai-development/`: the contact form **never sends anything**. Its script only shows the thank-you message,

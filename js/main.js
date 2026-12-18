@@ -279,19 +279,42 @@
 
   /* ---------- Scroll reveal ---------- */
   // Fully clipped elements never report an intersection, so "reveal" targets are watched via their parent.
+  // While the main visual is pinned for the pass into the next section (js/hero-pass.js, html.hv-hold), the
+  // sections behind it are held where the pass ends, so they count as on screen although nothing of them shows
+  // yet. Their entrances wait: those seen through the ring play as the pass starts ("hv:open", html.hv-open),
+  // the counting numbers once the camera is through ("hv:arrive").
   const watched = new Map();
+  const waiting = new Set();
+  const enter = (t) => {
+    t.classList.add("is-in");
+    if (t.dataset.anim === "stagger") {
+      // once the staggered entrance has finished, hand transforms over to hover effects
+      setTimeout(() => t.classList.add("is-settled"), 1100 + t.children.length * 110);
+    }
+    $$("[data-count]", t).forEach(countUp);
+  };
+  const counts = (t) => !!t.querySelector("[data-count]");
+  const mustWait = (t) => {
+    const cl = document.documentElement.classList;
+    return cl.contains("hv-hold") && (!cl.contains("hv-open") || counts(t));
+  };
+  const release = (all) => {
+    [...waiting].forEach((t) => {
+      if (!all && counts(t)) return;
+      waiting.delete(t);
+      enter(t);
+    });
+  };
+  document.addEventListener("hv:open", () => release(false));
+  document.addEventListener("hv:arrive", () => release(true));
   const io = new IntersectionObserver(
     (entries) => {
       entries.forEach((e) => {
         if (!e.isIntersecting) return;
         const t = watched.get(e.target) || e.target;
-        t.classList.add("is-in");
         io.unobserve(e.target);
-        if (t.dataset.anim === "stagger") {
-          // once the staggered entrance has finished, hand transforms over to hover effects
-          setTimeout(() => t.classList.add("is-settled"), 1100 + t.children.length * 110);
-        }
-        $$("[data-count]", t).forEach(countUp);
+        if (mustWait(t)) waiting.add(t);
+        else enter(t);
       });
     },
     { threshold: 0.15, rootMargin: "0px 0px -8% 0px" }
