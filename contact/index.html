@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="../css/section-bg.css?v=5">
   <link rel="stylesheet" href="../css/header-cta.css?v=1">
   <link rel="stylesheet" href="../css/footer.css?v=4">
-  <link rel="stylesheet" href="../css/sky.css?v=4">
+  <link rel="stylesheet" href="../css/sky.css?v=10">
   <link rel="stylesheet" href="../css/contact-page.css?v=1">
   <link rel="stylesheet" href="../css/motion.css?v=1">
 </head>
@@ -53,7 +53,13 @@
     <symbol id="sky-blob-3" viewBox="0 0 600 600"><path d="M591 345C592 405 465 448 406 480C347 511 288 549 238 534C189 520 135 443 107 390C79 338 50 273 69 219C88 165 166 84 222 67C277 50 339 71 400 117C462 163 591 285 591 345Z"/></symbol>
   </svg>
   <div class="sky-backdrop" aria-hidden="true">
-    <svg class="sky-backdrop__rings" viewBox="0 0 1000 1000"><circle cx="500" cy="500" r="220"/><circle cx="500" cy="500" r="330"/><circle cx="500" cy="500" r="440"/></svg>
+    <div class="sky-map">
+      <picture>
+        <source media="(max-width: 1023px), (max-height: 639px)" srcset="../assets/backgrounds/japan-dots-s.svg" width="636" height="642">
+        <img src="../assets/backgrounds/japan-dots.svg" alt="" width="1060" height="1070" decoding="async">
+      </picture>
+      <span class="sky-map__pulse"></span>
+    </div>
     <div class="sky-meteors">
       <span style="left:90%;top:10%;--d:1s"></span>
       <span class="is-pale" style="left:62%;top:18%;--d:4s"></span>

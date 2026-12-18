@@ -1,0 +1,326 @@
+/* ============ Device stages (2026-12-18) ============
+   The Products scenes and the Ray Kids phones in Works, redrawn as one quiet studio "stage":
+   - a pale sky wall with a white light behind the phone, a faint tint of the product's own colours in the top
+     corners, a fine dot grid that fades out towards the middle, and a white floor with a gently curved horizon;
+   - the phones stand upright on the floor, whole, each with a soft contact shadow;
+   - Products: the phone stands in the middle with three small icon chips floating beside it, one for each thing
+     the product does (ほいくのわ: booking, contact book, invoice; AIダイエットコーチ: meal, workout, AI);
+   - Works: the stage is a panel inside the right half of the Ray Kids card, with two real screens of the app on
+     the same phone model (連絡帳 behind, ご予約 in front).
+   It replaces the drawn rooms (assets/products/scene-*.webp and assets/works/raykids/room-soft.webp, which are
+   kept on disk), the tilt of the product phones and the wave at the foot of the scenes.
+   All static gradients and shadows; the entrance plays once (transform and opacity on small boxes).
+   Sizes: --u is one pixel of the stage as drawn (a 556 px wide product stage; a Works scene at least 430 x 510).
+   Loaded after motion.css. Undo: remove this file's link and copy index.html back from
+   previous/device-stages-before-2026-12-18/. */
+
+/* ---------------- shared: the wall, the dots, the floor ---------------- */
+html.sky .prd__card .prd__stage,
+html.sky .wk-feat__visual {
+  --st-a: 196 226 252;
+  --st-b: 196 226 252;
+  --st-shade: 18 58 118;
+  background:
+    radial-gradient(36% 42% at 50% 38%, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0) 100%),
+    radial-gradient(52% 46% at 4% 4%, rgb(var(--st-a) / 0.55), rgb(var(--st-a) / 0) 100%),
+    radial-gradient(48% 44% at 98% 14%, rgb(var(--st-b) / 0.5), rgb(var(--st-b) / 0) 100%),
+    linear-gradient(180deg, #f5faff 0%, #eaf4fe 46%, #dcebfa 80%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.85);
+}
+/* the dot grid: in the corners of the wall, gone behind the phones and towards the floor */
+html.sky .prd__card .prd__stage::before,
+html.sky .wk-feat__visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: radial-gradient(circle at 1px 1px, rgb(35 137 219 / 0.26) 0.8px, rgb(35 137 219 / 0) 1.3px) 0 0 / 14px 14px;
+  -webkit-mask: radial-gradient(62% 58% at 50% 42%, transparent 46%, #000 100%), linear-gradient(180deg, #000 30%, transparent 72%);
+  -webkit-mask-composite: source-in;
+  mask: radial-gradient(62% 58% at 50% 42%, transparent 46%, #000 100%), linear-gradient(180deg, #000 30%, transparent 72%);
+  mask-composite: intersect;
+}
+
+/* ---------------- 04 Products ---------------- */
+html.sky .prd__card .prd__stage {
+  --u: calc(100cqw / 556);
+  /* the phone: 196 of the stage's 556 px */
+  --pp: calc(100cqw * 196 / 556 / 300);
+  border-radius: 20px;
+}
+html.sky .prd__card--hoiku .prd__stage {
+  --st-a: 255 206 196;
+  --st-b: 172 228 220;
+}
+html.sky .prd__card--diet .prd__stage {
+  --st-a: 188 236 208;
+  --st-b: 176 222 248;
+  --st-shade: 16 70 104;
+}
+/* the floor, and the phone's contact shadow on it (a tight core and a soft spread) */
+html.sky .prd__card .prd__stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  height: auto;
+  border-radius: 0;
+  box-shadow: none;
+  background:
+    radial-gradient(calc(74 * var(--u)) calc(4 * var(--u)) at 50% calc(461 * var(--u)), rgb(var(--st-shade) / 0.45), rgb(var(--st-shade) / 0) 100%),
+    radial-gradient(calc(132 * var(--u)) calc(15 * var(--u)) at 50% calc(462 * var(--u)), rgb(var(--st-shade) / 0.2), rgb(var(--st-shade) / 0) 100%),
+    radial-gradient(calc(560 * var(--u)) calc(150 * var(--u)) at 50% calc(538 * var(--u)), #fdfeff 0%, #f1f7fe 96.5%, #ffffff 99.3%, rgb(255 255 255 / 0) 100%);
+}
+/* the phone stands upright in the middle */
+html.sky .prd__card .prd__stage .phone {
+  left: calc(180 * var(--u));
+  top: calc(36 * var(--u));
+  z-index: 1;
+  transform: none;
+  background: linear-gradient(150deg, #f5f7f9 0%, #ccd1d7 24%, #929aa3 50%, #d3d7dc 76%, #f3f5f7 100%);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.75),
+    0 0 0 0.5px rgb(84 96 110 / 0.4),
+    0 calc(34 * var(--pp)) calc(60 * var(--pp)) calc(-30 * var(--pp)) rgb(var(--st-shade) / 0.5),
+    0 calc(12 * var(--pp)) calc(24 * var(--pp)) calc(-12 * var(--pp)) rgb(var(--st-shade) / 0.2);
+}
+
+/* the three icon chips */
+html.sky .prd__chip {
+  --c: 35 137 219;
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: calc(54 * var(--u));
+  height: calc(54 * var(--u));
+  border-radius: calc(16 * var(--u));
+  background: linear-gradient(150deg, rgb(var(--c) / 0) 42%, rgb(var(--c) / 0.1)), #fff;
+  box-shadow:
+    0 0 0 1px rgb(190 216 242 / 0.6),
+    0 calc(18 * var(--u)) calc(28 * var(--u)) calc(-14 * var(--u)) rgb(var(--st-shade) / 0.42),
+    0 calc(3 * var(--u)) calc(6 * var(--u)) calc(-2 * var(--u)) rgb(var(--st-shade) / 0.1);
+  color: rgb(var(--c));
+}
+html.sky .prd__chip svg {
+  width: calc(26 * var(--u));
+  height: calc(26 * var(--u));
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+html.sky .prd__chip--1 {
+  left: calc(86 * var(--u));
+  top: calc(102 * var(--u));
+  rotate: -8deg;
+}
+html.sky .prd__chip--2 {
+  left: calc(412 * var(--u));
+  top: calc(196 * var(--u));
+  rotate: 7deg;
+}
+html.sky .prd__chip--3 {
+  left: calc(106 * var(--u));
+  top: calc(298 * var(--u));
+  rotate: 5deg;
+}
+/* ほいくのわ: in the logo's three colours */
+html.sky .prd__card--hoiku .prd__chip--1 { --c: 226 110 98; }
+html.sky .prd__card--hoiku .prd__chip--2 { --c: 30 150 143; }
+html.sky .prd__card--hoiku .prd__chip--3 { --c: 214 148 18; }
+/* AIダイエットコーチ: green, blue and gold */
+html.sky .prd__card--diet .prd__chip--1 { --c: 22 158 86; }
+html.sky .prd__card--diet .prd__chip--2 { --c: 30 128 224; }
+html.sky .prd__card--diet .prd__chip--3 { --c: 214 150 20; }
+
+/* ---------------- 05 Works: the Ray Kids case ---------------- */
+html.sky .wk-case--feature {
+  background:
+    radial-gradient(60% 90% at 0% 0%, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0) 70%),
+    linear-gradient(110deg, #ffffff 0%, #f5faff 55%, #ecf5fe 100%);
+}
+/* the button and the link no longer reach into the right half: from 1200 to about 1270 px the link used to sit
+   beside the button and run over the picture; now it sits under the button there too, as at wider sizes */
+html.sky .wk-feat__links {
+  margin-right: 0;
+}
+/* the stage: a panel inside the card's right half (the scene is centred and fitted to it); the 16 px on its
+   left keep it clear of the text */
+html.sky .wk-feat__visual {
+  --u: min(100cqw / 430, 100cqh / 510);
+  --st-a: 166 222 214;
+  --st-b: 255 224 206;
+  container-type: size;
+  position: relative;
+  margin: 12px 12px 12px 16px;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 14px;
+}
+html.sky .wk-feat__visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(calc(520 * var(--u)) calc(150 * var(--u)) at 50% calc(100% + 32 * var(--u)), #fdfeff 0%, #f1f7fe 96.5%, #ffffff 99.3%, rgb(255 255 255 / 0) 100%);
+}
+
+/* the phones: one model, drawn in --P (the phone's width) */
+html.sky .wk-phone {
+  --P: calc(212 * var(--u));
+  box-sizing: border-box;
+  z-index: 2;
+  left: calc(50% - 30 * var(--u));
+  top: auto;
+  bottom: calc(34 * var(--u));
+  width: var(--P);
+  padding: calc(var(--P) * 0.034);
+  border: calc(var(--P) * 0.022) solid transparent;
+  border-radius: calc(var(--P) * 0.165);
+  background:
+    linear-gradient(#0a0b0d, #0a0b0d) padding-box,
+    linear-gradient(140deg, #f5f7f9 0%, #c6ccd3 22%, #8f979f 48%, #d6dade 72%, #f2f4f6 100%) border-box;
+  box-shadow:
+    0 0 0 0.5px rgb(84 96 110 / 0.45),
+    0 calc(var(--P) * 0.17) calc(var(--P) * 0.28) calc(var(--P) * -0.13) rgb(var(--st-shade) / 0.42),
+    0 calc(var(--P) * 0.05) calc(var(--P) * 0.1) calc(var(--P) * -0.04) rgb(var(--st-shade) / 0.16);
+}
+html.sky .wk-phone--back {
+  --P: calc(188 * var(--u));
+  z-index: 1;
+  left: calc(50% - 182 * var(--u));
+  bottom: calc(58 * var(--u));
+}
+/* the screen: the status bar, then the app (a page of 780 x 1560, cropped from the top when shorter) */
+html.sky .wk-phone img {
+  display: block;
+  box-sizing: content-box;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 780 / 1560;
+  padding-top: calc(var(--P) * 0.118);
+  border-radius: calc(var(--P) * 0.109);
+  object-fit: cover;
+  object-position: 50% 0;
+  background: #fff;
+}
+/* a page scrolled under the status bar: the card and the cream margins carry on up behind it */
+html.sky .wk-phone--scrolled img {
+  background: linear-gradient(90deg, #faf8eb 0 3.59%, #ede5dc 3.59% 3.85%, #fff 3.85% 96.15%, #f0e4da 96.15% 96.41%, #fdf4ec 96.41%);
+}
+/* the Dynamic Island */
+html.sky .wk-phone::before {
+  top: calc(var(--P) * 0.058);
+  width: calc(var(--P) * 0.27);
+  height: calc(var(--P) * 0.078);
+}
+/* the status bar: the time, then the signal, Wi-Fi and battery */
+html.sky .wk-phone::after {
+  top: calc(var(--P) * 0.034);
+  left: calc(var(--P) * 0.112);
+  right: calc(var(--P) * 0.094);
+  height: calc(var(--P) * 0.118);
+  background-size: auto calc(var(--P) * 0.03);
+  font-family: -apple-system, "SF Pro Text", "Montserrat", "Noto Sans JP", sans-serif;
+  font-size: calc(var(--P) * 0.046);
+  font-weight: 600;
+}
+/* the side keys, just outside the frame, on the side that is in view: the back phone's left (action and
+   volume), the front phone's right (power); the others would sit over the other phone */
+html.sky .wk-phone__keys {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--P) * -0.035);
+  right: calc(var(--P) * -0.035);
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #7f8790, #d3d8dd) 0 17% / calc(var(--P) * 0.014) calc(var(--P) * 0.06) no-repeat,
+    linear-gradient(90deg, #7f8790, #d3d8dd) 0 25.5% / calc(var(--P) * 0.014) calc(var(--P) * 0.11) no-repeat,
+    linear-gradient(90deg, #7f8790, #d3d8dd) 0 35% / calc(var(--P) * 0.014) calc(var(--P) * 0.11) no-repeat;
+}
+html.sky .wk-phone--front .wk-phone__keys {
+  background: linear-gradient(-90deg, #7f8790, #d3d8dd) 100% 28% / calc(var(--P) * 0.014) calc(var(--P) * 0.17) no-repeat;
+}
+/* the home indicator */
+html.sky .wk-phone__home {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--P) * 0.052);
+  width: calc(var(--P) * 0.32);
+  height: max(2px, calc(var(--P) * 0.012));
+  border-radius: 99px;
+  background: rgb(20 20 22 / 0.82);
+  translate: -50% 0;
+}
+/* the contact shadow on the floor, just under the frame */
+html.sky .wk-phone__shadow {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + var(--P) * 0.022);
+  width: calc(var(--P) * 1.12);
+  height: calc(var(--P) * 0.075);
+  translate: -50% 0;
+  pointer-events: none;
+  background:
+    radial-gradient(36% 46% at 50% 0, rgb(var(--st-shade) / 0.5), rgb(var(--st-shade) / 0) 100%),
+    radial-gradient(50% 100% at 50% 0, rgb(var(--st-shade) / 0.2), rgb(var(--st-shade) / 0) 100%);
+}
+
+/* below 900 px the panel sits under the text */
+@media (max-width: 899px) {
+  html.sky .wk-feat__visual {
+    justify-self: stretch;
+    aspect-ratio: 430 / 510;
+    max-height: 520px;
+    margin: 0 12px 12px;
+  }
+}
+@media (max-width: 599px) {
+  html.sky .wk-feat__visual {
+    margin: 0 10px 10px;
+    border-radius: 12px;
+  }
+}
+
+/* ---------------- entrance (once) ---------------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Works: each phone rises a little onto the floor as it fades in (replaces motion.css's slide out of the panel) */
+  html.sky.js .wk-case--feature[data-anim]:not(.is-in) .wk-phone {
+    opacity: 0;
+  }
+  html.sky.js .wk-case--feature[data-anim].is-in .wk-phone {
+    animation: st-rise 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.45s backwards;
+  }
+  html.sky.js .wk-case--feature[data-anim].is-in .wk-phone--front {
+    animation-delay: 0.62s;
+  }
+  /* Products: the chips pop in one after another once the card is up */
+  html.sky.js .prd__card[data-anim]:not(.is-in) .prd__chip {
+    opacity: 0;
+  }
+  html.sky.js .prd__card[data-anim].is-in .prd__chip {
+    animation: st-pop 0.9s cubic-bezier(0.34, 1.5, 0.64, 1) calc(var(--d, 0ms) + 0.7s) backwards;
+  }
+  html.sky.js .prd__card[data-anim].is-in .prd__chip--2 {
+    animation-delay: calc(var(--d, 0ms) + 0.85s);
+  }
+  html.sky.js .prd__card[data-anim].is-in .prd__chip--3 {
+    animation-delay: calc(var(--d, 0ms) + 1s);
+  }
+}
+@keyframes st-rise {
+  from { opacity: 0; transform: translateY(calc(var(--P) * 0.14)); }
+  35% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}
+@keyframes st-pop {
+  from { opacity: 0; transform: translateY(calc(14 * var(--u))) scale(0.6); }
+  40% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}

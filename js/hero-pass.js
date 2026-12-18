@@ -65,9 +65,18 @@
   const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
   const rgb = (c, a = 1) => `rgb(${Math.round(c[0])} ${Math.round(c[1])} ${Math.round(c[2])}${a < 1 ? ` / ${a.toFixed(3)}` : ""})`;
   const parseRGB = (s) => (String(s).match(/[\d.]+/g) || [255, 255, 255]).slice(0, 3).map(Number);
+  // The sections below the main visual may be drawn smaller with CSS zoom (css/compact.css): their offsets and
+  // sizes come back in their own zoomed units, and lengths written to them are zoomed again. zoomOf turns the one
+  // into screen pixels and back.
+  const zoomOf = (el) => {
+    if (typeof el.currentCSSZoom === "number") return el.currentCSSZoom || 1;
+    let z = 1;
+    for (let n = el; n && n.nodeType === 1; n = n.parentElement) z *= parseFloat(getComputedStyle(n).zoom) || 1;
+    return z;
+  };
   const offsetIn = (el, anc) => {
     let x = 0, y = 0;
-    for (let n = el; n && n !== anc; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; }
+    for (let n = el; n && n !== anc; n = n.offsetParent) { const z = zoomOf(n); x += n.offsetLeft * z; y += n.offsetTop * z; }
     return [x, y];
   };
 
@@ -153,8 +162,10 @@
     if (h !== R || w !== W) {
       sheet.textContent =
         `@keyframes hv-pin{from{translate:0 0}to{translate:0 ${h}px}}` +
-        `@keyframes hv-hold{from{translate:0 ${-h}px}to{translate:0 0}}` +
-        `html.hv-on.hv-ready #hero,html.hv-on.hv-ready .hv-held{animation-range:0px ${h}px}`;
+        `@keyframes hv-hold{from{translate:0 calc(${-h}px / var(--hv-z, 1))}to{translate:0 0}}` +
+        // (a held section's scroll range is one of its lengths too: zoomed, unless divided back)
+        `html.hv-on.hv-ready #hero{animation-range:0px ${h}px}` +
+        `html.hv-on.hv-ready .hv-held{animation-range:0px calc(${h}px / var(--hv-z, 1))}`;
     }
     R = H = h;
     W = w;
@@ -167,11 +178,15 @@
       if (el === hero) return;
       if (!el.classList.contains("hv-held") && !skip.has(el) && getComputedStyle(el).animationName !== "none") skip.add(el);
       const [x, y] = offsetIn(el, main);
-      const on = !skip.has(el) && y - hy < 2 * R + 80 && y - hy + el.offsetHeight > R;
+      const z = zoomOf(el);
+      const on = !skip.has(el) && y - hy < 2 * R + 80 && y - hy + el.offsetHeight * z > R;
       el.classList.toggle("hv-held", on);
-      if (!on && was.has(el)) { el.style.transform = ""; el.style.clipPath = ""; }
+      if (!on && was.has(el)) { el.style.transform = ""; el.style.clipPath = ""; el.style.removeProperty("--hv-z"); }
       // during the pass a held section stands where it will be when the pass ends, one screen up
-      if (on) held.push({ el, ex: x - hx, ey: y - hy - R, w: el.offsetWidth, h: el.offsetHeight });
+      if (on) {
+        el.style.setProperty("--hv-z", z);
+        held.push({ el, z, ex: x - hx, ey: y - hy - R, w: el.offsetWidth * z, h: el.offsetHeight * z });
+      }
     });
     // the first section is the one seen through the ring; the others (and the sky layer) only show once the ring
     // covers the screen (css): until then there is nothing of theirs to see in the opening, and each cut layer
@@ -179,7 +194,7 @@
     const lead = held.find((h) => h.el.tagName === "SECTION");
     [...main.children].forEach((el) => el.classList.toggle("hv-lead", !!lead && el === lead.el));
     // the pass ends a little before a link to that section lands (see T1)
-    const pad = (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0) + (lead ? parseFloat(getComputedStyle(lead.el).scrollMarginTop) || 0 : 0);
+    const pad = (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0) + (lead ? (parseFloat(getComputedStyle(lead.el).scrollMarginTop) || 0) * lead.z : 0);
     T1 = clamp((R + (lead ? lead.ey : 0) - pad) / R - 0.015, 0.85, 0.955);
     // The ring ends in the middle of the screen; what is seen through it on the way is the next section's
     // title (the page beyond starts lower by FOCUS, and rises into its place as the opening widens).
@@ -187,7 +202,7 @@
     FOCUS = 0;
     if (head) {
       const [, ty] = offsetIn(head, lead.el);
-      FOCUS = clamp(H / 2 - (lead.ey + ty + head.offsetHeight / 2), 0, H / 2);
+      FOCUS = clamp(H / 2 - (lead.ey + ty + (head.offsetHeight * zoomOf(head)) / 2), 0, H / 2);
     }
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     GROUND = parseRGB(getComputedStyle(document.body).backgroundColor);
@@ -519,14 +534,15 @@
     let lift = FOCUS * (1 - smooth((rb / (H / 2) - 0.3) / 0.5));
     if (top) lift = Math.min(lift, Math.max(0, (s.by - ra - 1 - oy) / s.sw - top.ey));
     oy += s.sw * lift;
+    // (lengths written to a section are in its own zoomed units: screen pixels / z)
     const cut = top && !full && !covered
-      ? `circle(${(ra / s.sw).toFixed(2)}px at ${((s.bx - ox) / s.sw - top.ex).toFixed(2)}px ${((s.by - oy) / s.sw - top.ey).toFixed(2)}px)`
+      ? `circle(${(ra / s.sw / top.z).toFixed(2)}px at ${(((s.bx - ox) / s.sw - top.ex) / top.z).toFixed(2)}px ${(((s.by - oy) / s.sw - top.ey) / top.z).toFixed(2)}px)`
       : "none";
     for (const h of held) {
       // on the screen: (ox, oy) + sw · (where it stands when the pass ends), as a transform from its own corner
       const tx = ox + s.sw * h.ex - h.ex;
       const ty = oy + s.sw * h.ey - h.ey;
-      h.el.style.transform = `translate(${tx.toFixed(2)}px, ${ty.toFixed(2)}px) scale(${s.sw.toFixed(5)})`;
+      h.el.style.transform = `translate(${(tx / h.z).toFixed(2)}px, ${(ty / h.z).toFixed(2)}px) scale(${s.sw.toFixed(5)})`;
       // once the ring covers the screen the canvas lies over them with the opening left clear (css), so they
       // need no cut: a cut costs the compositor a pass of its own per section
       h.el.style.clipPath = h === top ? cut : "none";
@@ -574,7 +590,7 @@
   };
   const placeOf = (el) => {
     const pad = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
-    const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+    const margin = (parseFloat(getComputedStyle(el).scrollMarginTop) || 0) * zoomOf(el);
     const max = root.scrollHeight - innerHeight;
     return Math.round(clamp(offsetIn(el, document.body)[1] - pad - margin, 0, max));
   };

@@ -43,11 +43,13 @@
   <link rel="stylesheet" href="css/intro.css?v=9">
   <link rel="stylesheet" href="css/why.css?v=3">
   <link rel="stylesheet" href="css/numbers.css?v=2">
-  <link rel="stylesheet" href="css/sky.css?v=5">
-  <link rel="stylesheet" href="css/company.css?v=1">
+  <link rel="stylesheet" href="css/sky.css?v=10">
+  <link rel="stylesheet" href="css/company.css?v=4">
   <link rel="stylesheet" href="css/motion.css?v=1">
+  <link rel="stylesheet" href="css/stages.css?v=1">
   <link rel="stylesheet" href="css/hero.css?v=1">
   <link rel="stylesheet" href="css/hero-pass.css?v=8">
+  <link rel="stylesheet" href="css/compact.css?v=5">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -116,7 +118,13 @@
     <symbol id="sky-blob-3" viewBox="0 0 600 600"><path d="M591 345C592 405 465 448 406 480C347 511 288 549 238 534C189 520 135 443 107 390C79 338 50 273 69 219C88 165 166 84 222 67C277 50 339 71 400 117C462 163 591 285 591 345Z"/></symbol>
   </svg>
   <div class="sky-backdrop" aria-hidden="true">
-    <svg class="sky-backdrop__rings" viewBox="0 0 1000 1000"><circle cx="500" cy="500" r="220"/><circle cx="500" cy="500" r="330"/><circle cx="500" cy="500" r="440"/></svg>
+    <div class="sky-map">
+      <picture>
+        <source media="(max-width: 1023px), (max-height: 639px)" srcset="assets/backgrounds/japan-dots-s.svg" width="636" height="642">
+        <img src="assets/backgrounds/japan-dots.svg" alt="" width="1060" height="1070" decoding="async">
+      </picture>
+      <span class="sky-map__pulse"></span>
+    </div>
     <div class="sky-meteors">
       <span style="left:90%;top:10%;--d:1s"></span>
       <span class="is-pale" style="left:62%;top:18%;--d:4s"></span>
@@ -536,6 +544,13 @@
           </g>
         </symbol>
         <symbol id="prd-layers" viewBox="0 0 24 24"><path d="M12 2.2 22 7.4 12 12.6 2 7.4Z"/><path d="m4.6 10.9 7.4 3.9 7.4-3.9 2.6 1.4-10 5.2-10-5.2Z"/><path d="m4.6 15.6 7.4 3.9 7.4-3.9 2.6 1.4-10 5.2-10-5.2Z"/></symbol>
+        <!-- the floating icon chips beside each phone (css/stages.css): booking, contact book, invoice; meal, workout, AI -->
+        <symbol id="prd-i-cal" viewBox="0 0 24 24"><rect x="3.6" y="5" width="16.8" height="15.4" rx="3"/><path d="M3.6 9.6h16.8M8.2 3v4M15.8 3v4"/><path d="M8.2 13.4h.01M12 13.4h.01M15.8 13.4h.01M8.2 16.8h.01M12 16.8h.01" stroke-width="2.4"/></symbol>
+        <symbol id="prd-i-note" viewBox="0 0 24 24"><rect x="5.4" y="3" width="14" height="18" rx="2.6"/><path d="M9.4 8.2h6M9.4 11.8h6M9.4 15.4h3.6M3.6 7.4h3.4M3.6 12h3.4M3.6 16.6h3.4"/></symbol>
+        <symbol id="prd-i-yen" viewBox="0 0 24 24"><path d="M5.6 3h12.8v18l-2.56-1.7-2.56 1.7L12 19.3 9.44 21l-2.56-1.7L5.6 21Z"/><path d="M9.4 7.2 12 10.8l2.6-3.6M12 10.8v5.4M9.6 12.4h4.8M9.6 14.6h4.8"/></symbol>
+        <symbol id="prd-i-meal" viewBox="0 0 24 24"><path d="M6 3v5.4a2.7 2.7 0 0 0 5.4 0V3M8.7 3v18M17.6 21V3c-2.4 1.3-3.6 3.9-3.6 7.2 0 2.6 1.2 3.9 3.6 4.2"/></symbol>
+        <symbol id="prd-i-gym" viewBox="0 0 24 24"><path d="M6.6 7v10M17.4 7v10M3.4 9.6v4.8M20.6 9.6v4.8M6.6 12h10.8" stroke-width="2.1"/></symbol>
+        <symbol id="prd-i-ai" viewBox="0 0 24 24"><path d="M11 3.6c.6 4 2.6 6 6.6 6.6-4 .6-6 2.6-6.6 6.6-.6-4-2.6-6-6.6-6.6 4-.6 6-2.6 6.6-6.6Z"/><path d="M18.4 14.8c.3 1.6 1.1 2.4 2.6 2.6-1.5.3-2.3 1.1-2.6 2.6-.3-1.5-1.1-2.3-2.6-2.6 1.5-.2 2.3-1 2.6-2.6Z"/></symbol>
       </svg>
       <div class="container">
         <div class="section-head">
@@ -588,6 +603,9 @@
                   </div>
                 </div>
               </div>
+              <span class="prd__chip prd__chip--1"><svg viewBox="0 0 24 24"><use href="#prd-i-cal"/></svg></span>
+              <span class="prd__chip prd__chip--2"><svg viewBox="0 0 24 24"><use href="#prd-i-note"/></svg></span>
+              <span class="prd__chip prd__chip--3"><svg viewBox="0 0 24 24"><use href="#prd-i-yen"/></svg></span>
             </div>
             <div class="prd__body">
               <p class="prd__tag">OWN PRODUCT — LINE / Web</p>
@@ -649,6 +667,9 @@
                   </div>
                 </div>
               </div>
+              <span class="prd__chip prd__chip--1"><svg viewBox="0 0 24 24"><use href="#prd-i-meal"/></svg></span>
+              <span class="prd__chip prd__chip--2"><svg viewBox="0 0 24 24"><use href="#prd-i-gym"/></svg></span>
+              <span class="prd__chip prd__chip--3"><svg viewBox="0 0 24 24"><use href="#prd-i-ai"/></svg></span>
             </div>
             <div class="prd__body">
               <p class="prd__tag">OWN PRODUCT — iOS / Android</p>
@@ -740,9 +761,10 @@
                 <span class="wk-feat__note">開発開始から本番稼働まで</span>
               </div>
             </div>
+            <!-- two real screens of the app on one phone model, standing on a soft studio floor (css/stages.css) -->
             <figure class="wk-feat__visual" aria-hidden="true">
-              <span class="wk-phone wk-phone--back"><img src="assets/works/raykids/parent-reserve.webp" alt="" width="780" height="1500" loading="lazy" decoding="async"></span>
-              <span class="wk-phone wk-phone--front"><img src="assets/works/raykids/parent-techo.webp" alt="" width="780" height="1600" loading="lazy" decoding="async"></span>
+              <span class="wk-phone wk-phone--back wk-phone--scrolled"><img src="assets/works/raykids/staff-record.webp" alt="" width="780" height="1560" loading="lazy" decoding="async"><i class="wk-phone__keys"></i><i class="wk-phone__home"></i><i class="wk-phone__shadow"></i></span>
+              <span class="wk-phone wk-phone--front"><img src="assets/works/raykids/parent-reserve.webp" alt="" width="780" height="1500" loading="lazy" decoding="async"><i class="wk-phone__keys"></i><i class="wk-phone__home"></i><i class="wk-phone__shadow"></i></span>
             </figure>
           </article>
 
@@ -1277,19 +1299,17 @@
           <h2 class="section-title" data-anim="reveal">会社概要</h2>
           <i class="title-rule" aria-hidden="true" data-anim="fade-up"></i>
         </div>
-        <!-- one card (2026-12-18, v3, css/company.css): on the left the company's identity (the logo, the name, the
-             English name and the corporate number) on a pale sky panel with an orbit in its corner; on the right the
-             other four facts in a 2 × 2 sheet with a fine cross between them, each with a small line icon. Same
-             facts and words as before; the establishment note and the postcode sit on their own smaller lines. -->
+        <!-- one card (2026-12-18, v4, css/company.css): on the left the company's identity (the logo, the name, the
+             English name and the corporate number) beside Japan drawn in dots, lit from Tokyo, where the office is;
+             on the right the other four facts in a 2 × 2 sheet with a fine cross between them, each under a round
+             line icon. Same facts and words as before; the establishment note and the postcode sit on their own
+             smaller lines. -->
         <div class="corp__card" data-anim="fill">
           <div class="corp__id">
-            <svg class="corp__orbit" viewBox="0 0 280 280" aria-hidden="true" focusable="false">
-              <circle class="corp__ring" cx="140" cy="140" r="56"/>
-              <circle class="corp__ring" cx="140" cy="140" r="94"/>
-              <circle class="corp__ring corp__ring--dot" cx="140" cy="140" r="132"/>
-              <circle class="corp__planet" cx="73.5" cy="73.5" r="4.5"/>
-              <path class="corp__star" d="M60 186c.5 4.6 2.4 6.5 7 7-4.6.5-6.5 2.4-7 7-.5-4.6-2.4-6.5-7-7 4.6-.5 6.5-2.4 7-7z"/>
-            </svg>
+            <div class="corp__map" aria-hidden="true">
+              <img src="assets/backgrounds/japan-dots-card.svg?v=2" alt="" width="284" height="316" loading="lazy" decoding="async">
+              <span class="corp__tokyo"></span>
+            </div>
             <svg class="corp__logo" viewBox="0 0 167 48" aria-hidden="true" focusable="false"><use href="#hl-logo"/></svg>
             <dl class="corp__names">
               <div class="corp__name"><dt>会社名</dt><dd>株式会社ハックラボ</dd></div>
@@ -1413,8 +1433,8 @@
   </footer>
 
   <script src="js/intro.js?v=13" defer></script>
-  <script src="js/hero-pass.js?v=14" defer></script>
-  <script src="js/main.js?v=e630e63c-i13" defer></script>
+  <script src="js/hero-pass.js?v=16" defer></script>
+  <script src="js/main.js?v=e630e63c-i14" defer></script>
   <script src="js/motion.js?v=1" defer></script>
   <script src="js/hero.js?v=1" defer></script>
   <script src="js/footer-backdrop.js?v=3" defer></script>

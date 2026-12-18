@@ -1576,6 +1576,184 @@ natural, elegant and impressive.
 - **Undo:** copy `index.html` and `js/main.js` back from `previous/hero-pass-before-2026-12-18/`, then delete
   `css/hero-pass.css` and `js/hero-pass.js`.
 
+### Background: Japan in dots (2026-12-18)
+
+Request: remove the circular shape fixed in the background and put a map of Japan made of dots in its place.
+
+- **Removed:** the three wide, faint concentric rings of the fixed backdrop (`.sky-backdrop__rings`), on the top
+  page and the inquiry page.
+- **Added:** a map of Japan in dots in the same place (`.sky-map` in `css/sky.css`;
+  `assets/backgrounds/japan-dots.svg`, and `japan-dots-s.svg` for small screens).
+  - **Source:** Natural Earth's public-domain 1:10m coastlines (the `world-atlas` 2.0.2 file), Mercator
+    projection, one dot per 0.25° cell where land covers at least a third of the cell.
+  - **Islands:** every island of 20 km² or more keeps at least one dot, so Sado, Oki, the Izu islands, Gotō, the
+    Amami and Ryukyu chains all show. The Northern Territories are included, as on Japanese maps (Natural Earth
+    files them under Russia). Ogasawara, Iwo Jima and the Daito islands are left out: that far from the main
+    islands they would read as stray dots.
+  - **One system with the grid:** the dots are 10 px apart on desktop (6 px on screens under 1024 px wide or 640 px
+    high), a third and a fifth of the backdrop's 30 px dot grid, and the map's corner is set on the grid's step.
+    So the sea keeps the existing grid and the land is that grid made denser. The map's dots that land on a grid
+    dot are drawn with a matching gradient, so the two together look like every other dot (measured: within
+    0.2 % on desktop and 3 % on a phone, less than the normal difference from one dot to the next).
+  - **Tone:** translucent sky blue, a little lighter on the coast, so it reads the same over the white and the
+    blue parts of the backdrop.
+  - **Placement:** centred on the four main islands (vertically on the small viewport height, so a phone's
+    sliding toolbar cannot move it), with the Ryukyu chain running off toward the lower left. On phones it sits a
+    little right of centre, so Kyushu stays on screen and the far north-east runs off the edge.
+  - **Tokyo:** a deeper dot in a fine ring, the area around it very slightly stronger, and one slow ripple every
+    7 seconds (none with reduced motion).
+- **Text:** none added or removed. The backdrop is `aria-hidden` and the image has an empty `alt`.
+- **Cost, on this machine without a GPU:** none on the main thread. About 5 % more compositor time while
+  scrolling. The ripple redraws only its own 48 px square while it moves, about 2.7 s in every 7 s.
+- **Checks:**
+  - the map alone and the page at 1440×900 (top to footer), 1920×1080, 1280×720, 768×1024 and 390×844;
+  - the inquiry page;
+  - the main visual → Why HackLab transition, whose later frames show the backdrop;
+  - reduced motion;
+  - no console errors and no failed requests.
+
+  Not checked: Safari, Firefox, real phones.
+- **Known limit:** at window heights between 640 and about 780 px (for example 1280×720), Hokkaido's northern tip
+  and Kyushu's southern tip run a few pixels off the screen.
+- **Undo:** copy `index.html`, `contact/index.html` and `css/sky.css` back from
+  `previous/backdrop-rings-before-2026-12-18/`, then delete the two `japan-dots` SVGs.
+
+### Company (08) drawn to the client's picture (2026-12-18, card v4)
+
+Request: make the Company section (会社概要) match the style of a reference picture.
+
+- **Heading:** small dots beside COMPANY instead of the four-point stars, and a short sky bar (88 × 4 px, blue to
+  cyan) under 会社概要, as in the picture. Only this section's heading changed; the other sections keep the stars
+  and no bar.
+- **Card:** as wide as the content column (1168 px), 30 px corners, a white edge and a soft blue shadow below.
+  - **Left (500 px from 1240 px wide):** the logo, 会社名 with the name in the titles' serif and a short rule, 英文社名
+    and 法人番号, on a faint sky tint. Beside them, Japan in dots (`assets/backgrounds/japan-dots-card.svg`, from the
+    same Natural Earth outline as the backdrop map, 4 px apart). The dots are lit from Tokyo, where the office is:
+    cyan along the Pacific coast there, deeper blue towards Hokkaido and Kyushu, and the Ryukyu chain fades out
+    towards the card's foot. Tokyo has a soft glow, two faint rings and a slow ripple every 7 seconds. The map is
+    placed so that no dot comes near a line of text (measured at 13 widths from 1920 to 360 px: the closest dot is
+    23.5 px from the English name on desktop, 29 px from the corporate number at 360 px).
+  - **Right:** the four facts in a 2 × 2 sheet. The cross between them, and the line between the two halves, stop
+    28 px short of the card's edges and are fainter than before. The icons sit in round pale discs. The labels are
+    15 px bold blue. The date and the representative's name are 18 px, the address and the business list 15 px,
+    the notes 13–14 px.
+- **Narrower screens:** below 1240 px the identity becomes a panel on top (text left, map right) over the 2 × 2
+  sheet. Below 600 px the facts are stacked and the map moves to the panel's lower right, under the text's longer
+  lines, anchored to the panel's foot.
+- **Entrance:** the identity lines rise one by one. Tokyo lights up and the map spreads out from it in a widening
+  circle. The rings open, the lines grow, the icons pop in, the values rise, and the corporate number rolls in as
+  before. With reduced motion everything is simply there and there is no ripple. Without script it is all there and
+  the ripple still runs.
+- **Kept from the site, not the picture:** the facts themselves. The picture shows a different date (2017), name,
+  floor (15階) and a misspelling (向号変更), and a garbled logo; the card keeps the site's text and logo.
+- **Not taken from the picture:** its background of white waves. The section keeps the page's shared sky backdrop
+  (dot grid and dot map), which gives the corners a similar dotted texture.
+- **Text:** none added or removed.
+- **Cost, on this machine without a GPU:** no change on the main thread at rest or while scrolling. The ripple adds
+  about 35 ms of compositor time in every 3 s while the card is on screen. The entrance redraws only the map's own
+  box, once.
+- **Checks:**
+  - 1920×1080, 1440×900, 1280×720, 1024×768, 768×1024, 600, 430, 390 and 360 px wide (phones at 2×);
+  - the entrance frame by frame (animations paused and stepped);
+  - reduced motion, no script, no console errors.
+
+  Not checked: Safari, Firefox, real phones.
+- **Undo:** copy `index.html` and `css/company.css` back from `previous/company-card-before-2026-12-18-v4/`, then
+  delete `assets/backgrounds/japan-dots-card.svg`.
+
+### Phones in Products (04) and Works (05) on one studio stage (2026-12-18)
+
+Request: the picture areas with the phones (the two product cards, and the right half of the Ray Kids case)
+looked awkward; refine their style, design and background.
+
+- **One stage for all three:** a pale sky wall with a white light behind the phone, a faint tint of the product's
+  colours in the top corners (ほいくのわ coral and teal from its logo; AIダイエットコーチ mint and sky; Ray Kids teal
+  and a warm cream), a fine dot grid in the corners that fades out behind the phone, and a white floor with a gently
+  curved horizon. The phones stand on it, upright and whole, each with a soft contact shadow. All of it is drawn in
+  CSS (`css/stages.css`); the drawn rooms are no longer used (`assets/products/scene-*.webp`,
+  `assets/works/raykids/room-soft.webp` stay on disk).
+- **Products:** the phone is no longer tilted; it stands in the middle. Three small icon chips float beside it,
+  one per thing the product does, in the product's colours: ほいくのわ booking, contact book, invoice (the logo's
+  coral, teal and gold); AIダイエットコーチ meal, workout, AI (green, blue, gold). They pop in one after another
+  when the card appears. The wave at the foot of the scene is gone.
+- **Works (Ray Kids):** the stage is a panel with 14 px corners inside the card's right half, 16 px clear of the
+  text. The two phones are now the same model at the same proportions, fully in view: 連絡帳 (the school's record
+  screen, `staff-record.webp`) behind on the left, ご予約 (`parent-reserve.webp`) in front on the right. The
+  保育手帳 screen (`parent-techo.webp`, still on disk) was dropped because half of it is empty once the whole phone
+  shows. The phones rise a little onto the floor as they fade in. The scene is fitted to the panel at every size;
+  below 900 px the panel sits under the text (up to 520 px tall).
+- **Fixed on the way:** from 1200 to about 1270 px the link 「Ray Kids school 公式サイト ↗」 sat beside the button and
+  ran 28–38 px over the picture; it now sits under the button there too, as at wider sizes.
+- **Text:** none added or removed. The chips are icons only.
+- **Cost, on this machine without a GPU:** main thread unchanged at rest and while scrolling. With the product cards
+  on screen the compositor does about a third of the work it did before (the tilted phone is gone): about
+  470–630 ms in every 3 s, against 1,500–1,900 ms. Nothing new loops; the entrances play once.
+- **Checks:**
+  - 1920, 1536 at 125 %, 1440, 1300, 1280, 1260, 1230, 1200, 1199, 1100, 1024, 960, 900, 899, 768, 600, 390 and
+    360 px wide (phones at 2×); the gap between the text and the Works panel is at least 23 px from 900 px up;
+  - the entrances frame by frame (animations paused and stepped);
+  - reduced motion and no script (everything shown), no console errors.
+
+  Not checked: Safari, Firefox, real phones.
+- **Undo:** copy `index.html` back from `previous/device-stages-before-2026-12-18/`, then delete `css/stages.css`.
+  (That folder also keeps copies of `products.css`, `works.css`, `motion.css` and `sky.css`; they were not
+  changed.)
+
+### Everything below the main visual, smaller (2026-12-18)
+
+Request: every element in every section was far too large; scale them all down in a balanced way, leaving the
+main visual and the footer as they are.
+
+- **How:** each section after the main visual is drawn smaller as a whole with CSS `zoom` (`css/compact.css`,
+  loaded last), so padding, titles, text, cards, pictures, gaps and decorations all shrink together and keep their
+  proportions:
+
+  | Window      | Factor | At 1536 px, for example                                                   |
+  |-------------|--------|---------------------------------------------------------------------------|
+  | 1200 px +   | 0.875  | titles 36 → 31.5 px, leads 15 → 13.1 px, section padding 116 → 101.5 px    |
+  | 900–1199 px | 0.9    |                                                                           |
+  | 600–899 px  | 0.94   |                                                                           |
+  | below 600   | 1      | phones unchanged: their text is already at the floor                      |
+
+  At 1536 × 864 the page is 11,975 px tall instead of 13,387. From 900 to 1199 px the containers still fill the
+  window (they are fluid there); what shrinks is the type, the icons and the spacing.
+- **Not touched:** the main visual, the header, the footer (their boxes, sizes and colours compared equal), the
+  inquiry page and the LP pages (they do not load `compact.css`), and everything below 600 px.
+- **The floor:** text never goes under 12 px (Japanese) or 10 px (the small Latin labels). About 30 small texts
+  (card captions, tags, labels, notes, the team roles, the company table's headings…) are held at exactly that;
+  each keeps its own size wherever that is already larger. At 1200 px and up this puts some secondary text at the
+  same 12 px as the small text beside it (Services: the card text, 対応範囲 and its tags).
+- **Strengths figure boxes:** at the floor two of the six captions take two lines from 1200 px up, so the six boxes
+  get the height of a two-line one and centre what they hold; the boxes of a row stay one size.
+- **Sizes taken from the section's width:** inside a zoomed section `100cqw` counts the window before the zoom, so
+  the scales built on it (Services `--svd`, Products / Works / Industries `--k` and `--ph`) would not have shrunk
+  (the Services cards and icons kept their full size). They are now taken from the width before the zoom.
+- **Scripts:** `js/hero-pass.js` (the opening pass) works in screen pixels and converts for the zoomed sections:
+  their places, the hold's keyframes and its scroll range, the per-frame transforms and the clip. Without the last
+  one the hold ended after 756 of the 864 px of the pass and Why HackLab dropped about 100 px for the rest of it
+  (found while testing; fixed). `js/main.js` reads boxes through `rectOf()`, which also covers Safari's older zoom.
+  At 1536 × 864 Strengths now also waits behind the main visual during the pass (it is nearer the top); like the
+  numbers band it only shows once the ring covers the screen.
+- **Text:** none added or removed.
+- **Checks** (Chrome, headless):
+  - text sizes and boxes before against after at 1920, 1536, 1440, 1280, 1240, 1200, 1199, 1150, 1100, 1079,
+    1050, 1024, 950, 900, 899, 768, 700, 600, 599 and 390 px: everything shrinks by the factor or is held at the
+    floor, nothing is under the floor, and phones are identical;
+  - each section side by side, before and after, at 1536, 1200, 1100, 1024, 900 and 768 px;
+  - the opening pass at 1536 × 864, 1280 × 720, 1920 × 1080, 1024 × 768, 768 × 1024 and 390 × 844, frame by
+    frame against before;
+  - a link to each section, clicked from the top (as the header and SCROLL do) and as a hash in the address, lands
+    where it did; nav highlight, the Strengths swipe row,
+    the Industries chips, the magnetic button and the card tilt; reduced motion and no script; no console errors.
+
+  Not checked: Safari, Firefox, real phones.
+- **Noticed, not changed** (as before this change): below 600 px the 対応範囲 label in Services is 11 px and the
+  App Store badge's "Download on the" is 8.5 px; and opening the page with `#industries` lands about 60 px higher
+  than clicking a link to it.
+- **Undo:** remove the `compact.css` link from `index.html` (or copy `index.html` back from
+  `previous/compact-before-2026-12-18/`), copy `js/hero-pass.js` and `js/main.js` back from the same folder, then
+  delete `css/compact.css`.
+
 ## Found on the live site (for the renewal)
 
 - `lp/ai-development/`: the contact form **never sends anything**. Its script only shows the thank-you message,

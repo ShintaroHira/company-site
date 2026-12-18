@@ -1,7 +1,8 @@
 /* ============ Sky redesign (2026-12-18) ============
    The top page, apart from the main visual, the footer and the opening, in the style of the reference site the client
    chose (meteornova.co.jp), recoloured to white and light sky blue:
-   - a fixed backdrop behind the page: white to pale sky, a sky dot grid, three wide faint rings, a few slow meteors;
+   - a fixed backdrop behind the page: white to pale sky, a sky dot grid, Japan in dots (it replaced three wide faint
+     rings on 2026-12-18), a few slow meteors;
    - a page-wide decoration layer: soft sky blobs, wave bands with a thin line, light streaks (static, no animation);
    - sections without opaque grounds; some carry a translucent sky tone that fades in and out;
    - shared headings: a spaced English eyebrow between gradient lines and four-point stars, a Mincho title with
@@ -59,20 +60,73 @@ html.sky body {
     radial-gradient(46% 56% at 6% 84%, rgb(196 230 252 / 0.36), rgb(196 230 252 / 0) 70%),
     linear-gradient(160deg, #ffffff 0%, #f6fbff 55%, #eaf5fe 100%);
 }
-.sky-backdrop__rings {
+/* Japan in dots (2026-12-18; it replaces three wide faint rings). The map (assets/backgrounds/japan-dots.svg,
+   made from Natural Earth's public-domain coastlines, Mercator) is a lattice whose pitch divides the grid's 30 px:
+   10 px here, 6 px on small screens (japan-dots-s.svg). Its corner is put on the grid's step, so the sea keeps the
+   grid and the land is the grid made denser; the map's dots that fall on a grid dot are drawn so that the two
+   together look like every other dot. Centred on the four main islands (vertically on the small viewport height,
+   so a phone's sliding toolbar does not move it); the Ryukyu chain runs off toward the lower left. Tokyo: a deeper
+   dot in a fine ring, with a slow ripple (.sky-map__pulse). */
+.sky-map {
+  --map-w: 1060px;
+  --map-h: 1070px;
+  --map-cx: 656px; /* the main islands' centre in the map */
+  --map-cy: 382px;
   position: absolute;
-  top: 46%;
-  left: 50%;
-  width: max(180vw, 1300px);
-  height: auto;
-  translate: -50% -50%;
-  fill: none;
-  stroke: rgb(70 158 232 / 0.065);
-  stroke-width: 48px;
+  left: calc(50% - var(--map-cx));
+  left: round(nearest, 50% - var(--map-cx), 30px);
+  top: calc(47% - var(--map-cy));
+  top: calc(47svh - var(--map-cy));
+  top: round(nearest, 47svh - var(--map-cy), 30px);
+  width: var(--map-w);
+  height: var(--map-h);
 }
-@media (min-width: 1024px) {
-  .sky-backdrop__rings {
-    width: min(96vw, 1300px);
+.sky-map img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.sky-map__pulse {
+  position: absolute;
+  left: 64.623%;
+  top: 50%;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  border: 1px solid rgb(31 128 214 / 0.55);
+  border-radius: 50%;
+  opacity: 0;
+  animation: sky-map-pulse 7s cubic-bezier(0.22, 0.61, 0.36, 1) 1.2s infinite;
+}
+/* one ripple of 2.7 s every 7 s: between ripples nothing changes, so nothing is redrawn */
+@keyframes sky-map-pulse {
+  0% { opacity: 0; transform: scale(0.18); }
+  4% { opacity: 0.9; }
+  38% { opacity: 0; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1); }
+}
+@media (max-width: 1023px), (max-height: 639px) {
+  .sky-map {
+    --map-w: 636px;
+    --map-h: 642px;
+    --map-cx: 394px;
+    --map-cy: 229px;
+  }
+  .sky-map__pulse {
+    width: 32px;
+    height: 32px;
+    margin: -16px 0 0 -16px;
+  }
+}
+/* a phone is narrower than the islands: Kyushu stays on the screen, the far north-east runs off it */
+@media (max-width: 559px) {
+  .sky-map {
+    --map-cx: 354px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sky-map__pulse {
+    display: none;
   }
 }
 /* meteors: a bright head and a fading tail that cross a short stretch every 15 s, one after another */

@@ -1,36 +1,74 @@
-/* ============ 08 Company (会社概要), v3 (2026-12-18) ============
-   One card in two parts:
-   - the identity: the logo, the company name in the titles' serif, the English name and the corporate number on a
-     pale sky panel, with a few orbit rings in its corner (decoration);
+/* ============ 08 Company (会社概要), v4 (2026-12-18) ============
+   Drawn to the reference picture of 2026-12-18. One wide card in two parts:
+   - the identity: the logo, the company name in the titles' serif, the English name and the corporate number, beside
+     Japan in dots (assets/backgrounds/japan-dots-card.svg, from the same Natural Earth outline as the page's backdrop
+     map). The dots are lit from Tokyo, where the office is: cyan there, deep blue at the far ends, the Ryukyu chain
+     fading out; Tokyo itself has a soft glow, two faint rings and a slow ripple;
    - the other four facts (設立, 代表取締役, 所在地, 事業内容) in a 2 × 2 sheet with a fine cross between them, each
-     under a small line icon.
-   As the card comes into view its contents fill it in: the orbit turns into place, the identity lines come up one
-   by one, the cross grows out from its centre, the icons pop in, the values rise and the corporate number rolls
-   into place (js/motion.js). Without motion
-   (or without script) everything is simply there.
-   Layouts: from 1100 px the identity is a column on the left; 600–1099 px it is a band on top (logo, then the
-   three lines side by side) over the 2 × 2 sheet; below 600 px everything is stacked.
-   Loaded after css/sky.css; every rule goes through html.sky #company. The previous card (sky v2) is in
-   previous/motion-company-before-2026-12-18/. */
+     under a round line icon; the two one-line facts (the date and the name) a size larger.
+   The heading has small dots beside COMPANY and a short sky bar under the title, as in the picture.
+   As the card comes into view its contents fill it in: the identity lines come up one by one, Tokyo lights up and
+   the map spreads out from it, the lines grow, the icons pop in, the values rise and the corporate number rolls
+   into place (js/motion.js). Without motion (or without script) everything is simply there.
+   Layouts: from 1240 px the identity is a 500 px column on the left; below that it is a panel on top (text on the
+   left, the map on the right) over the 2 × 2 sheet; below 600 px the facts are stacked.
+   Loaded after css/sky.css; every rule goes through html.sky #company. The previous card (v3, with an orbit) is in
+   previous/company-card-before-2026-12-18-v4/. */
 
 html.sky #company {
-  --corp-line: rgb(118 184 236 / 0.38);
-  --corp-pad-x: 44px;
+  --corp-line: rgb(118 184 236 / 0.26);
+  --corp-in: 28px;            /* how far the dividing lines stop short of the card's edges */
+  --corp-pad-x: 33px;
+  --corp-map-s: 1;            /* the map's scale */
 }
+
+/* ---------- the heading: dots beside the label, a sky bar under the title ---------- */
+html.sky #company .section-head {
+  margin-bottom: 32px;
+}
+html.sky #company .section-label {
+  gap: 20px;
+}
+html.sky #company .section-label::before,
+html.sky #company .section-label::after {
+  width: 60px;
+  height: 8px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 6'%3E%3Cpath d='M3 .2 5.8 3 3 5.8.2 3z' fill='%235aa7ea'/%3E%3C/svg%3E") right center / 6px 6px no-repeat,
+    linear-gradient(90deg, rgb(42 143 224 / 0), rgb(42 143 224 / 0.75)) left center / calc(100% - 15px) 1px no-repeat;
+}
+html.sky #company .section-label::after {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 6'%3E%3Cpath d='M3 .2 5.8 3 3 5.8.2 3z' fill='%235aa7ea'/%3E%3C/svg%3E") left center / 6px 6px no-repeat,
+    linear-gradient(270deg, rgb(42 143 224 / 0), rgb(42 143 224 / 0.75)) right center / calc(100% - 15px) 1px no-repeat;
+}
+html.sky #company .title-rule {
+  display: block;
+  width: 88px;
+  height: 4px;
+  margin: 8px auto 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #3884ea 0%, #4fa6f0 50%, #7ad4f7 100%);
+}
+
+/* ---------- the card ---------- */
 html.sky #company .corp__card {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  max-width: 1080px;
+  max-width: 1168px;
   margin-inline: auto;
   overflow: hidden;
-  border: 1px solid var(--sky-card-border);
-  border-radius: 28px;
-  background: var(--sky-card);
-  box-shadow: var(--sky-card-shadow);
+  border: 1px solid rgb(255 255 255 / 0.95);
+  border-radius: 30px;
+  background: linear-gradient(180deg, #ffffff 0%, #fafcff 100%);
+  box-shadow:
+    0 0 0 1px rgb(160 202 240 / 0.26),
+    0 26px 50px -28px rgb(36 116 214 / 0.42),
+    0 6px 16px -8px rgb(28 104 190 / 0.1);
 }
-@media (min-width: 1100px) {
+@media (min-width: 1240px) {
   html.sky #company .corp__card {
-    grid-template-columns: clamp(300px, 28vw, 340px) minmax(0, 1fr);
+    grid-template-columns: 500px minmax(0, 1fr);
   }
 }
 
@@ -42,123 +80,156 @@ html.sky #company .corp__id {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: 48px var(--corp-pad-x) 46px;
-  border-bottom: 1px solid rgb(150 198 240 / 0.34);
+  padding: 36px 36px 52px 45px;
   background:
-    radial-gradient(70% 55% at 0% 0%, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0) 70%),
-    linear-gradient(165deg, #f6fbff 0%, #e5f1fd 100%);
+    radial-gradient(48% 46% at 75% 58%, rgb(226 242 254 / 0.95) 0%, rgb(226 242 254 / 0) 100%),
+    linear-gradient(180deg, rgb(244 250 255 / 0) 0%, rgb(238 247 254 / 0.75) 100%);
 }
-@media (min-width: 1100px) {
-  html.sky #company .corp__id {
-    border-bottom: 0;
-    border-right: 1px solid rgb(150 198 240 / 0.34);
-  }
-}
-/* a sky dot grid that fades in towards the orbit's corner */
-html.sky #company .corp__id::before {
+/* the line between the identity and the facts: down its right edge, or along its foot when it sits on top */
+html.sky #company .corp__id::after {
   content: "";
   position: absolute;
-  inset: 0;
-  z-index: -2;
-  background: radial-gradient(circle, rgb(60 148 228 / 0.2) 1px, rgb(60 148 228 / 0) 1.4px) 0 0 / 20px 20px;
-  -webkit-mask-image: linear-gradient(330deg, #000 0%, transparent 62%);
-  mask-image: linear-gradient(330deg, #000 0%, transparent 62%);
+  left: var(--corp-in);
+  right: var(--corp-in);
+  bottom: 0;
+  height: 1px;
+  background: var(--corp-line);
   pointer-events: none;
 }
-html.sky #company .corp__orbit {
-  position: absolute;
-  z-index: -1;
-  right: -112px;
-  bottom: -112px;
-  width: 280px;
-  height: 280px;
-  overflow: visible;
-  pointer-events: none;
-}
-html.sky #company .corp__ring {
-  fill: none;
-  stroke: rgb(69 166 236 / 0.3);
-  stroke-width: 1;
-}
-html.sky #company .corp__ring--dot {
-  stroke: rgb(69 166 236 / 0.5);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-dasharray: 0.1 7;
-}
-html.sky #company .corp__planet {
-  fill: var(--sky-500);
-}
-html.sky #company .corp__star {
-  fill: var(--sky-400);
+@media (min-width: 1240px) {
+  html.sky #company .corp__id::after {
+    left: auto;
+    right: 0;
+    top: var(--corp-in);
+    bottom: var(--corp-in);
+    width: 1px;
+    height: auto;
+  }
 }
 html.sky #company .corp__logo {
   display: block;
-  width: 156px;
+  width: 172px;
   height: auto;
 }
 html.sky #company .corp__names {
   display: grid;
-  gap: 24px;
-  margin-top: 40px;
+  gap: 21px;
+  margin-top: 30px;
 }
 html.sky #company .corp__names dt {
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 600;
   line-height: 1.6;
-  letter-spacing: 0.16em;
-  color: var(--sky-700);
+  letter-spacing: 0.08em;
+  color: var(--sky-600);
 }
 html.sky #company .corp__names dd {
-  margin-top: 6px;
+  margin-top: 4px;
   color: var(--sky-ink);
 }
 /* the name in the titles' serif, a short sky rule under it */
 html.sky #company .corp__name dd {
   font-family: "Shippori Mincho B1", "Noto Serif JP", "Yu Mincho", serif !important;
-  font-size: 24px;
+  font-size: 26px;
   font-weight: 800;
   line-height: 1.4;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   white-space: nowrap;
-}
-@media (min-width: 1100px) and (max-width: 1199px) {
-  html.sky #company .corp__name dd {
-    font-size: 22px;
-  }
 }
 html.sky #company .corp__name::after {
   content: "";
   display: block;
-  width: 32px;
+  width: 36px;
   height: 2px;
-  margin-top: 18px;
+  margin-top: 15px;
   border-radius: 2px;
-  background: linear-gradient(90deg, var(--sky-600), var(--sky-300));
+  background: linear-gradient(90deg, #1f80d8 0%, #2a8fe0 50%, rgb(42 143 224 / 0) 100%);
 }
 html.sky #company :is(.corp__en, .corp__no) dd {
   font-family: "Montserrat", "Noto Sans JP", sans-serif !important;
   font-size: 15px;
   font-weight: 600;
   line-height: 1.5;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   font-variant-numeric: tabular-nums;
 }
-html.sky #company .corp__no dd {
-  font-weight: 500;
+
+/* the map: anchored to the panel's top right corner, scaled from there on narrow screens */
+html.sky #company .corp__map {
+  position: absolute;
+  z-index: -1;
+  top: 48px;
+  right: 7px;
+  width: 284px;
+  height: 316px;
+  transform: scale(var(--corp-map-s));
+  transform-origin: 100% 0;
+  pointer-events: none;
+}
+html.sky #company .corp__map img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* two faint rings round Tokyo (the cell at 166.5, 170.5 in the map's picture) */
+html.sky #company .corp__map::before,
+html.sky #company .corp__map::after {
+  content: "";
+  position: absolute;
+  left: calc(166.5px - var(--r));
+  top: calc(170.5px - var(--r));
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  border: 1px solid rgb(69 166 236 / 0.16);
+  border-radius: 50%;
+}
+html.sky #company .corp__map::before {
+  --r: 92px;
+}
+html.sky #company .corp__map::after {
+  --r: 131px;
+  border-color: rgb(69 166 236 / 0.1);
+}
+/* Tokyo: a soft cyan light (no blur: a radial gradient) and a ripple that leaves it every seven seconds */
+html.sky #company .corp__tokyo {
+  position: absolute;
+  z-index: 1;
+  left: 166.5px;
+  top: 170.5px;
+}
+html.sky #company .corp__tokyo::before,
+html.sky #company .corp__tokyo::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+html.sky #company .corp__tokyo::before {
+  left: -14px;
+  top: -14px;
+  width: 28px;
+  height: 28px;
+  background: radial-gradient(circle, #4fcbf8 0 2.6px, rgb(79 203 248 / 0.55) 4px, rgb(79 203 248 / 0.18) 8px, rgb(79 203 248 / 0) 14px);
+}
+html.sky #company .corp__tokyo::after {
+  left: -26px;
+  top: -26px;
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgb(53 178 240 / 0.6);
+  opacity: 0;
 }
 
 /* ---------- the four facts ---------- */
 /* the left column a little wider: the address is the longest line */
 html.sky #company .corp__facts {
   display: grid;
-  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
 }
 /* the cross: the top cells draw the line under them (::before), the left cells the line beside them (::after);
    each half stops short of the card's edge and is anchored at the centre, so the cross grows out from there */
 html.sky #company .corp__fact {
   position: relative;
-  padding: 38px var(--corp-pad-x) 36px;
+  padding: 36px 24px 36px var(--corp-pad-x);
 }
 html.sky #company .corp__fact:is(:nth-child(1), :nth-child(2))::before,
 html.sky #company .corp__fact:is(:nth-child(1), :nth-child(3))::after {
@@ -172,13 +243,13 @@ html.sky #company .corp__fact:is(:nth-child(1), :nth-child(2))::before {
   height: 1px;
 }
 html.sky #company .corp__fact:nth-child(1)::before {
-  left: var(--corp-pad-x);
+  left: var(--corp-in);
   right: 0;
   transform-origin: right center;
 }
 html.sky #company .corp__fact:nth-child(2)::before {
   left: 0;
-  right: var(--corp-pad-x);
+  right: var(--corp-in);
   transform-origin: left center;
 }
 html.sky #company .corp__fact:is(:nth-child(1), :nth-child(3))::after {
@@ -186,24 +257,24 @@ html.sky #company .corp__fact:is(:nth-child(1), :nth-child(3))::after {
   width: 1px;
 }
 html.sky #company .corp__fact:nth-child(1)::after {
-  top: 34px;
+  top: var(--corp-in);
   bottom: 0;
   transform-origin: center bottom;
 }
 html.sky #company .corp__fact:nth-child(3)::after {
   top: 0;
-  bottom: 34px;
+  bottom: var(--corp-in);
   transform-origin: center top;
 }
 html.sky #company .corp__fact dt {
   display: flex;
   align-items: center;
-  gap: 12px;
-  font-size: 13px;
+  gap: 13px;
+  font-size: 15px;
   font-weight: 700;
   line-height: 1.6;
-  letter-spacing: 0.14em;
-  color: var(--sky-700);
+  letter-spacing: 0.08em;
+  color: #1b70cb;
 }
 html.sky #company .corp__ico {
   display: grid;
@@ -211,27 +282,31 @@ html.sky #company .corp__ico {
   flex: none;
   width: 38px;
   height: 38px;
-  border-radius: 12px;
-  background: linear-gradient(145deg, #f1f8ff 0%, #d9eafb 100%);
-  box-shadow: inset 0 0 0 1px rgb(150 198 240 / 0.4), 0 6px 14px -8px rgb(28 104 190 / 0.35);
-  color: var(--sky-600);
+  border-radius: 50%;
+  background: linear-gradient(160deg, #eaf5fe 0%, #dcedfc 100%);
+  color: #1f78dc;
 }
 html.sky #company .corp__ico svg {
-  width: 19px;
-  height: 19px;
+  width: 18px;
+  height: 18px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.7;
+  stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 html.sky #company .corp__fact dd {
-  margin-top: 14px;
-  padding-left: 50px;
+  margin-top: 13px;
+  padding-left: 51px;
   font-size: 15px;
-  line-height: 1.85;
+  line-height: 1.8;
   letter-spacing: 0.04em;
   color: var(--sky-ink);
+}
+/* the two one-line facts, the date and the name, a size larger */
+html.sky #company .corp__fact:nth-child(-n + 2) dd {
+  font-size: 18px;
+  line-height: 1.6;
 }
 /* palt: the opening bracket of the establishment note lines up with the date above it */
 html.sky #company .corp__sub {
@@ -243,7 +318,7 @@ html.sky #company .corp__sub {
   color: var(--sky-muted);
 }
 html.sky #company .corp__sub--top {
-  margin-bottom: 1px;
+  font-size: 14px;
 }
 html.sky #company .corp__nw {
   display: inline-block;
@@ -251,104 +326,104 @@ html.sky #company .corp__nw {
 }
 html.sky #company .corp__biz li {
   position: relative;
-  padding-left: 16px;
+  padding-left: 18px;
 }
 html.sky #company .corp__biz li::before {
   content: "";
   position: absolute;
-  left: 0;
-  top: calc(0.925em - 3px);
-  width: 6px;
-  height: 6px;
+  left: 2px;
+  top: calc(0.9em - 2.5px);
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
-  background: linear-gradient(160deg, var(--sky-400), var(--sky-700));
+  background: #3a97e6;
 }
 
-/* ---------- 600–1099 px: the identity as a band on top ---------- */
-@media (max-width: 1099px) {
-  html.sky #company {
-    --corp-pad-x: 36px;
-  }
+/* ---------- below 1240 px: the identity as a panel on top ---------- */
+@media (max-width: 1239px) {
   html.sky #company .corp__card {
-    max-width: 880px;
+    max-width: 960px;
   }
   html.sky #company .corp__id {
-    padding: 36px var(--corp-pad-x) 34px;
+    padding: 36px 36px 46px 40px;
   }
-  html.sky #company .corp__orbit {
-    top: -124px;
-    bottom: auto;
-    right: -96px;
-  }
-  html.sky #company .corp__id::before {
-    -webkit-mask-image: linear-gradient(240deg, #000 0%, transparent 46%);
-    mask-image: linear-gradient(240deg, #000 0%, transparent 46%);
-  }
-  html.sky #company .corp__logo {
-    width: 140px;
-  }
-  html.sky #company .corp__names {
-    grid-template-columns: auto auto auto;
-    justify-content: start;
-    column-gap: 56px;
-    margin-top: 28px;
-  }
-  html.sky #company .corp__name::after {
-    content: none;
-  }
-  html.sky #company .corp__name dd {
-    font-size: 22px;
-  }
-  html.sky #company .corp__fact {
-    padding: 32px var(--corp-pad-x) 30px;
-  }
-}
-@media (max-width: 899px) {
-  html.sky #company .corp__names {
-    column-gap: 40px;
+  html.sky #company .corp__map {
+    top: 40px;
+    right: max(16px, 7%);
   }
 }
 @media (max-width: 767px) {
   html.sky #company {
-    --corp-pad-x: 28px;
+    --corp-in: 24px;
+    --corp-pad-x: 24px;
+    --corp-map-s: 0.8;
   }
-  html.sky #company .corp__names {
-    grid-template-columns: auto auto;
-    row-gap: 18px;
+  html.sky #company .corp__id {
+    padding: 32px 28px 40px 28px;
   }
-  html.sky #company .corp__name {
-    grid-column: 1 / -1;
+  html.sky #company .corp__map {
+    top: 36px;
+    right: 8px;
+  }
+  html.sky #company .corp__name dd {
+    font-size: 23px;
   }
   html.sky #company .corp__fact dd {
     padding-left: 0;
   }
 }
 
-/* ---------- phones: everything stacked ---------- */
+/* ---------- phones: the facts stacked ---------- */
 @media (max-width: 599px) {
   html.sky #company {
-    --corp-pad-x: 24px;
+    --corp-in: 22px;
+    --corp-pad-x: 22px;
+    --corp-map-s: 0.62;
+  }
+  html.sky #company .section-label {
+    gap: 12px;
+  }
+  html.sky #company .section-label::before,
+  html.sky #company .section-label::after {
+    width: 44px;
+  }
+  html.sky #company .section-head {
+    margin-bottom: 28px;
+  }
+  html.sky #company .title-rule {
+    width: 72px;
+    margin-top: 6px;
   }
   html.sky #company .corp__card {
     border-radius: 22px;
   }
+  /* the map in the lower right corner, below the text's longer lines: anchored to the panel's foot, so it keeps clear
+     of them even if the text runs taller; the panel is made deep enough to hold it */
   html.sky #company .corp__id {
-    padding: 30px var(--corp-pad-x) 28px;
+    padding: 28px var(--corp-pad-x) 116px;
   }
-  html.sky #company .corp__orbit {
-    top: -140px;
-    right: -128px;
+  html.sky #company .corp__map {
+    top: auto;
+    bottom: 8px;
+    right: 6px;
+    transform-origin: 100% 100%;
   }
   html.sky #company .corp__logo {
-    width: 128px;
+    width: 132px;
   }
   html.sky #company .corp__names {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 16px;
-    margin-top: 24px;
+    gap: 16px;
+    margin-top: 22px;
+  }
+  html.sky #company .corp__names dt {
+    font-size: 12px;
   }
   html.sky #company .corp__name dd {
     font-size: 21px;
+  }
+  html.sky #company .corp__name::after {
+    width: 30px;
+    margin-top: 12px;
   }
   html.sky #company :is(.corp__en, .corp__no) dd {
     font-size: 14px;
@@ -363,8 +438,8 @@ html.sky #company .corp__biz li::before {
   html.sky #company .corp__fact:not(:last-child)::before {
     content: "";
     position: absolute;
-    left: var(--corp-pad-x);
-    right: var(--corp-pad-x);
+    left: var(--corp-in);
+    right: var(--corp-in);
     bottom: 0;
     height: 1px;
     background: var(--corp-line);
@@ -374,19 +449,23 @@ html.sky #company .corp__biz li::before {
   html.sky #company .corp__fact:is(:nth-child(1), :nth-child(3))::after {
     content: none;
   }
+  html.sky #company .corp__fact dt {
+    font-size: 14px;
+  }
   html.sky #company .corp__ico {
     width: 34px;
     height: 34px;
-    border-radius: 11px;
   }
   html.sky #company .corp__ico svg {
-    width: 17px;
-    height: 17px;
+    width: 16px;
+    height: 16px;
   }
   html.sky #company .corp__fact dd {
     margin-top: 12px;
-    padding-left: 0;
     font-size: 14px;
+  }
+  html.sky #company .corp__fact:nth-child(-n + 2) dd {
+    font-size: 16px;
   }
 }
 
@@ -395,6 +474,15 @@ html.sky #company .corp__biz li::before {
   /* the card itself stays put (moving the whole card costs the most on slow machines); its contents fill it in */
   html.sky.js #company .corp__card[data-anim] {
     will-change: auto;
+  }
+  /* the bar under the title grows from its centre once the title is in */
+  html.sky.js #company .title-rule[data-anim] {
+    filter: none;
+    transform: scaleX(0);
+    transition: opacity 0.5s ease 0.55s, transform 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.55s;
+  }
+  html.sky.js #company .title-rule[data-anim].is-in {
+    transform: none;
   }
   /* the identity: the logo, then each line, rising a little */
   html.sky.js #company .corp__card :is(.corp__logo, .corp__names > div) {
@@ -410,22 +498,47 @@ html.sky #company .corp__biz li::before {
   html.sky.js #company .corp__names > div:nth-child(1) { transition-delay: 0.24s; }
   html.sky.js #company .corp__names > div:nth-child(2) { transition-delay: 0.32s; }
   html.sky.js #company .corp__names > div:nth-child(3) { transition-delay: 0.4s; }
-  /* the orbit fades in and turns into place, so the planet swings along its ring to its spot (one layer, moved by
-     the compositor: nothing is redrawn while it turns) */
-  html.sky.js #company .corp__orbit {
-    will-change: transform;
-    transition: opacity 0.9s ease 0.15s, transform 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;
+  /* Tokyo lights up first, then the map spreads out from it (a widening circle: the dots appear ring by ring) and
+     the two rings open out; afterwards a ripple leaves Tokyo every seven seconds. All of it stays inside the map's
+     own small box. */
+  html.sky.js #company .corp__map img {
+    clip-path: circle(250px at 166.5px 170.5px);
+    transition: clip-path 1.7s cubic-bezier(0.33, 0.7, 0.25, 1) 0.45s, opacity 0.5s ease 0.45s;
   }
-  html.sky.js #company .corp__card:not(.is-in) .corp__orbit {
+  html.sky.js #company .corp__card:not(.is-in) .corp__map img {
     opacity: 0;
-    transform: rotate(-50deg) scale(0.86);
+    clip-path: circle(0px at 166.5px 170.5px);
   }
-  /* the cross grows out from its centre (transform only) */
+  html.sky.js #company .corp__tokyo::before {
+    transition: opacity 0.4s ease 0.3s, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s;
+  }
+  html.sky.js #company .corp__card:not(.is-in) .corp__tokyo::before {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  html.sky.js #company .corp__map::before,
+  html.sky.js #company .corp__map::after {
+    transition: opacity 1s ease 0.6s, transform 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.6s;
+  }
+  html.sky.js #company .corp__map::after {
+    transition-delay: 0.75s;
+  }
+  html.sky.js #company .corp__card:not(.is-in) .corp__map::before,
+  html.sky.js #company .corp__card:not(.is-in) .corp__map::after {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  html.sky.js #company .corp__card.is-in .corp__tokyo::after {
+    animation: corp-ripple 7s cubic-bezier(0.22, 0.61, 0.36, 1) 1.5s infinite;
+  }
+  /* the dividing lines grow out from where they meet (transform only) */
   html.sky.js #company .corp__fact::before,
-  html.sky.js #company .corp__fact::after {
+  html.sky.js #company .corp__fact::after,
+  html.sky.js #company .corp__id::after {
     transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1) 0.35s;
   }
-  html.sky.js #company .corp__card:not(.is-in) .corp__fact::before {
+  html.sky.js #company .corp__card:not(.is-in) .corp__fact::before,
+  html.sky.js #company .corp__card:not(.is-in) .corp__id::after {
     transform: scaleX(0);
   }
   html.sky.js #company .corp__card:not(.is-in) .corp__fact::after {
@@ -453,7 +566,23 @@ html.sky #company .corp__biz li::before {
     opacity: 0;
     transform: translateY(12px);
   }
+  /* without script the ripple still runs (it needs no entrance) */
+  html.sky:not(.js) #company .corp__tokyo::after {
+    animation: corp-ripple 7s cubic-bezier(0.22, 0.61, 0.36, 1) 1.5s infinite;
+  }
 }
+@media (prefers-reduced-motion: no-preference) and (min-width: 1240px) {
+  html.sky.js #company .corp__card:not(.is-in) .corp__id::after {
+    transform: scaleY(0);
+  }
+}
+@keyframes corp-ripple {
+  0% { opacity: 0; transform: scale(0.15); }
+  5% { opacity: 1; }
+  40% { opacity: 0; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1); }
+}
+
 /* the corporate number rolling into place (js/motion.js builds the digit strips; the number itself stays in the
    markup for screen readers and is put back as plain text when the roll ends) */
 /* the digits fade in and out at the top and bottom of the line, like a mechanical counter (one mask for the row) */

@@ -1,0 +1,596 @@
+/* ============ Products (自分たちでも、つくっています。) — the client's own design, second mock-up, 2026-12-14 ============
+   Built from the client's second mock-up (it replaces the wide side-by-side cards built from the first one):
+   - a pale sky ground with soft ribbons in the corners;
+   - "—— PRODUCTS ——", the Mincho title on one line, the description, then the short blue bar;
+   - two tall white cards, two across. Each card has a scene on top (assets/products/scene-*.webp, drawn for this
+     page: toy blocks and a teddy bear for ほいくのわ, dumbbells and a salad for AIダイエットコーチ) with the
+     product's phone tilted in front and a soft wave at its foot; then the tag, the icon and name, the catch line,
+     the text, the three points in a tinted box, the supervisor line or the store badges, and a rounded button
+     with a text link. ほいくのわ is blue, AIダイエットコーチ green. The rows of the two cards line up (subgrid);
+   - the closing note in a rounded white bar.
+   The texts, the phones and their chats, the logos, the badges and the links are the section's own; the chat
+   still pops in when a card appears. Sizes are the mock-up's at the 1168 px content width (--k, the same as
+   Works), smaller with the window; text has floors. Two across from 1000 px, one card per row below.
+   Loaded last, so it wins over style.css, typography.css, section-titles.css and layout-scale.css.
+   Undo: README, "Products in the client's own design". */
+
+/* ---------- ground: pale sky with ribbons in the corners; the curves to the neighbours stay ---------- */
+.products.section {
+  background:
+    linear-gradient(180deg, #f1f7fd 0%, #eef5fd 50%, #f0f6fd 100%);
+}
+.products .container {
+  --k: min(1px, calc((100cqw - 2 * clamp(14.4px, 3.6cqw, 36px)) / 568));
+  width: 100%;
+  max-width: 1240px;
+  padding-inline: clamp(14.4px, 3.6vw, 36px);
+}
+@media (min-width: 1000px) {
+  .products .container {
+    --k: min(1px, calc((100cqw - 72px) / 1168));
+  }
+}
+
+/* ---------- heading (as in Works) ---------- */
+.products .section-head {
+  --ph: 0.8px;
+}
+.products .section-head .section-label {
+  gap: 20px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  word-spacing: 0;
+  color: #0a55e0;
+}
+.products .section-head .section-label::before,
+.products .section-head .section-label::after {
+  width: 48px;
+  height: 1.5px;
+  background: #4f86ef;
+}
+.products .section-head .section-label::after {
+  margin-left: -0.1em;
+}
+.products .section-head .section-title .accent {
+  color: #0558e0;
+}
+@media (min-width: 600px) {
+  .products .section-head .section-title br {
+    display: none;
+  }
+}
+.products .section-head .section-desc {
+  font-size: 15px;
+  line-height: 1.6;
+  letter-spacing: 0.08em;
+  word-break: auto-phrase;
+  text-wrap: balance;
+  color: #2b3a52;
+}
+.products .section-head .title-rule {
+  display: block;
+  width: 80px;
+  height: 4px;
+  margin-top: 20px;
+  border-radius: 2px;
+  background: #0a5ef0;
+}
+@media (min-width: 1200px) {
+  .products .section-head {
+    --ph: calc(100cqw / 1920);
+    margin-bottom: calc(50 * var(--ph));
+  }
+  .products .section-head .section-label {
+    gap: calc(24 * var(--ph));
+    font-size: max(16px, calc(24.5 * var(--ph)));
+    line-height: 1.4;
+  }
+  .products .section-head .section-label::before,
+  .products .section-head .section-label::after {
+    width: calc(62 * var(--ph));
+  }
+  .products .section-head .section-title {
+    margin-top: calc(30 * var(--ph));
+  }
+  .products .section-head .section-desc {
+    margin-top: calc(22 * var(--ph));
+    font-size: max(15px, calc(19.5 * var(--ph)));
+    letter-spacing: 0.1em;
+  }
+  .products .section-head .title-rule {
+    width: calc(113 * var(--ph));
+    height: max(3px, calc(4.5 * var(--ph)));
+    margin-top: calc(20 * var(--ph));
+  }
+}
+
+/* ---------- the two cards ---------- */
+.prd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  width: 100%;
+  max-width: 568px;
+  margin-inline: auto;
+}
+@media (min-width: 1000px) {
+  .prd {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(8, auto);
+    column-gap: calc(32 * var(--k));
+    row-gap: 0;
+    max-width: none;
+  }
+  .prd__card,
+  .prd__card--hoiku {
+    grid-row: span 8;
+    grid-template-rows: subgrid;
+  }
+}
+.prd__card,
+.prd__card--hoiku {
+  display: grid;
+  grid-template-columns: calc(34 * var(--k)) minmax(0, 1fr) calc(34 * var(--k));
+  row-gap: 0;
+  align-content: start;
+  padding: calc(6 * var(--k)) calc(6 * var(--k)) calc(29 * var(--k));
+  overflow: hidden;
+  border: 0;
+  border-radius: calc(25 * var(--k));
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(200 216 236 / 0.6),
+    0 calc(22 * var(--k)) calc(46 * var(--k)) calc(-24 * var(--k)) rgb(30 80 150 / 0.3),
+    0 2px 6px rgb(30 80 150 / 0.05);
+}
+/* the body's parts become rows of the card, so both cards' rows line up */
+.prd__body,
+.prd__card--hoiku .prd__body {
+  display: contents;
+}
+.prd__body > * {
+  grid-column: 2;
+  min-width: 0;
+  margin-inline: 0;
+}
+
+/* ---------- the scene with the phone ---------- */
+.prd__stage,
+.prd__card--hoiku .prd__stage {
+  /* one pixel of a 300-wide phone drawing: the whole phone, 36.5 % of the scene's width, stands in it */
+  --pp: calc(100cqw * 0.365 / 300);
+  grid-column: 1 / -1;
+  grid-row: auto;
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 1112 / 1000;
+  height: auto;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: calc(20 * var(--k));
+}
+.prd__card--hoiku .prd__stage {
+  --prd-shade: 40 80 140;
+  background: #dfeaf8 url("../assets/products/scene-hoiku.webp") center / cover no-repeat;
+}
+.prd__card--diet .prd__stage {
+  --prd-shade: 30 100 80;
+  background: #e2f2ef url("../assets/products/scene-diet.webp") center / cover no-repeat;
+}
+.prd__stage::before {
+  content: "";
+  position: absolute;
+  left: 27cqw;
+  top: 80.5cqw;
+  z-index: 0;
+  width: 46cqw;
+  height: 7cqw;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(var(--prd-shade) / 0.34), rgb(var(--prd-shade) / 0.12) 55%, transparent);
+}
+/* the soft wave along the foot of the scene, below the phone */
+.prd__stage::after {
+  inset: auto 0 0 0;
+  z-index: 0;
+  height: 9.5cqw;
+  border-radius: 0;
+  box-shadow: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 556 90' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='w' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.9'/%3E%3Cstop offset='.5' stop-color='%23fff'/%3E%3C/linearGradient%3E%3ClinearGradient id='t' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23cfe3fb' stop-opacity='.95'/%3E%3Cstop offset='1' stop-color='%23cfe3fb' stop-opacity='.55'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 28C60 20 110 34 180 56S310 72 410 64 520 38 556 34V90H0Z' fill='url(%23t)'/%3E%3Cpath d='M0 46C60 38 110 54 180 74S310 88 410 80 520 56 556 52V90H0Z' fill='url(%23w)'/%3E%3Cpath d='M0 46C60 38 110 54 180 74S310 88 410 80 520 56 556 52' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
+}
+.prd__card--diet .prd__stage::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 556 90' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='w' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.9'/%3E%3Cstop offset='.5' stop-color='%23fff'/%3E%3C/linearGradient%3E%3ClinearGradient id='t' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23cdeedb' stop-opacity='.95'/%3E%3Cstop offset='1' stop-color='%23cdeedb' stop-opacity='.55'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 28C60 20 110 34 180 56S310 72 410 64 520 38 556 34V90H0Z' fill='url(%23t)'/%3E%3Cpath d='M0 46C60 38 110 54 180 74S310 88 410 80 520 56 556 52V90H0Z' fill='url(%23w)'/%3E%3Cpath d='M0 46C60 38 110 54 180 74S310 88 410 80 520 56 556 52' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E");
+}
+
+/* the phone: silver frame, tilted a little in perspective */
+.prd__stage .phone {
+  position: absolute;
+  left: 31.75cqw;
+  top: 3.6cqw;
+  z-index: 1;
+  bottom: auto;
+  translate: none;
+  width: calc(300 * var(--pp));
+  padding: calc(5 * var(--pp));
+  border-radius: calc(58 * var(--pp));
+  background: linear-gradient(150deg, #f2f4f6 0%, #b9bfc6 26%, #6f767e 52%, #c3c8ce 78%, #eef0f2 100%);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.7),
+    calc(7 * var(--pp)) calc(3 * var(--pp)) 0 calc(-1 * var(--pp)) #a9b0b8,
+    calc(-18 * var(--pp)) calc(28 * var(--pp)) calc(46 * var(--pp)) calc(-10 * var(--pp)) rgb(var(--prd-shade) / 0.35);
+  transform: perspective(calc(1600 * var(--pp))) rotateY(12deg) rotateX(2deg) rotateZ(-3deg);
+  transform-origin: 50% 0;
+}
+.prd__stage .phone__body {
+  padding: calc(7 * var(--pp));
+  border-radius: calc(53 * var(--pp));
+  background: #0b0b0d;
+}
+.prd__stage .phone__screen {
+  border-radius: calc(46 * var(--pp));
+  background: #fff;
+}
+.prd__stage .phone__btn {
+  background: linear-gradient(90deg, #8f969e, #dfe2e6);
+}
+.prd__stage .phone__btn--power {
+  background: linear-gradient(-90deg, #8f969e, #dfe2e6);
+}
+.prd__stage .phone__btn--camera {
+  background: #a3a9b1;
+}
+.prd__stage .phone__status {
+  font-size: calc(14 * var(--pp));
+}
+
+/* the chat on the screen */
+.prd__stage .app-bar {
+  gap: calc(10 * var(--pp));
+  padding: calc(6 * var(--pp)) calc(16 * var(--pp)) calc(9 * var(--pp));
+  border-bottom: 1px solid rgb(20 30 45 / 0.06);
+  background: #fff;
+}
+.prd__stage .app-bar__back {
+  border-color: #8a9099;
+}
+.prd__stage .app-bar__avatar {
+  width: calc(40 * var(--pp));
+  height: calc(40 * var(--pp));
+}
+.prd__stage .app-bar__avatar--wa svg {
+  width: calc(28 * var(--pp));
+  height: calc(28 * var(--pp));
+}
+.prd__stage .app-bar__name {
+  font-size: calc(17 * var(--pp));
+  font-weight: 700;
+  line-height: 1.3;
+  color: #121722;
+}
+.prd__stage .app-bar__name small {
+  font-size: calc(13 * var(--pp));
+  font-weight: 700;
+  color: #2a9e5c;
+}
+.prd__stage .app-bar__name small::before {
+  content: none;
+}
+.prd__stage .app-chat {
+  /* the latest messages sit just above the input bar, as in a chat app */
+  justify-content: flex-end;
+  gap: calc(13 * var(--pp));
+  padding: calc(16 * var(--pp)) calc(10 * var(--pp)) calc(14 * var(--pp));
+}
+.prd__card--hoiku .app-chat {
+  background: #a3bfe2;
+}
+.prd__card--diet .app-chat {
+  background:
+    linear-gradient(180deg, rgb(226 244 230 / 0.9), rgb(226 244 230 / 0.86)),
+    url("../assets/brand/aidiet-chat-bg.webp") center / cover no-repeat;
+}
+.prd__stage .app-chat__date {
+  padding: calc(3 * var(--pp)) calc(12 * var(--pp));
+  font-size: calc(12.5 * var(--pp));
+}
+.prd__card--diet .app-chat__date {
+  background: rgb(255 255 255 / 0.9);
+}
+.prd__stage .app-input {
+  border-top: 1px solid rgb(20 30 45 / 0.06);
+  background: #fff;
+}
+.prd__stage .app-input__field {
+  font-size: calc(12.5 * var(--pp));
+  background: #f4f6f9;
+}
+.prd__stage .chat {
+  max-width: 100%;
+  padding: calc(11 * var(--pp)) calc(12 * var(--pp));
+  border-radius: calc(20 * var(--pp));
+  font-size: calc(14 * var(--pp));
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0;
+  color: #121722;
+}
+.prd__stage .chat--ai {
+  border-bottom-left-radius: calc(5 * var(--pp));
+  box-shadow: 0 1px 3px rgb(20 30 45 / 0.1);
+}
+.prd__card--hoiku .chat--me {
+  background: #7ee048;
+  color: #121722;
+}
+.prd__card--diet .chat--me {
+  background: #1a8cf5;
+  color: #fff;
+}
+.prd__stage .chat--typing {
+  padding: calc(13 * var(--pp)) calc(17 * var(--pp));
+  border-radius: calc(20 * var(--pp));
+}
+.prd__stage .chat--typing i {
+  width: calc(8 * var(--pp));
+  height: calc(8 * var(--pp));
+  background: #3b414b;
+}
+
+/* ---------- text ---------- */
+.prd__tag {
+  margin: calc(12 * var(--k)) 0 0 calc(10 * var(--k));
+  font-size: max(11.5px, calc(13 * var(--k)));
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  color: #0a55d6;
+}
+.prd__name {
+  gap: calc(29 * var(--k));
+  margin: calc(11 * var(--k)) 0 0 calc(10 * var(--k));
+}
+.prd__icon {
+  width: max(56px, calc(71 * var(--k)));
+  height: max(56px, calc(71 * var(--k)));
+  border-radius: calc(17 * var(--k));
+  box-shadow:
+    0 0 0 1px rgb(4 31 67 / 0.05),
+    0 calc(10 * var(--k)) calc(20 * var(--k)) calc(-8 * var(--k)) rgb(4 31 67 / 0.28);
+}
+.prd__icon--wa svg {
+  width: 68%;
+  height: 68%;
+}
+.prd__name h3 {
+  font-size: max(24px, calc(31 * var(--k)));
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  color: #0b1a38;
+}
+.prd__catch {
+  align-self: auto;
+  max-width: none;
+  margin-top: calc(14 * var(--k));
+  font-size: max(15.5px, calc(19 * var(--k)));
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-wrap: balance;
+  color: #0b1a38;
+}
+.prd__text {
+  margin-top: calc(10 * var(--k));
+  font-size: max(14px, calc(15 * var(--k)));
+  line-height: 1.8;
+  letter-spacing: 0.05em;
+  color: #4b5567;
+}
+
+/* the three points in a tinted box */
+.prd__points {
+  align-self: start;
+  gap: calc(10.5 * var(--k));
+  margin-top: calc(22 * var(--k));
+  padding: calc(13 * var(--k)) calc(16 * var(--k)) calc(13 * var(--k)) calc(29 * var(--k));
+  border-radius: calc(14 * var(--k));
+  background: linear-gradient(135deg, #eaf3fd, #f1f7fe);
+}
+.prd__card--diet .prd__points {
+  background: linear-gradient(135deg, #e7f6ea, #f0f9f2);
+}
+.prd__points li {
+  --dot: max(20px, calc(24 * var(--k)));
+  padding-left: calc(var(--dot) + max(12px, calc(18 * var(--k))));
+  font-size: max(14px, calc(16 * var(--k)));
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: 0.04em;
+  color: #0e1d3d;
+}
+.prd__points li::before {
+  top: calc((1.55em - var(--dot)) / 2);
+  background: #d3eafb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.2 8.4 6.9 11 11.9 5.6' fill='none' stroke='%230a62e0' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 66% no-repeat;
+}
+.prd__card--diet .prd__points li::before {
+  background: #d6f3dd url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.2 8.4 6.9 11 11.9 5.6' fill='none' stroke='%2314a452' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 66% no-repeat;
+}
+
+/* the supervisor line (ほいくのわ) beside a grey bar, and the store badges (AIダイエットコーチ) */
+.prd__meta {
+  align-self: start;
+  margin: calc(20 * var(--k)) 0 0 calc(6 * var(--k));
+  padding: 0 0 0 calc(15 * var(--k));
+  border: 0;
+  border-left: max(2px, calc(3 * var(--k))) solid #cbd4df;
+  font-size: max(12.5px, calc(13.5 * var(--k)));
+  line-height: 1.7;
+  letter-spacing: 0.03em;
+  text-wrap: wrap;
+  color: #4f596a;
+}
+.prd__body .stores {
+  align-self: start;
+  justify-content: center;
+  gap: calc(31 * var(--k));
+  margin-top: calc(17 * var(--k));
+}
+.prd__body .store {
+  gap: calc(9 * var(--k));
+  height: max(44px, calc(56 * var(--k)));
+  padding: 0 calc(17 * var(--k)) 0 calc(14 * var(--k));
+  border: 0;
+  border-radius: calc(9 * var(--k));
+  background: #000;
+}
+.prd__body .store svg {
+  width: max(20px, calc(26 * var(--k)));
+  height: max(20px, calc(26 * var(--k)));
+}
+.prd__body .store span {
+  font-size: max(15px, calc(20 * var(--k)));
+}
+.prd__body .store small {
+  font-size: max(8.5px, calc(10.5 * var(--k)));
+}
+
+/* a rounded button and an underlined link at the right */
+.prd__actions {
+  align-self: end;
+  justify-content: space-between;
+  gap: calc(12 * var(--k));
+  margin-top: calc(32 * var(--k));
+  padding-top: 0;
+}
+.prd__actions .btn {
+  gap: calc(14 * var(--k));
+  height: max(46px, calc(55 * var(--k)));
+  margin-left: calc(-4 * var(--k));
+  padding-inline: calc(30 * var(--k));
+  border-radius: calc(16 * var(--k));
+  background: linear-gradient(180deg, #1272ea 0%, #0349c8 100%);
+  box-shadow: 0 calc(12 * var(--k)) calc(22 * var(--k)) calc(-12 * var(--k)) rgb(0 80 200 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.25);
+  color: #fff;
+  font-size: max(14.5px, calc(16.5 * var(--k)));
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.prd__actions .btn::before {
+  background: #003f9e;
+}
+.prd__card--diet .prd__actions .btn {
+  background: linear-gradient(180deg, #178a49 0%, #04602c 100%);
+  box-shadow: 0 calc(12 * var(--k)) calc(22 * var(--k)) calc(-12 * var(--k)) rgb(4 120 60 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.25);
+}
+.prd__card--diet .prd__actions .btn::before {
+  background: #035a2e;
+}
+.prd__actions .btn:hover {
+  color: #fff;
+}
+.prd__link {
+  padding-block: calc(4 * var(--k)) calc(7 * var(--k));
+  font-size: max(14px, calc(16 * var(--k)));
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #0a56d0;
+  background: linear-gradient(#5d9ef0, #5d9ef0) 0 100% / 100% 2px no-repeat;
+}
+.prd__card--diet .prd__link {
+  color: #087a37;
+  background-image: linear-gradient(#5fbd8a, #5fbd8a);
+}
+@media (hover: hover) {
+  .prd__link:hover {
+    background-size: 0 2px;
+  }
+}
+
+/* ---------- the closing note in a rounded white bar ---------- */
+.prd__note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(17 * var(--k));
+  width: calc(989 * var(--k));
+  max-width: 100%;
+  margin: calc(44 * var(--k)) auto 0;
+  padding: calc(16 * var(--k)) calc(28 * var(--k));
+  border: calc(5 * var(--k)) solid #fff;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f3f8fe, #edf4fd);
+  box-shadow: 0 calc(14 * var(--k)) calc(30 * var(--k)) calc(-16 * var(--k)) rgb(30 80 150 / 0.28), 0 0 0 1px rgb(200 216 236 / 0.5);
+  font-size: max(14px, calc(18 * var(--k)));
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.08em;
+  color: #14213d;
+}
+.prd__note::before,
+.prd__note::after {
+  content: none;
+}
+.prd__note-icon {
+  width: max(22px, calc(30 * var(--k)));
+  height: max(22px, calc(30 * var(--k)));
+  fill: #1565d8;
+  stroke: none;
+}
+
+/* ---------- one card per row (below 1000 px) ---------- */
+/* two cards side by side but narrow (1000–1199 px): the button and the link keep to one row */
+@media (min-width: 1000px) and (max-width: 1199px) {
+  .prd__actions .btn {
+    gap: 10px;
+    padding-inline: calc(22 * var(--k));
+    font-size: max(13.5px, calc(16.5 * var(--k)));
+    letter-spacing: 0.02em;
+  }
+  .prd__link {
+    font-size: max(13px, calc(16 * var(--k)));
+    letter-spacing: 0.04em;
+  }
+}
+/* below 1000 px the note is as wide as the cards: a centred card, icon on top, balanced lines */
+@media (max-width: 999px) {
+  .prd__note {
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    max-width: 568px;
+    padding: 18px 24px;
+    border-width: 4px;
+    border-radius: 22px;
+    text-align: center;
+  }
+  .prd__note > span {
+    text-wrap: balance;
+  }
+}
+@media (max-width: 599px) {
+  .prd__card,
+  .prd__card--hoiku {
+    grid-template-columns: 16px minmax(0, 1fr) 16px;
+    padding-bottom: 24px;
+  }
+  .prd__actions {
+    justify-content: flex-start;
+    gap: 16px;
+  }
+  .prd__actions .btn {
+    flex: 1 1 100%;
+    margin-left: 0;
+  }
+  .prd__body .stores {
+    gap: 12px;
+  }
+}
+/* very narrow phones: the longer button label still fits on one line */
+@media (max-width: 399px) {
+  .prd__actions .btn {
+    gap: 8px;
+    padding-inline: 12px;
+    font-size: 13.5px;
+    letter-spacing: 0.01em;
+  }
+}

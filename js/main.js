@@ -9,6 +9,29 @@
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
+  // The sections below the main visual may be drawn smaller with CSS zoom (css/compact.css). Chrome and Firefox
+  // give getBoundingClientRect() in screen pixels; engines with the older zoom (Safari) give it in the element's
+  // own zoomed units. rectOf always gives screen pixels, comparable with innerHeight and the pointer's position.
+  const legacyZoom = (() => {
+    const probe = document.createElement("div");
+    probe.style.cssText = "position:absolute;left:-999px;top:0;width:100px;height:1px;zoom:0.5;visibility:hidden;pointer-events:none";
+    document.body.appendChild(probe);
+    const w = probe.getBoundingClientRect().width;
+    probe.remove();
+    return w > 75;
+  })();
+  const zoomOf = (el) => {
+    let z = 1;
+    for (let n = el; n && n.nodeType === 1; n = n.parentElement) z *= parseFloat(getComputedStyle(n).zoom) || 1;
+    return z;
+  };
+  const rectOf = (el) => {
+    const r = el.getBoundingClientRect();
+    const z = legacyZoom ? zoomOf(el) : 1;
+    if (z === 1) return r;
+    return { left: r.left * z, top: r.top * z, right: r.right * z, bottom: r.bottom * z, width: r.width * z, height: r.height * z };
+  };
+
   /* ---------- Split headings into characters ---------- */
   $$("[data-split]").forEach((el) => {
     const text = el.textContent;
@@ -420,7 +443,7 @@
   const clamp = (v, a = 0, b = 1) => Math.min(Math.max(v, a), b);
   // 0 when the element's top hits `start` of viewport, 1 when its bottom passes `end`
   const progressOf = (el, start = 0.75, end = 0.6) => {
-    const r = el.getBoundingClientRect();
+    const r = rectOf(el);
     const vh = innerHeight;
     return clamp((vh * start - r.top) / (r.height + vh * (start - end)));
   };
@@ -439,14 +462,14 @@
 
     if (!reduceMotion) {
       sbgs.forEach((img) => {
-        const r = img.parentElement.getBoundingClientRect();
+        const r = rectOf(img.parentElement);
         if (r.bottom < 0 || r.top > innerHeight) return;
         // -1 … 1 as the section travels through the viewport
         const t = (r.top + r.height / 2 - innerHeight / 2) / (innerHeight / 2 + r.height / 2);
         img.style.setProperty("--sbg-y", `${(t * -6).toFixed(2)}%`);
       });
       parallax.forEach((el) => {
-        const r = el.parentElement.getBoundingClientRect();
+        const r = rectOf(el.parentElement);
         el.style.transform = `translateX(${(r.top - innerHeight / 2) * +el.dataset.parallax}px)`;
       });
     }
@@ -459,7 +482,7 @@
     // active nav link
     let current = null;
     sections.forEach((sec) => {
-      if (sec.getBoundingClientRect().top < innerHeight * 0.4) current = sec;
+      if (rectOf(sec).top < innerHeight * 0.4) current = sec;
     });
     navLinks.forEach((a) => a.classList.toggle("is-active", current && a.getAttribute("href") === "#" + current.id));
 
@@ -561,7 +584,7 @@
   /* ---------- Magnetic buttons ---------- */
   $$(".magnetic").forEach((btn) => {
     btn.addEventListener("pointermove", (e) => {
-      const r = btn.getBoundingClientRect();
+      const r = rectOf(btn);
       const x = e.clientX - r.left - r.width / 2;
       const y = e.clientY - r.top - r.height / 2;
       btn.style.transform = `translate(${x * 0.25}px, ${y * 0.35}px)`;
@@ -573,7 +596,7 @@
   $$(".tilt").forEach((card) => {
     card.addEventListener("pointermove", (e) => {
       if (!card.parentElement.classList.contains("is-in")) return;
-      const r = card.getBoundingClientRect();
+      const r = rectOf(card);
       const px = (e.clientX - r.left) / r.width;
       const py = (e.clientY - r.top) / r.height;
       card.classList.add("is-tilting");

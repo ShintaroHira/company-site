@@ -1,0 +1,171 @@
+/* ============ Motion (2026-12-18) ============
+   Small entrances that play once, each tied to what the section shows, on top of the page's existing reveals:
+   1. every section eyebrow: its two lines draw outwards from the word, the star first;
+   2. the sky-blue words of every section title (and of Why's title): one soft light passes over them once the
+      title has wiped in;
+   3. Strengths: each icon orb springs in on the photo's edge and sends out one ring;
+   4. Development & Support: each illustration floats up into its card (and lifts a little on hover);
+   5. Works: the Ray Kids phones slide up out of the panel; each case's icon tile pops in;
+   6. History: each year's dot sends out one ripple as it lights up, and the year catches the light;
+   7. the closing banner: the paper plane flies its orbit once, drawing its trail, and its halo pulses as it
+      lands (js/motion.js).
+   The Company card's own entrance is in css/company.css.
+   Only transform, opacity, clip-path and small background moves, all on small boxes; nothing loops. Everything
+   is inside prefers-reduced-motion: no-preference and needs the js class, so without motion or script the page
+   is unchanged. Loaded last; every rule starts with html.sky.js. Undo: remove the motion.css and motion.js
+   links (and company.css for the Company card). */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* ---------- 1. section eyebrows ---------- */
+  html.sky.js :is(#strengths, #services, #products, #works, #history, #team, #company, #contact, #industries) .section-label[data-anim],
+  html.sky.js .why .why__label[data-anim] {
+    filter: none;
+    transform: translateY(16px);
+  }
+  html.sky.js :is(#strengths, #services, #products, #works, #history, #team, #company, #contact, #industries) .section-label[data-anim].is-in,
+  html.sky.js .why .why__label[data-anim].is-in {
+    transform: none;
+  }
+  html.sky.js :is(#strengths, #services, #products, #works, #history, #team, #company, #contact, #industries) .section-label[data-anim]::before,
+  html.sky.js :is(#strengths, #services, #products, #works, #history, #team, #company, #contact, #industries) .section-label[data-anim]::after,
+  html.sky.js .why .why__label[data-anim]::before,
+  html.sky.js .why .why__label[data-anim]::after {
+    clip-path: inset(0 0 0 0); /* not none: an inset only animates to another inset */
+    transition: clip-path 1.1s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--d, 0ms) + 0.3s);
+  }
+  /* the line on the left grows leftwards from its star, the one on the right rightwards */
+  html.sky.js :is(#strengths, #services, #products, #works, #history, #team, #company, #contact, #industries) .section-label[data-anim]:not(.is-in)::before,
+  html.sky.js .why .why__label[data-anim]:not(.is-in)::before {
+    clip-path: inset(0 0 0 100%);
+  }
+  html.sky.js :is(#strengths, #services, #products, #works, #history, #team, #company, #contact, #industries) .section-label[data-anim]:not(.is-in)::after,
+  html.sky.js .why .why__label[data-anim]:not(.is-in)::after {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  /* ---------- 2. a light over the sky-blue title words ---------- */
+  html.sky.js :is(#strengths, #services, #products, #works, #history, #team, #company, #contact, #industries) .section-title .accent,
+  html.sky.js .why .why__accent,
+  html.sky.js #history .tl time {
+    background-image:
+      linear-gradient(100deg, rgb(191 228 253 / 0) 43%, rgb(191 228 253 / 0.85) 50%, rgb(191 228 253 / 0) 57%),
+      var(--sky-text-grad);
+    background-size: 300% 100%, 100% 100%;
+    background-position: 100% 0, 0 0;
+    background-repeat: no-repeat;
+  }
+  html.sky.js :is(#strengths, #services, #products, #works, #history, #team, #company, #contact, #industries) .section-title.is-in .accent,
+  html.sky.js .why .why__title.is-in .why__accent {
+    animation: hl-sheen 1.6s cubic-bezier(0.45, 0, 0.25, 1) 1.15s both;
+  }
+
+  /* ---------- 3. Strengths: the icon orbs ---------- */
+  html.sky.js .strengths .sx__card[data-anim=rise]:not(.is-in) .sx__icon {
+    opacity: 0;
+  }
+  html.sky.js .strengths .sx__card[data-anim=rise].is-in .sx__icon {
+    animation: hl-pop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--d, 0ms) + 0.7s) backwards;
+  }
+  html.sky.js .strengths .sx__card[data-anim=rise] .sx__icon::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border: 1.5px solid var(--sky-400);
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+  }
+  html.sky.js .strengths .sx__card[data-anim=rise].is-in .sx__icon::after {
+    animation: hl-ring 1.3s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--d, 0ms) + 1.05s);
+  }
+
+  /* ---------- 4. Development & Support: the illustrations ---------- */
+  html.sky.js .svc__card[data-anim=rise]:not(.is-in) .svc__icon {
+    opacity: 0;
+  }
+  html.sky.js .svc__card[data-anim=rise].is-in .svc__icon {
+    animation: hl-float-in 1.1s cubic-bezier(0.34, 1.4, 0.64, 1) calc(var(--d, 0ms) + 0.35s) backwards;
+  }
+  @media (hover: hover) {
+    html.sky.js .svc__card .svc__icon {
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    html.sky.js .svc__card.is-in:hover .svc__icon {
+      transform: translateY(-5px);
+    }
+  }
+
+  /* ---------- 5. Works ---------- */
+  html.sky.js .wk-case--feature[data-anim]:not(.is-in) .wk-phone {
+    opacity: 0;
+  }
+  html.sky.js .wk-case--feature[data-anim].is-in .wk-phone {
+    animation: hl-phone-up 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.45s backwards;
+  }
+  html.sky.js .wk-case--feature[data-anim].is-in .wk-phone--front {
+    animation-delay: 0.62s;
+  }
+  html.sky.js .wk-case[data-anim]:not(.wk-case--feature):not(.is-in) .wk-case__icon {
+    opacity: 0;
+  }
+  html.sky.js .wk-case[data-anim]:not(.wk-case--feature).is-in .wk-case__icon {
+    animation: hl-pop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s backwards;
+  }
+
+  /* ---------- 6. History ---------- */
+  html.sky.js #history .tl.is-in::before {
+    animation: hl-tl-ping 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.35s backwards;
+  }
+  html.sky.js #history .tl.is-in time {
+    animation: hl-sheen 1.5s cubic-bezier(0.45, 0, 0.25, 1) 0.6s both;
+  }
+
+  /* ---------- 7. the closing banner: the plane's halo as it lands (the flight: js/motion.js) ---------- */
+  /* while the plane flies, the orbit is drawn on its own layer, so the card's gradient and dot grid under it are not
+     redrawn on every frame */
+  html.sky.js .cta-band__orbit.is-flying {
+    will-change: transform;
+  }
+  html.sky.js .cta-band__glow {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  html.sky.js .cta-band__orbit.is-landed .cta-band__glow {
+    animation: hl-halo 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@keyframes hl-sheen {
+  from { background-position: 100% 0, 0 0; }
+  to { background-position: 0 0, 0 0; }
+}
+@keyframes hl-pop {
+  from { opacity: 0; transform: scale(0.45) rotate(-24deg); }
+  40% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hl-ring {
+  from { opacity: 0.85; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.75); }
+}
+@keyframes hl-float-in {
+  from { opacity: 0; transform: translateY(22px) scale(0.86); }
+  45% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hl-phone-up {
+  from { opacity: 0; transform: translateY(26cqw); }
+  25% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hl-tl-ping {
+  from { box-shadow: 0 0 0 1px var(--sky-400), 0 0 0 0 rgb(120 192 244 / 0.6); }
+  60% { box-shadow: 0 0 0 1px var(--sky-400), 0 0 0 18px rgb(120 192 244 / 0); }
+  to { box-shadow: 0 0 0 1px var(--sky-400), 0 0 0 6px rgb(120 192 244 / 0.2); }
+}
+@keyframes hl-halo {
+  from { opacity: 1; transform: scale(1); }
+  35% { opacity: 1; transform: scale(1.55); fill: rgb(255 255 255 / 0.3); }
+  to { opacity: 1; transform: scale(1); }
+}
