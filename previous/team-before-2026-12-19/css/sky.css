@@ -1,0 +1,2189 @@
+/* ============ Sky redesign (2026-12-18) ============
+   The top page, apart from the main visual, the footer and the opening, in the style of the reference site the client
+   chose (meteornova.co.jp), recoloured to white and light sky blue:
+   - a fixed backdrop behind the page: white to pale sky, a sky dot grid, Japan in dots (it replaced three wide faint
+     rings on 2026-12-18), a few slow meteors;
+   - a page-wide decoration layer: soft sky blobs, wave bands with a thin line, light streaks (static, no animation);
+   - sections without opaque grounds; some carry a translucent sky tone that fades in and out;
+   - shared headings: a spaced English eyebrow between gradient lines and four-point stars, a Mincho title with
+     sky-gradient accents, a short lead;
+   - white cards with thin sky borders and soft blue shadows, serif numerals in a sky gradient, pill tags and buttons.
+   Loaded last. Every rule starts with html.sky (the class is on <html> in index.html), and the shared heading rules
+   go through the section ids, so they win over the older per-section rules without !important (except where the
+   site-wide gothic font rule in typography.css needs it).
+   Markup added in index.html: the class on <html>, the backdrop (.sky-backdrop, blob shapes as <symbol>s) before the
+   header, and the decoration layer (.sky-flow) as the first child of <main>; all aria-hidden, no text.
+   Undo: remove the sky.css link and the class; the whole page before the change is in previous/sky-before-2026-12-18/. */
+
+html.sky {
+  --sky-ink: #0f2446;
+  --sky-text: #3b4b68;
+  --sky-muted: #6b7a94;
+  --sky-50: #f5faff;
+  --sky-100: #e8f4fe;
+  --sky-200: #d3eafc;
+  --sky-300: #afd9fa;
+  --sky-400: #78c0f4;
+  --sky-500: #45a6ec;
+  --sky-600: #2389db;
+  --sky-700: #196cbc;
+  --sky-800: #12518f;
+  --sky-line: rgb(118 184 236 / 0.4);
+  --sky-hair: rgb(118 184 236 / 0.28);
+  --sky-text-grad: linear-gradient(100deg, #1767c4 0%, #2f95e6 45%, #57b6f2 60%, #1d78d2 100%);
+  --sky-btn-grad: linear-gradient(120deg, #1a72cf 0%, #2b8fe2 45%, #5cbaf4 100%);
+  --sky-card: linear-gradient(180deg, #ffffff 0%, #fafdff 100%);
+  /* cards: a white inner edge and a fine sky line just outside it (the shadow's first ring), so every card reads
+     as lit glass; a long soft blue shadow under it and a short one at its foot */
+  --sky-card-border: rgb(255 255 255 / 0.95);
+  --sky-card-shadow: 0 0 0 1px rgb(150 198 240 / 0.42), 0 30px 60px -36px rgb(28 104 190 / 0.46), 0 6px 16px -8px rgb(28 104 190 / 0.1);
+  --sky-card-shadow-hover: 0 0 0 1px rgb(104 178 240 / 0.62), 0 36px 64px -34px rgb(28 104 190 / 0.56), 0 8px 18px -8px rgb(28 104 190 / 0.13);
+  --sky-radius: 22px;
+  --sky-tone: linear-gradient(180deg, rgb(226 241 254 / 0) 0%, rgb(226 241 254 / 0.78) 14%, rgb(226 241 254 / 0.78) 86%, rgb(226 241 254 / 0) 100%);
+  --sky-tone-ice: linear-gradient(180deg, rgb(240 248 255 / 0) 0%, rgb(240 248 255 / 0.9) 14%, rgb(240 248 255 / 0.9) 86%, rgb(240 248 255 / 0) 100%);
+  --sky-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0C8.6 5.2 10.8 7.4 16 8C10.8 8.6 8.6 10.8 8 16C7.4 10.8 5.2 8.6 0 8C5.2 7.4 7.4 5.2 8 0Z' fill='%232a8fe0'/%3E%3C/svg%3E");
+}
+html.sky body {
+  background: #f7fbff;
+}
+
+/* ================= backdrop (fixed) ================= */
+.sky-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, rgb(60 148 228 / 0.17) 1.2px, rgb(60 148 228 / 0) 1.6px) 0 0 / 30px 30px,
+    radial-gradient(50% 60% at 88% 16%, rgb(166 216 250 / 0.34), rgb(166 216 250 / 0) 70%),
+    radial-gradient(46% 56% at 6% 84%, rgb(196 230 252 / 0.36), rgb(196 230 252 / 0) 70%),
+    linear-gradient(160deg, #ffffff 0%, #f6fbff 55%, #eaf5fe 100%);
+}
+/* Japan in dots (2026-12-18; it replaces three wide faint rings). The map (assets/backgrounds/japan-dots.svg,
+   made from Natural Earth's public-domain coastlines, Mercator) is a lattice whose pitch divides the grid's 30 px:
+   10 px here, 6 px on small screens (japan-dots-s.svg). Its corner is put on the grid's step, so the sea keeps the
+   grid and the land is the grid made denser; the map's dots that fall on a grid dot are drawn so that the two
+   together look like every other dot. Centred on the four main islands (vertically on the small viewport height,
+   so a phone's sliding toolbar does not move it); the Ryukyu chain runs off toward the lower left. Tokyo: a deeper
+   dot in a fine ring, with a slow ripple (.sky-map__pulse). */
+.sky-map {
+  --map-w: 1060px;
+  --map-h: 1070px;
+  --map-cx: 656px; /* the main islands' centre in the map */
+  --map-cy: 382px;
+  position: absolute;
+  left: calc(50% - var(--map-cx));
+  left: round(nearest, 50% - var(--map-cx), 30px);
+  top: calc(47% - var(--map-cy));
+  top: calc(47svh - var(--map-cy));
+  top: round(nearest, 47svh - var(--map-cy), 30px);
+  width: var(--map-w);
+  height: var(--map-h);
+}
+.sky-map img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.sky-map__pulse {
+  position: absolute;
+  left: 64.623%;
+  top: 50%;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  border: 1px solid rgb(31 128 214 / 0.55);
+  border-radius: 50%;
+  opacity: 0;
+  animation: sky-map-pulse 7s cubic-bezier(0.22, 0.61, 0.36, 1) 1.2s infinite;
+}
+/* one ripple of 2.7 s every 7 s: between ripples nothing changes, so nothing is redrawn */
+@keyframes sky-map-pulse {
+  0% { opacity: 0; transform: scale(0.18); }
+  4% { opacity: 0.9; }
+  38% { opacity: 0; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1); }
+}
+@media (max-width: 1023px), (max-height: 639px) {
+  .sky-map {
+    --map-w: 636px;
+    --map-h: 642px;
+    --map-cx: 394px;
+    --map-cy: 229px;
+  }
+  .sky-map__pulse {
+    width: 32px;
+    height: 32px;
+    margin: -16px 0 0 -16px;
+  }
+}
+/* a phone is narrower than the islands: Kyushu stays on the screen, the far north-east runs off it */
+@media (max-width: 559px) {
+  .sky-map {
+    --map-cx: 354px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sky-map__pulse {
+    display: none;
+  }
+}
+/* meteors: a bright head and a fading tail that cross a short stretch every 15 s, one after another */
+.sky-meteors span {
+  position: absolute;
+  width: 170px;
+  height: 2px;
+  border-radius: 2px;
+  opacity: 0;
+  transform-origin: 0 50%;
+  transform: rotate(-32deg);
+  background: linear-gradient(90deg, #2a8fe0 0%, #5fb6f2 10%, rgb(95 182 242 / 0.5) 45%, rgb(95 182 242 / 0) 100%);
+  animation: sky-meteor 15s linear var(--d, 0s) infinite;
+}
+.sky-meteors span::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  translate: 0 -50%;
+  background: radial-gradient(circle, #ffffff 0%, #8fd0fb 60%, #2a8fe0 100%);
+  box-shadow: 0 0 9px 3px rgb(110 190 248 / 0.55);
+}
+.sky-meteors .is-pale {
+  background: linear-gradient(90deg, #6cbcf3 0%, #a6dbfb 10%, rgb(166 219 251 / 0.5) 45%, rgb(166 219 251 / 0) 100%);
+}
+@keyframes sky-meteor {
+  0% { opacity: 0; transform: rotate(-32deg) translateX(0); }
+  2% { opacity: 1; }
+  12% { opacity: 0; transform: rotate(-32deg) translateX(-560px); }
+  100% { opacity: 0; transform: rotate(-32deg) translateX(-560px); }
+}
+@media (max-width: 1023px) {
+  .sky-meteors span {
+    width: 120px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sky-meteors {
+    display: none;
+  }
+}
+
+/* ================= decoration layer (scrolls with the page, under the sections) ================= */
+html.sky main {
+  position: relative;
+}
+.sky-flow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sky-blob {
+  position: absolute;
+  width: var(--w, 40vw);
+  min-width: 300px;
+  height: auto;
+  aspect-ratio: 1;
+  translate: 0 -50%;
+}
+.sky-blob--sky { fill: rgb(170 214 250 / 0.3); }
+.sky-blob--ice { fill: rgb(206 232 253 / 0.5); }
+.sky-blob--aqua { fill: rgb(176 226 247 / 0.3); }
+.sky-band {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: clamp(240px, 30vw, 500px);
+  translate: 0 -50%;
+}
+.sky-band__fill {
+  fill: rgb(200 230 252 / 0.36);
+}
+.sky-band__line {
+  fill: none;
+  stroke: rgb(60 150 228 / 0.42);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+/* light streaks: thin lines and soft pills at 55 degrees */
+.sky-streak,
+.sky-pill {
+  position: absolute;
+  rotate: 55deg;
+  border-radius: 2px;
+}
+.sky-streak {
+  width: 2px;
+  height: 280px;
+  background: linear-gradient(180deg, rgb(42 143 224 / 0) 0%, rgb(42 143 224 / 0.7) 55%, rgb(42 143 224 / 0) 100%);
+}
+.sky-streak.is-pale {
+  background: linear-gradient(180deg, rgb(120 196 246 / 0) 0%, rgb(120 196 246 / 0.75) 55%, rgb(120 196 246 / 0) 100%);
+}
+.sky-pill {
+  width: 18px;
+  height: 80px;
+  border-radius: 18px;
+  opacity: 0.32;
+  background: linear-gradient(180deg, #d9effe, #4aa7ea);
+}
+.sky-pill.is-mid {
+  background: linear-gradient(180deg, #e6f5ff, #7fc6f4);
+}
+@media (max-width: 767px) {
+  .sky-streak {
+    height: 170px;
+  }
+  .sky-pill {
+    width: 12px;
+    height: 52px;
+  }
+}
+
+/* ================= sections: no opaque grounds; tones that fade in and out ================= */
+html.sky main > section:not(.hero) {
+  background: none;
+}
+html.sky main > section:not(.hero)::before,
+html.sky main > section:not(.hero)::after {
+  content: none;
+}
+html.sky .why__bg,
+html.sky main .sbg {
+  display: none;
+}
+html.sky :is(#strengths, #history, #contact) {
+  background: var(--sky-tone);
+}
+html.sky :is(#products, #company) {
+  background: var(--sky-tone-ice);
+}
+html.sky main > .section {
+  padding-block: clamp(80px, 8vw, 116px);
+}
+
+/* ================= shared headings ================= */
+html.sky :is(#strengths, #services, #products, #works, #history, #team, #company, #contact, #industries) .section-head {
+  max-width: 880px;
+  margin-bottom: clamp(40px, 4.4vw, 60px);
+}
+html.sky :is(#strengths, #services, #products, #works, #history, #team, #company, #contact, #industries) .section-label,
+html.sky .why .why__label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: "Montserrat", "Noto Sans JP", sans-serif !important;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  word-spacing: 0;
+  text-transform: uppercase;
+  color: var(--sky-700);
+  text-shadow: none;
+}
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  html.sky :is(#strengths, #services, #products, #works, #history, #team, #company, #contact, #industries) .section-label,
+  html.sky .why .why__label {
+    background: var(--sky-text-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+/* a line that fades in, then a four-point star; mirrored on the right. The extra margin on the left balances the
+   spacing after the last letter, so the word sits exactly in the middle */
+html.sky :is(#strengths, #services, #products, #works, #history, #team, #company, #contact, #industries) .section-label::before,
+html.sky :is(#strengths, #services, #products, #works, #history, #team, #company, #contact, #industries) .section-label::after,
+html.sky .why .why__label::before,
+html.sky .why .why__label::after {
+  content: "";
+  display: block;
+  flex: none;
+  width: 72px;
+  height: 12px;
+  margin: 0;
+  border-radius: 0;
+  opacity: 1;
+  background:
+    var(--sky-star) right center / 10px 10px no-repeat,
+    linear-gradient(90deg, rgb(42 143 224 / 0), #2a8fe0) left center / calc(100% - 18px) 1px no-repeat;
+}
+html.sky :is(#strengths, #services, #products, #works, #history, #team, #company, #contact, #industries) .section-label::before,
+html.sky .why .why__label::before {
+  margin-right: 0.32em;
+}
+html.sky :is(#strengths, #services, #products, #works, #history, #team, #company, #contact, #industries) .section-label::after,
+html.sky .why .why__label::after {
+  background:
+    var(--sky-star) left center / 10px 10px no-repeat,
+    linear-gradient(270deg, rgb(42 143 224 / 0), #2a8fe0) right center / calc(100% - 18px) 1px no-repeat;
+}
+html.sky :is(#strengths, #services, #products, #works, #history, #team, #company, #contact, #industries) .section-label span,
+html.sky .why .why__label span {
+  display: none;
+}
+
+html.sky :is(#strengths, #services, #products, #works, #history, #team, #company, #contact, #industries) .section-title,
+html.sky .why .why__title {
+  margin-top: 16px;
+  font-size: 36px;
+  line-height: 1.5;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--sky-ink);
+  text-shadow: none;
+}
+html.sky :is(#strengths, #services, #products, #works, #history, #team, #company, #contact, #industries) .section-title .accent,
+html.sky .why .why__accent {
+  color: var(--sky-700);
+  background: var(--sky-text-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+html.sky :is(#strengths, #services, #products, #works, #history, #team, #company, #contact, #industries) .title-rule {
+  display: none;
+}
+html.sky :is(#strengths, #services, #products, #works, #history, #team, #company, #contact, #industries) .section-desc {
+  max-width: 760px;
+  margin: 16px auto 0;
+  font-size: 15px;
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+  color: var(--sky-text);
+}
+
+@media (max-width: 1199px) {
+  html.sky :is(#strengths, #services, #products, #works, #history, #team, #company, #contact, #industries) .section-title,
+  html.sky .why .why__title {
+    font-size: 30px;
+    line-height: 1.5;
+  }
+}
+@media (max-width: 599px) {
+  html.sky :is(#strengths, #services, #products, #works, #history, #team, #company, #contact, #industries) .section-label,
+  html.sky .why .why__label {
+    gap: 8px;
+    font-size: 12px;
+    letter-spacing: 0.26em;
+  }
+  html.sky :is(#strengths, #services, #products, #works, #history, #team, #company, #contact, #industries) .section-label::before,
+  html.sky :is(#strengths, #services, #products, #works, #history, #team, #company, #contact, #industries) .section-label::after,
+  html.sky .why .why__label::before,
+  html.sky .why .why__label::after {
+    width: 44px;
+  }
+  html.sky :is(#strengths, #services, #products, #works, #history, #team, #company, #contact, #industries) .section-label::before,
+  html.sky .why .why__label::before {
+    margin-right: 0.26em;
+  }
+  html.sky :is(#strengths, #services, #products, #works, #history, #team, #company, #contact, #industries) .section-title,
+  html.sky .why .why__title {
+    margin-top: 12px;
+    font-size: min(24px, calc((100vw - 32px) / 12.5));
+    line-height: 1.55;
+    letter-spacing: 0.02em;
+  }
+  html.sky :is(#strengths, #services, #products, #works, #history, #team, #company, #contact, #industries) .section-desc {
+    font-size: 14px;
+    text-align: left;
+  }
+}
+
+/* ================= 01 Why ================= */
+html.sky .why {
+  background: none;
+}
+html.sky .why .why__inner {
+  padding: clamp(80px, 8vw, 112px) 0 52px;
+}
+html.sky .why .why__title {
+  font-size: 36px;
+  line-height: 1.55;
+}
+html.sky .why .why__accent {
+  margin-right: 4px;
+  font-size: 42px;
+  line-height: 1;
+}
+html.sky .why .why__rule {
+  display: none;
+}
+html.sky .why .why__panel {
+  margin-top: 44px;
+  border: 1px solid var(--sky-card-border);
+  border-radius: 24px;
+  background: var(--sky-card);
+  box-shadow: var(--sky-card-shadow);
+}
+html.sky .why .why__card {
+  border-color: rgb(214 234 251 / 0.9);
+  background: linear-gradient(180deg, #ffffff, #f4f9ff);
+}
+@media (max-width: 1199px) {
+  html.sky .why .why__title {
+    font-size: 30px;
+  }
+  html.sky .why .why__accent {
+    font-size: 36px;
+  }
+  html.sky .why .why__panel {
+    margin-top: 36px;
+  }
+}
+@media (max-width: 599px) {
+  html.sky .why .why__inner {
+    padding: 64px 0 40px;
+  }
+  html.sky .why .why__title {
+    font-size: min(22px, calc((100vw - 32px) / 15.2));
+    line-height: 1.55;
+  }
+  html.sky .why .why__accent {
+    font-size: min(27px, calc((100vw - 32px) / 12.4));
+  }
+  html.sky .why .why__panel {
+    margin-top: 28px;
+    border-radius: 18px;
+  }
+}
+
+/* ================= 02 Strengths ================= */
+html.sky .strengths .sx__card,
+html.sky .strengths .sx__card--feature {
+  padding: 0;
+  border: 1px solid var(--sky-card-border);
+  border-radius: var(--sky-radius);
+  background: var(--sky-card);
+  box-shadow: var(--sky-card-shadow);
+  transition: box-shadow 0.35s ease, border-color 0.35s ease;
+}
+html.sky .strengths .sx__card:hover {
+  border-color: rgb(120 190 245 / 0.75);
+  box-shadow: var(--sky-card-shadow-hover);
+}
+html.sky .strengths .sx__media,
+html.sky .strengths .sx__card--feature .sx__media {
+  overflow: hidden;
+  border-radius: calc(var(--sky-radius) - 1px) calc(var(--sky-radius) - 1px) 0 0;
+  background: var(--sky-100);
+}
+html.sky .strengths .sx__media img {
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+html.sky .strengths .sx__card:hover .sx__media img {
+  transform: scale(1.04);
+}
+/* a soft sky wash over the photo's lower edge, so the orb sits on a calm ground */
+html.sky .strengths .sx__media::after,
+html.sky .strengths .sx__card--feature .sx__media::after {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0) 55%, rgb(232 244 254 / 0.55) 100%);
+  box-shadow: none;
+}
+/* the icon on a glass sky orb, over the photo's lower-left edge */
+html.sky .strengths .sx__icon {
+  width: 62px;
+  height: 62px;
+  margin: -31px 0 0 24px;
+  border: 1px solid rgb(126 190 242 / 0.6);
+  background:
+    radial-gradient(circle at 32% 26%, #ffffff 0%, rgb(255 255 255 / 0) 42%),
+    radial-gradient(circle at 62% 74%, #cfe7fc 0%, #e9f5ff 58%, #fbfdff 100%);
+  box-shadow: inset 0 -6px 14px rgb(42 120 200 / 0.14), inset 0 2px 4px #fff, 0 12px 24px -10px rgb(30 110 200 / 0.42);
+  color: var(--sky-700);
+}
+html.sky .strengths .sx__icon svg {
+  width: 27px;
+  height: 27px;
+}
+html.sky .strengths .sx__body,
+html.sky .strengths .sx__card--feature .sx__body {
+  padding: 14px 26px 24px;
+}
+/* 「01」 in the titles' serif, a sky gradient */
+html.sky .strengths .sx__no {
+  align-self: center;
+  height: auto;
+  margin-right: 12px;
+  font-family: "Shippori Mincho B1", "Noto Serif JP", serif !important;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--sky-700);
+  background: var(--sky-text-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+html.sky .strengths .sx__no::after {
+  content: none;
+}
+html.sky .strengths .sx__title,
+html.sky .strengths .sx__card--feature .sx__title {
+  font-size: 19px;
+  line-height: 1.45;
+  color: var(--sky-ink);
+}
+html.sky .strengths .sx__en {
+  margin-top: 8px;
+  font-family: "Montserrat", "Noto Sans JP", sans-serif !important;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--sky-500);
+}
+html.sky .strengths .sx__text,
+html.sky .strengths .sx__card--feature .sx__text {
+  margin: 12px 0 18px;
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--sky-text);
+}
+/* the figure bar: a pale sky panel with a hairline, the figure in serif */
+html.sky .strengths .sx__proof,
+html.sky .strengths .sx__card--feature .sx__proof {
+  padding: 11px 14px 12px;
+  border: 1px solid rgb(178 216 246 / 0.6);
+  border-radius: 14px;
+  background: linear-gradient(180deg, #f3f9ff, #e8f3fe);
+  color: var(--sky-muted);
+}
+html.sky .strengths .sx__proof-fig,
+html.sky .strengths .sx__card--feature .sx__proof-fig {
+  font-family: "Shippori Mincho B1", "Noto Serif JP", serif !important;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--sky-800);
+}
+html.sky .strengths .sx__proof-fig *,
+html.sky .strengths .sx__card--feature .sx__proof-fig * {
+  font-family: inherit !important;
+}
+html.sky .strengths .sx__proof-to,
+html.sky .strengths .sx__card--feature .sx__proof-to {
+  color: var(--sky-700);
+}
+html.sky .strengths .sx__proof-from,
+html.sky .strengths .sx__card--feature .sx__proof-from {
+  font-weight: 500;
+  color: #8a97ab;
+}
+html.sky .strengths .sx__proof-fig i,
+html.sky .strengths .sx__card--feature .sx__proof-fig i {
+  color: var(--sky-500);
+}
+html.sky .strengths .sx__proof-cap {
+  font-size: 12px;
+}
+@media (max-width: 899px) {
+  html.sky .strengths .sx__body,
+  html.sky .strengths .sx__card--feature .sx__body {
+    padding: 12px 20px 20px;
+  }
+  html.sky .strengths .sx__no {
+    font-size: 24px;
+  }
+}
+@media (max-width: 599px) {
+  html.sky .strengths .sx__icon {
+    width: 54px;
+    height: 54px;
+    margin: -27px 0 0 18px;
+  }
+  html.sky .strengths .sx__icon svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* ================= 03 Development & Support ================= */
+html.sky .svc__card {
+  padding: 24px 22px;
+  border: 1px solid var(--sky-card-border);
+  border-radius: var(--sky-radius);
+  background:
+    radial-gradient(120% 64% at 100% 0%, rgb(196 228 252 / 0.75), rgb(196 228 252 / 0) 62%),
+    var(--sky-card);
+  box-shadow: var(--sky-card-shadow);
+  transition: box-shadow 0.35s ease, border-color 0.35s ease;
+}
+@media (hover: hover) {
+  html.sky .svc__card:hover,
+  html.sky .svc__card:not(.svc__card--alert):hover {
+    border-color: rgb(120 190 245 / 0.8);
+    box-shadow: var(--sky-card-shadow-hover);
+  }
+}
+html.sky .svc__head {
+  padding-bottom: 14px;
+  color: var(--sky-700);
+}
+/* SERVICE in spaced capitals, the number in the titles' serif with a sky gradient */
+html.sky .svc__no {
+  align-items: baseline;
+  gap: 10px;
+  font-family: "Shippori Mincho B1", "Noto Serif JP", serif !important;
+  font-size: 28px;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--sky-700);
+  background: var(--sky-text-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+html.sky .svc__no span {
+  font-family: "Montserrat", "Noto Sans JP", sans-serif !important;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  -webkit-text-fill-color: var(--sky-600);
+  color: var(--sky-600);
+}
+html.sky .svc__title {
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--sky-ink);
+}
+html.sky .svc__text {
+  margin-top: 10px;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: var(--sky-text);
+}
+html.sky .svc__foot {
+  margin-top: 18px;
+}
+html.sky .svc__tags {
+  padding: 8px 10px;
+  border: 1px solid rgb(196 226 250 / 0.8);
+  border-radius: 12px;
+  background: linear-gradient(180deg, #f5faff, #edf6ff);
+  font-size: 12px;
+  color: var(--sky-text);
+}
+html.sky .svc__tags-label {
+  padding: 2px 9px 3px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgb(120 186 240 / 0.6);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--sky-700);
+}
+html.sky .svc__actions {
+  margin-top: 16px;
+}
+html.sky .svc__card .svc__btn {
+  min-height: 42px;
+  border: 1px solid rgb(69 166 236 / 0.75);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 13.5px;
+  letter-spacing: 0.1em;
+  color: var(--sky-700);
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+html.sky .svc__card:not(.svc__card--alert):has(.svc__btn:focus-visible) .svc__btn {
+  border-color: transparent;
+  background: var(--sky-btn-grad);
+  color: #fff;
+}
+@media (hover: hover) {
+  html.sky .svc__card:not(.svc__card--alert):hover .svc__btn,
+  html.sky .svc__card--alert .svc__btn:hover {
+    border-color: transparent;
+    background: var(--sky-btn-grad);
+    box-shadow: 0 10px 20px -10px rgb(30 110 200 / 0.6);
+    color: #fff;
+  }
+}
+/* 03, the urgent service: a stronger sky border and glow; the 緊急 badge stays the one warm accent */
+html.sky .svc__card--alert {
+  border: 1.5px solid rgb(69 166 236 / 0.85);
+  background:
+    radial-gradient(130% 70% at 100% 0%, rgb(168 214 250 / 0.85), rgb(168 214 250 / 0) 64%),
+    linear-gradient(180deg, #ffffff 0%, #ffffff 40%, #eef7ff 100%);
+  box-shadow: 0 0 0 4px rgb(120 190 245 / 0.14), var(--sky-card-shadow);
+}
+html.sky .svc__card--alert .svc__head {
+  color: var(--sky-700);
+}
+html.sky .svc__card--alert .svc__no::after {
+  font-family: "Noto Sans JP", sans-serif !important;
+  font-size: 11px;
+  background: #e2552b;
+  -webkit-text-fill-color: #fff;
+  color: #fff;
+}
+html.sky .svc__card--alert .svc__tags {
+  background: linear-gradient(180deg, #f5faff, #edf6ff);
+}
+html.sky .svc__card--alert .svc__tags-label {
+  background: #fff;
+  color: var(--sky-700);
+}
+html.sky .svc__card--alert .svc__actions {
+  gap: 6px;
+  margin-top: 10px;
+}
+html.sky .svc__card--alert .svc__btn,
+html.sky .svc__card--alert .svc__btn + .svc__btn {
+  min-height: 38px;
+  border: 1px solid rgb(69 166 236 / 0.75);
+  border-radius: 999px;
+  color: var(--sky-700);
+}
+html.sky .svc__card--alert .svc__btn:focus-visible {
+  outline: 2px solid var(--sky-600);
+  border-color: transparent;
+  background: var(--sky-btn-grad);
+  color: #fff;
+}
+
+/* ================= 04 Products ================= */
+html.sky .prd__card,
+html.sky .prd__card--hoiku {
+  border-radius: 26px;
+  background: var(--sky-card);
+  box-shadow: inset 0 0 0 1px #fff, var(--sky-card-shadow);
+}
+html.sky .prd__stage,
+html.sky .prd__card--hoiku .prd__stage {
+  border-radius: 20px;
+}
+/* the wave along the foot of both scenes in sky */
+html.sky .prd__card--diet .prd__stage::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 556 90' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='w' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.9'/%3E%3Cstop offset='.5' stop-color='%23fff'/%3E%3C/linearGradient%3E%3ClinearGradient id='t' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23cfe3fb' stop-opacity='.95'/%3E%3Cstop offset='1' stop-color='%23cfe3fb' stop-opacity='.55'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 28C60 20 110 34 180 56S310 72 410 64 520 38 556 34V90H0Z' fill='url(%23t)'/%3E%3Cpath d='M0 46C60 38 110 54 180 74S310 88 410 80 520 56 556 52V90H0Z' fill='url(%23w)'/%3E%3Cpath d='M0 46C60 38 110 54 180 74S310 88 410 80 520 56 556 52' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E");
+}
+html.sky .prd__tag {
+  font-family: "Montserrat", "Noto Sans JP", sans-serif !important;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--sky-600);
+}
+html.sky .prd__name h3 {
+  font-family: "Shippori Mincho B1", "Noto Serif JP", serif !important;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--sky-ink);
+}
+html.sky .prd__icon {
+  box-shadow: 0 0 0 1px rgb(180 217 246 / 0.7), 0 10px 20px -10px rgb(28 104 190 / 0.4);
+}
+html.sky .prd__catch {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--sky-700);
+}
+html.sky .prd__text {
+  font-size: 14px;
+  color: var(--sky-text);
+}
+html.sky .prd__points,
+html.sky .prd__card--diet .prd__points {
+  border: 1px solid rgb(196 226 250 / 0.8);
+  border-radius: 16px;
+  background: linear-gradient(135deg, #f1f8ff, #e7f3fe);
+}
+html.sky .prd__points li {
+  font-size: 14.5px;
+  color: var(--sky-ink);
+}
+html.sky .prd__points li::before,
+html.sky .prd__card--diet .prd__points li::before {
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.2 8.4 6.9 11 11.9 5.6' fill='none' stroke='%232389db' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 66% no-repeat;
+  box-shadow: inset 0 0 0 1px rgb(120 186 240 / 0.55);
+}
+html.sky .prd__meta {
+  border-left-color: var(--sky-300);
+  color: var(--sky-muted);
+}
+html.sky .prd__actions .btn,
+html.sky .prd__card--diet .prd__actions .btn {
+  border-radius: 999px;
+  background: var(--sky-btn-grad);
+  box-shadow: 0 14px 26px -14px rgb(28 104 190 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.3);
+  font-size: 15px;
+}
+html.sky .prd__actions .btn::before,
+html.sky .prd__card--diet .prd__actions .btn::before {
+  background: var(--sky-800);
+}
+html.sky .prd__link,
+html.sky .prd__card--diet .prd__link {
+  font-size: 14px;
+  color: var(--sky-700);
+  background-image: linear-gradient(90deg, var(--sky-500), var(--sky-300));
+}
+html.sky .prd__note {
+  border: 1px solid var(--sky-card-border);
+  background: linear-gradient(180deg, #ffffff, #f2f9ff);
+  box-shadow: var(--sky-card-shadow);
+  font-size: 15px;
+  color: var(--sky-ink);
+}
+html.sky .prd__note-icon {
+  fill: var(--sky-600);
+}
+@media (max-width: 599px) {
+  html.sky .prd__name h3 {
+    font-size: 24px;
+  }
+  html.sky .prd__catch {
+    font-size: 16px;
+  }
+  html.sky .prd__note {
+    font-size: 14px;
+  }
+}
+
+/* ================= 05 Works ================= */
+html.sky .wk-case {
+  border: 1px solid var(--sky-card-border);
+  border-radius: var(--sky-radius);
+  background: var(--sky-card);
+  box-shadow: var(--sky-card-shadow);
+  transition: box-shadow 0.35s ease, border-color 0.35s ease;
+}
+@media (hover: hover) {
+  html.sky .wk-case:not(.wk-case--feature):hover {
+    border-color: rgb(120 190 245 / 0.8);
+    box-shadow: var(--sky-card-shadow-hover);
+  }
+}
+html.sky .wk-case__icon {
+  border: 1px solid rgb(150 204 246 / 0.6);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 30% 24%, #ffffff 0%, rgb(255 255 255 / 0) 46%),
+    radial-gradient(circle at 64% 76%, #cfe7fc 0%, #eaf5ff 60%, #fbfdff 100%);
+  box-shadow: inset 0 -5px 12px rgb(42 120 200 / 0.12), 0 10px 20px -12px rgb(30 110 200 / 0.45);
+  color: var(--sky-700);
+}
+html.sky .wk-case__meta {
+  color: var(--sky-ink);
+}
+/* the case number in the titles' serif, sky */
+html.sky .wk-case__meta::before {
+  background-image: linear-gradient(var(--sky-300), var(--sky-300));
+  font-family: "Shippori Mincho B1", "Noto Serif JP", serif !important;
+  font-weight: 800;
+  color: var(--sky-600);
+}
+html.sky .wk-chip {
+  border: 1px solid rgb(120 186 240 / 0.55);
+  border-radius: 999px;
+  background: #f4faff;
+  color: var(--sky-700);
+}
+html.sky .wk-case__go {
+  border: 1px solid rgb(120 186 240 / 0.55);
+  background: #fff;
+  color: var(--sky-600);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+@media (hover: hover) {
+  html.sky .wk-case:hover .wk-case__go {
+    border-color: transparent;
+    background: var(--sky-btn-grad);
+    color: #fff;
+  }
+}
+html.sky .wk-case__title {
+  color: var(--sky-ink);
+}
+html.sky .wk-case__text {
+  color: var(--sky-text);
+}
+html.sky .wk-case__link {
+  color: var(--sky-700);
+}
+html.sky .wk-case__link:hover {
+  color: var(--sky-800);
+}
+
+/* the featured case: light, the text on white to sky, the phones on their soft room that fades into the card */
+html.sky .wk-case--feature {
+  border: 1px solid var(--sky-card-border);
+  border-radius: 26px;
+  background:
+    radial-gradient(60% 90% at 0% 0%, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0) 70%),
+    linear-gradient(110deg, #ffffff 0%, #f3f9ff 45%, #e2f1fe 100%);
+  box-shadow: var(--sky-card-shadow);
+  color: var(--sky-ink);
+}
+html.sky .wk-feat__visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #f1f8ff 0%, rgb(241 248 255 / 0) 34%), linear-gradient(0deg, rgb(226 241 254 / 0.6) 0%, rgb(226 241 254 / 0) 30%);
+}
+html.sky .wk-case--feature .wk-case__meta {
+  color: var(--sky-700);
+}
+html.sky .wk-case--feature .wk-case__meta::before {
+  background-image: linear-gradient(var(--sky-300), var(--sky-300));
+  font-family: "Shippori Mincho B1", "Noto Serif JP", serif !important;
+  color: var(--sky-600);
+}
+html.sky .wk-case--feature .wk-case__title {
+  font-family: "Shippori Mincho B1", "Noto Serif JP", serif !important;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  color: var(--sky-ink);
+}
+html.sky .wk-case--feature .wk-case__text {
+  font-size: 14.5px;
+  color: var(--sky-text);
+}
+html.sky .wk-feat__btn {
+  border-radius: 999px;
+  padding-inline: 22px;
+  background: var(--sky-btn-grad);
+  box-shadow: 0 14px 26px -14px rgb(28 104 190 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.3);
+  color: #fff;
+}
+html.sky .wk-feat__btn:hover {
+  background: linear-gradient(120deg, #155fb3 0%, #2484d6 45%, #4aaeee 100%);
+  color: #fff;
+}
+html.sky .wk-feat__link {
+  background-image: linear-gradient(90deg, var(--sky-500), var(--sky-300));
+  color: var(--sky-700);
+}
+html.sky .wk-feat__link:hover {
+  background-image: linear-gradient(var(--sky-700), var(--sky-700));
+  color: var(--sky-800);
+}
+html.sky .wk-feat__btn:focus-visible,
+html.sky .wk-feat__link:focus-visible {
+  outline-color: var(--sky-600);
+}
+html.sky .wk-feat__metric {
+  background-image: linear-gradient(90deg, rgb(118 184 236 / 0.55) 70%, rgb(118 184 236 / 0));
+}
+html.sky .wk-feat__cal {
+  stroke: var(--sky-600);
+}
+html.sky .wk-feat__big {
+  font-family: "Shippori Mincho B1", "Noto Serif JP", serif !important;
+  font-weight: 800;
+  color: var(--sky-700);
+}
+html.sky .wk-feat__big b {
+  font-family: inherit !important;
+  font-weight: 800;
+  background: var(--sky-text-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+html.sky .wk-feat__note {
+  color: var(--sky-muted);
+}
+@media (max-width: 899px) {
+  html.sky .wk-feat__visual::before {
+    background: linear-gradient(0deg, rgb(226 241 254 / 0.6) 0%, rgb(226 241 254 / 0) 30%);
+  }
+}
+@media (max-width: 599px) {
+  html.sky .wk-case--feature .wk-case__title {
+    font-size: 22px;
+  }
+}
+
+/* ================= 05 Works: industries ================= */
+/* the index of industries: a white bar with sky hairlines; the chosen one is a sky pill */
+html.sky #industries .ind__tab {
+  border-color: rgb(184 219 247 / 0.8);
+  box-shadow: 0 8px 16px -12px rgb(28 104 190 / 0.4);
+  color: var(--sky-ink);
+}
+html.sky #industries .ind__tab-no {
+  font-family: "Montserrat", sans-serif !important;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--sky-600);
+}
+html.sky #industries .ind__tab:hover {
+  border-color: rgb(120 192 244 / 0.8);
+  background: var(--sky-50);
+  color: var(--sky-ink);
+}
+html.sky #industries .ind__tab[aria-selected="true"],
+html.sky #industries .ind__tab[aria-selected="true"]:hover {
+  border-color: transparent;
+  background: linear-gradient(160deg, #2b8fe2 0%, #1a72cf 55%, #165fb5 100%);
+  box-shadow: 0 12px 22px -12px rgb(28 104 190 / 0.8), inset 0 1px 0 rgb(255 255 255 / 0.28);
+  color: #fff;
+}
+html.sky #industries .ind__tab[aria-selected="true"] .ind__tab-no {
+  color: rgb(255 255 255 / 0.85);
+}
+html.sky #industries .ind__tab:focus-visible {
+  outline-color: var(--sky-600);
+}
+@media (min-width: 1100px) {
+  html.sky #industries .ind__tabs {
+    border-color: var(--sky-card-border);
+    border-radius: 20px;
+    background: var(--sky-card);
+    box-shadow: var(--sky-card-shadow);
+  }
+  html.sky #industries .ind__tab {
+    border: 0;
+    box-shadow: none;
+  }
+  html.sky #industries .ind__tab:not([aria-selected="true"]):hover {
+    background: var(--sky-100);
+  }
+  html.sky #industries .ind__tab + .ind__tab::before {
+    background: var(--sky-hair);
+  }
+}
+
+/* the card */
+html.sky #industries .ind__stage {
+  border-color: var(--sky-card-border);
+  border-radius: 26px;
+  background: var(--sky-card);
+  box-shadow: var(--sky-card-shadow);
+}
+html.sky #industries .ind__media {
+  border-radius: 18px;
+  background: #16406f;
+}
+/* the shade behind the name, in deep sky blue instead of near black (a second one along the bottom kept the
+   photographer's credit readable until 2026-12-19, when the photos and their credits were replaced) */
+html.sky #industries .ind__media::after {
+  background:
+    linear-gradient(180deg, rgb(10 44 92 / 0.8) 0, rgb(10 44 92 / 0.64) calc(80 * var(--k) + 30px), rgb(10 44 92 / 0.24) calc(130 * var(--k) + 40px), rgb(10 44 92 / 0) calc(190 * var(--k) + 50px));
+}
+@media (max-width: 599px) {
+  html.sky #industries .ind__media::after {
+    background:
+      linear-gradient(180deg, rgb(10 44 92 / 0.8) 0, rgb(10 44 92 / 0.68) 64px, rgb(10 44 92 / 0.28) 104px, rgb(10 44 92 / 0) 150px);
+  }
+}
+html.sky #industries .ind__caption span {
+  font-family: "Montserrat", sans-serif !important;
+  font-weight: 600;
+}
+html.sky #industries .ind__caption span::after {
+  background: linear-gradient(90deg, rgb(255 255 255 / 0.85), rgb(160 214 250 / 0.5));
+}
+html.sky #industries .ind__ui {
+  border: 1px solid rgb(255 255 255 / 0.7);
+  border-radius: 16px;
+  box-shadow: 0 20px 38px -18px rgb(8 40 86 / 0.6);
+  color: var(--sky-ink);
+}
+html.sky #industries .ind__ui-tag {
+  background: var(--sky-100);
+  color: var(--sky-700);
+}
+html.sky #industries .ind__ui-value {
+  color: var(--sky-ink);
+}
+html.sky #industries .ind__ui-spark polyline {
+  stroke: var(--sky-600);
+}
+html.sky #industries .ind__ui-sub {
+  border-top-color: var(--sky-hair);
+}
+
+/* the text side */
+html.sky #industries .ind__kicker {
+  background: var(--sky-100);
+  box-shadow: inset 0 0 0 1px rgb(120 192 244 / 0.45);
+  color: var(--sky-700);
+}
+html.sky #industries .ind__intro h3 {
+  font-family: "Shippori Mincho B1", "Noto Serif JP", serif !important;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.55;
+  color: var(--sky-ink);
+}
+html.sky #industries .ind__intro > p:not(.ind__kicker) {
+  color: var(--sky-text);
+}
+html.sky #industries .ind__tech li {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgb(120 192 244 / 0.55);
+  color: var(--sky-800);
+}
+html.sky #industries .ind__cases {
+  border-top-color: var(--sky-hair);
+}
+html.sky #industries .ind__cases-title {
+  color: var(--sky-600);
+}
+html.sky #industries .ind__cases-title::after {
+  background: linear-gradient(90deg, var(--sky-500), rgb(120 192 244 / 0));
+}
+html.sky #industries .ind__cases ol li {
+  color: var(--sky-ink);
+}
+html.sky #industries .ind__cases ol li + li {
+  border-top: 1px dashed var(--sky-hair);
+}
+html.sky #industries .ind__cases ol li span {
+  background: linear-gradient(180deg, #ffffff 0%, var(--sky-100) 100%);
+  box-shadow: inset 0 0 0 1px rgb(120 192 244 / 0.6);
+  font-family: "Shippori Mincho B1", "Noto Serif JP", serif !important;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--sky-700);
+}
+html.sky #industries .ind__cta {
+  background: var(--sky-btn-grad);
+  box-shadow: 0 14px 26px -14px rgb(28 104 190 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.3);
+}
+html.sky #industries .ind__cta:hover {
+  background: linear-gradient(120deg, #155fb3 0%, #2484d6 45%, #4aaeee 100%);
+}
+html.sky #industries .ind__cta:focus-visible {
+  outline-color: var(--sky-600);
+}
+@media (max-width: 599px) {
+  html.sky #industries .ind__intro h3 {
+    font-size: 21px;
+  }
+}
+
+/* ================= 06 History ================= */
+/* from 900 px the heading sits on the left, aligned to its column, with the eyebrow line on one side only */
+@media (min-width: 900px) {
+  html.sky #history .history__head {
+    text-align: left;
+  }
+  html.sky #history .history__head .section-label {
+    justify-content: flex-start;
+  }
+  html.sky #history .history__head .section-label::before {
+    content: none;
+  }
+  html.sky #history .history__head .section-desc {
+    margin-left: 0;
+  }
+}
+/* the timeline: a pale sky rail that fills with a sky gradient as you scroll; each year is a white card */
+html.sky #history .timeline {
+  padding-left: 44px;
+}
+html.sky #history .timeline__line {
+  left: 7px;
+  top: 34px;
+  bottom: 34px;
+  width: 2px;
+  border-radius: 2px;
+  background: rgb(120 192 244 / 0.32);
+}
+html.sky #history .timeline__line span {
+  border-radius: inherit;
+  background: linear-gradient(180deg, var(--sky-400) 0%, var(--sky-600) 100%);
+}
+html.sky #history .tl {
+  padding: 22px 28px 24px;
+  border: 1px solid var(--sky-card-border);
+  border-radius: 20px;
+  background: var(--sky-card);
+  box-shadow: var(--sky-card-shadow);
+}
+html.sky #history .tl + .tl {
+  margin-top: 18px;
+}
+html.sky #history .tl:last-child {
+  padding-bottom: 24px;
+}
+/* the dot on the rail, level with the year, and a short line from the dot to the card */
+html.sky #history .tl::before {
+  left: -44px;
+  top: 34px;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--sky-300);
+  background: #fff;
+  box-shadow: none;
+}
+html.sky #history .tl.is-in::before {
+  border-color: #fff;
+  background: linear-gradient(160deg, var(--sky-400), var(--sky-700));
+  box-shadow: 0 0 0 1px var(--sky-400), 0 0 0 6px rgb(120 192 244 / 0.2);
+}
+html.sky #history .tl::after {
+  content: "";
+  position: absolute;
+  left: -28px;
+  top: 41px;
+  width: 28px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--sky-300), rgb(175 217 250 / 0.3));
+}
+html.sky #history .tl time {
+  width: fit-content;
+  margin-bottom: 10px;
+  font-family: "Shippori Mincho B1", "Noto Serif JP", serif !important;
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  color: var(--sky-700);
+  background: var(--sky-text-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+html.sky #history .tl h3 {
+  margin-bottom: 6px;
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: var(--sky-ink);
+}
+html.sky #history .tl p {
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: var(--sky-text);
+}
+/* the latest year: a stronger sky border and a faint halo, like the urgent service card */
+html.sky #history .tl--now {
+  border: 1.5px solid rgb(69 166 236 / 0.85);
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgb(168 214 250 / 0.6), rgb(168 214 250 / 0) 60%),
+    linear-gradient(180deg, #ffffff 0%, #f2f9ff 100%);
+  box-shadow: 0 0 0 4px rgb(120 190 245 / 0.14), var(--sky-card-shadow);
+}
+@media (max-width: 599px) {
+  html.sky #history .timeline {
+    padding-left: 30px;
+  }
+  html.sky #history .timeline__line {
+    left: 6px;
+    top: 30px;
+    bottom: 30px;
+  }
+  html.sky #history .tl {
+    padding: 18px 18px 20px;
+    border-radius: 18px;
+  }
+  html.sky #history .tl:last-child {
+    padding-bottom: 20px;
+  }
+  html.sky #history .tl + .tl {
+    margin-top: 14px;
+  }
+  html.sky #history .tl::before {
+    left: -30px;
+    top: 28px;
+    width: 14px;
+    height: 14px;
+  }
+  html.sky #history .tl::after {
+    left: -16px;
+    top: 34px;
+    width: 16px;
+  }
+  html.sky #history .tl time {
+    font-size: 28px;
+  }
+  html.sky #history .tl h3 {
+    font-size: 15.5px;
+  }
+}
+/* the rail runs a little past the last dot; fade its end out */
+html.sky #history .timeline__line {
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 70px), transparent);
+  mask-image: linear-gradient(180deg, #000 calc(100% - 70px), transparent);
+}
+
+/* ================= 07 Team ================= */
+/* each member is a white card: the photo in a sky duotone (full colour on hover, as before) and a caption below */
+html.sky #team .member {
+  padding: 12px 12px 6px;
+  border: 1px solid var(--sky-card-border);
+  border-radius: 26px;
+  background: var(--sky-card);
+  box-shadow: var(--sky-card-shadow);
+  transition: border-color 0.4s ease, box-shadow 0.5s ease;
+}
+html.sky #team .member:hover {
+  border-color: rgb(120 192 244 / 0.85);
+  box-shadow: var(--sky-card-shadow-hover);
+}
+html.sky #team .member__photo {
+  border-radius: 18px;
+  background: #cfe6fb;
+}
+html.sky #team .member__photo::after {
+  background: linear-gradient(to top, rgb(12 50 100 / 0.5), rgb(12 50 100 / 0) 42%);
+}
+html.sky #team .member__index {
+  left: 20px;
+  bottom: 16px;
+  font-family: "Shippori Mincho B1", "Noto Serif JP", serif !important;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 14px rgb(8 40 86 / 0.35);
+}
+html.sky #team .member figcaption {
+  margin-top: 0;
+  padding: 20px 12px 16px;
+  border-top: 0;
+}
+html.sky #team .member__role {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--sky-100);
+  box-shadow: inset 0 0 0 1px rgb(120 192 244 / 0.45);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--sky-700);
+}
+html.sky #team .member h3 {
+  margin-block: 12px 4px;
+  font-family: "Shippori Mincho B1", "Noto Serif JP", serif !important;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--sky-ink);
+}
+html.sky #team .member__en {
+  font-family: "Montserrat", sans-serif !important;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--sky-600);
+}
+
+/* the 8x9 school: a white card with a sky glow, a still sky pixel grid on the right, and the logo on a tilted tile */
+html.sky #team .school {
+  margin-top: clamp(64px, 6vw, 90px);
+  border: 1px solid var(--sky-card-border);
+  border-radius: 28px;
+  background:
+    radial-gradient(70% 90% at 100% 0%, rgb(168 214 250 / 0.55), rgb(168 214 250 / 0) 62%),
+    radial-gradient(50% 70% at 0% 100%, rgb(206 232 253 / 0.6), rgb(206 232 253 / 0) 70%),
+    linear-gradient(180deg, #ffffff 0%, #f6fbff 100%);
+  box-shadow: var(--sky-card-shadow);
+}
+html.sky #team .school__pixels {
+  opacity: 0.5;
+  background-image:
+    linear-gradient(90deg, rgb(120 192 244 / 0.45) 1px, transparent 1px),
+    linear-gradient(rgb(120 192 244 / 0.45) 1px, transparent 1px),
+    conic-gradient(rgb(120 192 244 / 0.2) 25%, transparent 0 50%, rgb(120 192 244 / 0.2) 0 75%, transparent 0);
+  animation: none;
+}
+html.sky #team .school .feature__tag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Montserrat", sans-serif !important;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  color: var(--sky-600);
+}
+html.sky #team .school .feature__tag::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  background: var(--sky-star) center / contain no-repeat;
+}
+html.sky #team .school h3 {
+  margin-bottom: 18px;
+  font-family: "Shippori Mincho B1", "Noto Serif JP", serif !important;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color: var(--sky-ink);
+}
+html.sky #team .school h3 .accent {
+  font-family: inherit !important;
+  color: var(--sky-700);
+  background: var(--sky-text-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+html.sky #team .school p {
+  margin-bottom: 28px;
+  font-size: 14px;
+  line-height: 1.95;
+  color: var(--sky-text);
+}
+html.sky #team .school .inline-link {
+  color: var(--sky-700);
+  text-decoration-color: rgb(69 166 236 / 0.6);
+}
+html.sky #team .school .btn--glow {
+  border-radius: 999px;
+  padding-inline: 28px;
+  background: var(--sky-btn-grad);
+  box-shadow: 0 14px 26px -14px rgb(28 104 190 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.3);
+  color: #fff;
+}
+html.sky #team .school .btn--glow::before {
+  background: linear-gradient(120deg, #155fb3 0%, #2484d6 45%, #4aaeee 100%);
+}
+html.sky #team .school .btn--glow:hover {
+  color: #fff;
+}
+html.sky #team .school__logo {
+  border: 1px solid rgb(255 255 255 / 0.9);
+  border-radius: 22px;
+  box-shadow: 0 30px 56px -30px rgb(20 84 160 / 0.55), 0 0 0 6px rgb(206 232 253 / 0.45);
+}
+@media (max-width: 1099px) {
+  html.sky #team .school h3 {
+    font-size: 26px;
+  }
+}
+@media (max-width: 599px) {
+  html.sky #team .member h3 {
+    font-size: 21px;
+  }
+  html.sky #team .school {
+    border-radius: 22px;
+  }
+  html.sky #team .school h3 {
+    font-size: 20px;
+  }
+}
+html.sky #team .school h3 .nowrap {
+  font-family: inherit !important;
+}
+
+/* ================= 08 Company ================= */
+/* the section's card has its own stylesheet since 2026-12-18 (v3): css/company.css */
+html.sky #company {
+  color: var(--sky-ink);
+}
+
+/* ================= History's heading: start of its column, not its middle ================= */
+@media (min-width: 900px) {
+  html.sky #history .history__head {
+    margin-inline: 0;
+  }
+}
+
+/* ================= 09 Contact ================= */
+/* the section's own colours, moved to the sky palette; the blue panel is a clear mid sky blue (white text keeps
+   a contrast of at least 4.5:1 on it) */
+html.sky #contact {
+  --ink: #0f2446;
+  --body: #3b4b68;
+  --muted: #5d6f8c;
+  --blue: #1a72cf;
+  --edge: #c4dcf3;
+  --panel: #2273c4;
+}
+/* the heading is full width again (the shared 880 px cap would pin it to the left) and the lead stays on one line */
+html.sky #contact .section-head {
+  max-width: none;
+}
+html.sky #contact .contact__lead {
+  max-width: none;
+}
+html.sky #contact .cx-points li {
+  color: var(--sky-ink);
+}
+html.sky #contact .cx-points li + li {
+  border-left-color: var(--sky-line);
+}
+html.sky #contact .cx-points__ico {
+  color: var(--sky-600);
+}
+
+/* the card */
+html.sky #contact .ct {
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(150 198 240 / 0.42),
+    0 34px 70px -34px rgb(28 104 190 / 0.46),
+    0 6px 16px -8px rgb(28 104 190 / 0.1);
+}
+@media (min-width: 900px) {
+  html.sky #contact .ct {
+    border-radius: 26px;
+  }
+  html.sky #contact .cx-panel {
+    border-radius: 26px 0 0 26px;
+  }
+}
+html.sky #contact .cx-panel {
+  background:
+    radial-gradient(90% 50% at 100% 100%, rgb(120 192 244 / 0.35), rgb(120 192 244 / 0) 70%),
+    linear-gradient(180deg, #3a8ddb 0%, var(--panel) 58%, #2477c6 100%);
+}
+html.sky #contact .cx-panel__photo::after {
+  background:
+    linear-gradient(180deg,
+      rgb(34 115 196 / 0) 0%,
+      rgb(34 115 196 / 0.1) 24%,
+      rgb(34 115 196 / 0.55) 48%,
+      rgb(34 115 196 / 0.88) 70%,
+      var(--panel) 92%),
+    linear-gradient(90deg, rgb(34 115 196 / 0.2), rgb(34 115 196 / 0) 60%);
+}
+html.sky #contact .cx-panel__copy {
+  text-shadow: 0 1px 2px rgb(10 60 120 / 0.3), 0 2px 16px rgb(10 60 120 / 0.3);
+}
+html.sky #contact .cx-panel__rule {
+  background: linear-gradient(90deg, #fff, rgb(206 232 253 / 0.6));
+}
+html.sky #contact .cx-flow__steps b {
+  font-family: "Montserrat", sans-serif !important;
+  font-weight: 600;
+  color: var(--sky-700);
+}
+
+/* the form */
+html.sky #contact .cform__label {
+  color: var(--sky-ink);
+}
+html.sky #contact .tag {
+  background: linear-gradient(120deg, #1a72cf, #2b8fe2);
+}
+html.sky #contact .tag--opt {
+  background: var(--sky-100);
+  color: #4d6688;
+}
+html.sky #contact .chip span {
+  border-color: rgb(184 219 247 / 0.95);
+  box-shadow: 0 2px 6px -2px rgb(28 104 190 / 0.12);
+  color: var(--sky-ink);
+}
+html.sky #contact .chip__ico {
+  color: var(--sky-700);
+}
+html.sky #contact .chip:hover span {
+  border-color: var(--sky-400);
+  background: var(--sky-50);
+}
+html.sky #contact .chip input:checked + span {
+  border-color: var(--sky-500);
+  background: var(--sky-100);
+  box-shadow: inset 0 0 0 0.5px var(--sky-500), 0 2px 6px -2px rgb(28 104 190 / 0.18);
+  color: var(--sky-800);
+}
+html.sky #contact .chip input:checked + span::before {
+  background-color: var(--sky-600);
+}
+html.sky #contact .chip input:focus-visible + span {
+  outline-color: var(--sky-600);
+}
+html.sky #contact .cfield__input {
+  border-radius: 12px;
+}
+html.sky #contact .cfield__input:hover {
+  border-color: var(--sky-400);
+}
+html.sky #contact .cfield__input:focus {
+  border-color: var(--sky-600);
+  box-shadow: 0 0 0 4px rgb(69 166 236 / 0.2);
+}
+html.sky #contact .cfield__ico {
+  color: var(--sky-700);
+}
+html.sky #contact .ct .cform__submit {
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.12) 0%, rgb(255 255 255 / 0) 50%),
+    linear-gradient(95deg, #5cbaf4 0%, #2b8fe2 24%, #1a72cf 58%, #165fb5 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    0 16px 28px -14px rgb(28 104 190 / 0.6);
+}
+html.sky #contact .ct .cform__submit::before {
+  background: linear-gradient(95deg, #3a9eea 0%, #1a6cc4 60%, #12559f 100%);
+}
+html.sky #contact .cform__note a,
+html.sky #contact .cform__sub a {
+  color: var(--sky-700);
+  text-decoration-color: rgb(69 166 236 / 0.6);
+}
+html.sky #contact .cform__note a:hover {
+  color: var(--sky-800);
+}
+html.sky #contact .cform__lock {
+  color: var(--sky-600);
+}
+
+/* tablets and phones: the heading on the left with its photo behind the right side (as before), the eyebrow line
+   on one side; the form is a white card, the steps follow it */
+@media (max-width: 899px) {
+  html.sky #contact .section-head .section-label {
+    justify-content: flex-start;
+  }
+  html.sky #contact .section-head .section-label::before {
+    content: none;
+  }
+  html.sky #contact .contact__lead {
+    margin-inline: 0;
+    text-align: left;
+  }
+  html.sky #contact .ct {
+    background: none;
+    box-shadow: none;
+  }
+  html.sky #contact .cform {
+    border-radius: 20px;
+    background: #fff;
+    box-shadow:
+      0 0 0 1px rgb(150 198 240 / 0.42),
+      0 24px 48px -28px rgb(28 104 190 / 0.4);
+  }
+  html.sky #contact .cx-panel {
+    background: none;
+  }
+  html.sky #contact .cx-flow__title {
+    color: var(--sky-ink);
+  }
+  html.sky #contact .cx-flow__title::before {
+    background: var(--sky-600);
+  }
+  html.sky #contact .cx-flow__title::after {
+    background: var(--sky-hair);
+  }
+  html.sky #contact .cx-flow__steps li {
+    color: var(--sky-ink);
+  }
+  html.sky #contact .cx-flow__steps li::after {
+    background: var(--sky-hair);
+  }
+  html.sky #contact .cx-flow__steps li:not(:last-child)::before {
+    background: var(--sky-300);
+  }
+  html.sky #contact .cx-flow__steps b {
+    background: linear-gradient(160deg, var(--sky-500), var(--sky-700));
+    color: #fff;
+  }
+  html.sky #contact .cx-flow__ico {
+    color: var(--sky-700);
+  }
+}
+
+/* ================= header: floating islands =================
+   As in the reference: once the page is scrolled there is no bar; the logo, the menu and the button float as white
+   islands with a fine sky line. From 1100 px the links sit in one white pill, each with a small sky dot (the chosen
+   section: a deeper dot with a halo and a pale sky pill). Over the film at the top the pill is clear with a thin white
+   line and white type. The cyan 無料で相談する button keeps its colour, icon and halo, now as a pill.
+   The English words that used to slide in on hover are no longer shown. */
+html.sky .scroll-progress span {
+  background: linear-gradient(90deg, var(--sky-400), var(--sky-600) 60%, var(--sky-700));
+}
+html.sky .header.is-scrolled {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+html.sky .header .brand {
+  margin-left: -16px;
+  padding: 7px 18px 7px 16px;
+  border-radius: 999px;
+  transition: background-color 0.4s ease, box-shadow 0.4s ease;
+}
+html.sky .header.is-scrolled .brand,
+html.sky .header.is-scrolled .menu-toggle {
+  background: rgb(255 255 255 / 0.95);
+  box-shadow: 0 0 0 1px rgb(150 198 240 / 0.42), 0 12px 28px -16px rgb(28 104 190 / 0.4);
+}
+html.sky .nav ul a {
+  color: var(--sky-ink);
+}
+html.sky .nav ul a span {
+  transform: none;
+}
+html.sky .nav ul a em,
+html.sky .nav ul a::after {
+  display: none;
+}
+html.sky .nav ul a.is-active {
+  color: var(--sky-700);
+}
+html.sky .menu-toggle {
+  border-color: var(--sky-line);
+  background: rgb(255 255 255 / 0.7);
+  transition: background-color 0.4s ease, box-shadow 0.4s ease;
+}
+html.sky .menu-toggle span {
+  background: var(--sky-ink);
+}
+html.sky .header .nav > .btn {
+  padding: 0 20px 0 18px;
+  border-radius: 999px;
+}
+@media (min-width: 1100px) {
+  html.sky .nav ul {
+    gap: 0;
+    padding: 5px 6px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.95);
+    box-shadow: 0 0 0 1px rgb(150 198 240 / 0.42), 0 12px 28px -16px rgb(28 104 190 / 0.4);
+    transition: background-color 0.4s ease, box-shadow 0.4s ease;
+  }
+  html.sky .nav ul a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 34px;
+    padding-inline: 14px 16px;
+    overflow: visible;
+    border-radius: 999px;
+    line-height: 34px;
+    letter-spacing: 0.06em;
+    transition: color 0.3s ease, background-color 0.3s ease;
+  }
+  html.sky .nav ul a::before {
+    content: "";
+    flex: none;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--sky-400);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  html.sky .nav ul a:hover {
+    background: var(--sky-50);
+    color: var(--sky-700);
+  }
+  html.sky .nav ul a.is-active {
+    background: var(--sky-100);
+  }
+  html.sky .nav ul a.is-active::before {
+    background: var(--sky-600);
+    box-shadow: 0 0 0 3px rgb(69 166 236 / 0.22);
+  }
+  /* over the film */
+  html.sky body:not(.is-open) .header:not(.is-scrolled) .nav ul {
+    background: rgb(255 255 255 / 0.06);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3);
+  }
+  html.sky body:not(.is-open) .header:not(.is-scrolled) .nav ul a:hover,
+  html.sky body:not(.is-open) .header:not(.is-scrolled) .nav ul a.is-active {
+    background: rgb(255 255 255 / 0.14);
+    color: #fff;
+  }
+  html.sky body:not(.is-open) .header:not(.is-scrolled) .nav ul a::before {
+    background: rgb(255 255 255 / 0.75);
+    box-shadow: none;
+  }
+}
+/* the menu panel (below 1100 px): the page's sky ground with its dot grid */
+@media (max-width: 1099px) {
+  html.sky .nav {
+    background:
+      radial-gradient(circle, rgb(60 148 228 / 0.17) 1.2px, rgb(60 148 228 / 0) 1.6px) 0 0 / 30px 30px,
+      radial-gradient(60% 40% at 90% 10%, rgb(166 216 250 / 0.4), rgb(166 216 250 / 0) 70%),
+      linear-gradient(160deg, #ffffff 0%, #f3f9ff 55%, #e4f2fe 100%);
+  }
+}
+@media (max-width: 899px) {
+  html.sky #contact .chip span::before {
+    border-color: rgb(120 192 244 / 0.9);
+  }
+  html.sky #contact .chip input:checked + span::before {
+    border-color: var(--sky-600);
+  }
+}
+/* phones: the school name stays on one line (as before), sized to the card's text width; the tag on one line */
+@media (max-width: 599px) {
+  html.sky #team .school {
+    padding: 30px 24px;
+  }
+  html.sky #team .school h3 {
+    font-size: min(20px, calc((100vw - 84px) / 14.4));
+    letter-spacing: 0.02em;
+  }
+  html.sky #team .school .feature__tag {
+    letter-spacing: 0.18em;
+  }
+}
+@media (max-width: 599px) {
+  html.sky .header .brand {
+    margin-left: -10px;
+    padding: 6px 14px 6px 10px;
+  }
+}
+
+/* ================= sky v2 (2026-12-18, later): depth and light ================= */
+/* a second hue in the blobs, a periwinkle tint of the same sky, so the ground has some depth */
+.sky-blob--lilac { fill: rgb(200 210 252 / 0.34); }
+.sky-blob--aqua { fill: rgb(168 228 246 / 0.34); }
+/* small four-point sparkles in the margins; a few of them breathe slowly */
+.sky-spark {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  opacity: 0.75;
+  background: var(--sky-star) center / contain no-repeat;
+}
+.sky-spark::before {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(120 192 244 / 0.32), rgb(120 192 244 / 0));
+}
+.sky-spark.is-small {
+  width: 9px;
+  height: 9px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sky-spark.is-twinkle {
+    animation: sky-twinkle 5.5s ease-in-out infinite;
+  }
+  .sky-spark.is-twinkle:nth-of-type(even) {
+    animation-delay: -2.75s;
+  }
+}
+@keyframes sky-twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.72); }
+  50% { opacity: 0.9; transform: scale(1); }
+}
+@media (max-width: 767px) {
+  .sky-spark:not(.is-small) {
+    width: 11px;
+    height: 11px;
+  }
+}
+
+/* a soft white light behind every section heading, so it lifts off the rings and the dots */
+html.sky :is(#strengths, #services, #products, #works, #industries, #history, #team, #company) .section-head {
+  isolation: isolate;
+}
+html.sky :is(#strengths, #services, #products, #works, #industries, #team, #company) .section-head {
+  position: relative;
+}
+html.sky :is(#strengths, #services, #products, #works, #industries, #history, #team, #company) .section-head::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: min(1000px, 130%);
+  height: calc(100% + 150px);
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.92), rgb(255 255 255 / 0.55) 48%, rgb(255 255 255 / 0));
+  pointer-events: none;
+}
+@media (min-width: 900px) {
+  html.sky #contact .section-head {
+    isolation: isolate;
+  }
+  html.sky #contact .section-head::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    top: 50%;
+    width: min(1100px, 100%);
+    height: calc(100% + 150px);
+    translate: -50% -50%;
+    background: radial-gradient(closest-side, rgb(255 255 255 / 0.92), rgb(255 255 255 / 0.55) 48%, rgb(255 255 255 / 0));
+    pointer-events: none;
+  }
+}
+
+/* the numbers: a soft white light behind each figure so it stands clear of the rings */
+html.sky .numbers .number {
+  position: relative;
+  isolation: isolate;
+}
+html.sky .numbers .number::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 34px;
+  width: 230px;
+  height: 150px;
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.5) 50%, rgb(255 255 255 / 0));
+  pointer-events: none;
+}
+
+/* Contact: the three reassurances as white pills with a fine sky line (from 900 px) */
+@media (min-width: 900px) {
+  html.sky #contact .cx-points {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  html.sky #contact .cx-points li {
+    padding: 9px 22px 9px 16px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.92);
+    box-shadow: 0 0 0 1px rgb(150 198 240 / 0.42), 0 10px 22px -14px rgb(28 104 190 / 0.38);
+  }
+  html.sky #contact .cx-points li + li {
+    border-left: 0;
+  }
+}
+
+/* ================= closing banner → the inquiry page (2026-12-18) =================
+   The contact section moved to its own page (contact/); the top page now ends on a slim sky banner that leads
+   there, as the reference's top page does. A deep-to-light sky gradient with a dot grid over its right half;
+   on the left the section's eyebrow, heading and two sentences of its lead in white; on the right a white pill
+   button with an orbit round it (three faint rings, a dotted ellipse, a trail and the paper plane of the
+   inquiry page's heading; still). Phones: the text above a full-width button, the orbit in the top right corner. */
+html.sky .cta-band {
+  position: relative;
+  z-index: 1;
+  padding: 0 0 clamp(88px, 8vw, 120px);
+}
+html.sky .cta-band__card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  max-width: 1040px;
+  min-height: 216px;
+  margin-inline: auto;
+  padding: 44px 56px;
+  overflow: hidden;
+  border-radius: 28px;
+  background:
+    radial-gradient(60% 110% at 86% 50%, rgb(150 214 252 / 0.5), rgb(150 214 252 / 0) 70%),
+    radial-gradient(40% 80% at 0% 0%, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0) 70%),
+    linear-gradient(100deg, #1966be 0%, #1f76cf 40%, #2d8ddf 70%, #52aef0 100%);
+  box-shadow:
+    0 0 0 1px rgb(150 198 240 / 0.42),
+    0 30px 60px -32px rgb(28 104 190 / 0.6),
+    0 6px 16px -8px rgb(28 104 190 / 0.16);
+  color: #fff;
+}
+/* the dot grid, faded in from the middle so it stays clear of the text */
+html.sky .cta-band__card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: radial-gradient(circle, rgb(255 255 255 / 0.3) 1.1px, rgb(255 255 255 / 0) 1.5px) 0 0 / 22px 22px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 38%, #000 78%);
+  mask-image: linear-gradient(90deg, transparent 38%, #000 78%);
+  pointer-events: none;
+}
+html.sky .cta-band__orbit {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: -59px;
+  width: 520px;
+  height: 260px;
+  translate: 0 -50%;
+  overflow: visible;
+  pointer-events: none;
+  /* the orbit rises out of the card from the left, clear of the text */
+  -webkit-mask-image: linear-gradient(90deg, transparent 18%, #000 46%);
+  mask-image: linear-gradient(90deg, transparent 18%, #000 46%);
+}
+html.sky .cta-band__ring {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.13);
+  stroke-width: 1;
+}
+html.sky .cta-band__path {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.55);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 8;
+}
+html.sky .cta-band__trail {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.9);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+html.sky .cta-band__planet,
+html.sky .cta-band__star {
+  fill: #fff;
+}
+html.sky .cta-band__star {
+  opacity: 0.8;
+}
+html.sky .cta-band__glow {
+  fill: rgb(255 255 255 / 0.16);
+}
+html.sky .cta-band__disc {
+  fill: #fff;
+}
+html.sky .cta-band__plane path {
+  fill: none;
+  stroke: var(--sky-600);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+html.sky .cta-band__text {
+  position: relative;
+  min-width: 0;
+}
+html.sky .cta-band__label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Montserrat", "Noto Sans JP", sans-serif !important;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.88);
+}
+html.sky .cta-band__label::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0C8.6 5.2 10.8 7.4 16 8C10.8 8.6 8.6 10.8 8 16C7.4 10.8 5.2 8.6 0 8C5.2 7.4 7.4 5.2 8 0Z' fill='%23fff'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+html.sky .cta-band__title,
+html.sky .cta-band__title * {
+  font-family: "Shippori Mincho B1", "Noto Serif JP", "Yu Mincho", serif !important;
+}
+html.sky .cta-band__title {
+  margin-top: 10px;
+  font-size: 30px;
+  line-height: 1.5;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #fff;
+  text-shadow: 0 1px 2px rgb(10 60 120 / 0.25);
+}
+html.sky .cta-band__nw {
+  display: inline-block;
+}
+html.sky .cta-band__lead {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+  color: rgb(255 255 255 / 0.92);
+}
+html.sky .cta-band__lead span {
+  display: block;
+}
+html.sky .cta-band__btn {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  height: 56px;
+  margin-right: 2px;
+  padding: 0 28px 0 32px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 16px 30px -14px rgb(8 50 110 / 0.6);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  color: var(--sky-700);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+html.sky .cta-band__btn i {
+  font-style: normal;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+html.sky .cta-band__btn:hover {
+  background: var(--sky-50);
+  color: var(--sky-800);
+  box-shadow: 0 0 0 4px rgb(255 255 255 / 0.22), 0 18px 32px -14px rgb(8 50 110 / 0.66);
+}
+html.sky .cta-band__btn:hover i {
+  transform: translateX(5px);
+}
+html.sky .cta-band__btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+/* the entrance: the card rises into place once (no blur) */
+html.sky.js .cta-band__card[data-anim=rise] {
+  filter: none;
+  transform: translateY(36px);
+}
+html.sky.js .cta-band__card[data-anim=rise].is-in {
+  transform: none;
+}
+@media (max-width: 1099px) {
+  html.sky .cta-band__card {
+    padding: 40px 44px;
+  }
+  html.sky .cta-band__title {
+    font-size: 26px;
+  }
+  html.sky .cta-band__orbit {
+    right: -71px;
+  }
+}
+/* tablets and phones: the text, then the button below it; the orbit moves to the top right corner */
+@media (max-width: 767px) {
+  html.sky .cta-band__card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 26px;
+    min-height: 0;
+    padding: 34px 26px 28px;
+    border-radius: 22px;
+  }
+  html.sky .cta-band__card::before {
+    -webkit-mask-image: linear-gradient(200deg, #000 10%, transparent 55%);
+    mask-image: linear-gradient(200deg, #000 10%, transparent 55%);
+  }
+  /* only the rings, the plane and the star, the plane about 44 px in from the top right corner; the dotted path
+     and the trail would cross the title here */
+  html.sky .cta-band__orbit {
+    top: 10px;
+    right: -55px;
+    width: 420px;
+    height: 210px;
+    translate: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  html.sky :is(.cta-band__path, .cta-band__trail, .cta-band__planet) {
+    display: none;
+  }
+  html.sky .cta-band__title {
+    font-size: min(24px, calc((100vw - 84px) / 12.8));
+  }
+  html.sky .cta-band__lead {
+    font-size: 13px;
+  }
+  html.sky .cta-band__btn {
+    height: 52px;
+    margin-right: 0;
+  }
+}
+@media (max-width: 599px) {
+  html.sky .cta-band__lead span {
+    display: inline;
+  }
+}

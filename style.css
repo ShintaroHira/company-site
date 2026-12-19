@@ -291,7 +291,7 @@ body{
   width:100%;height:100%;border-radius:50%;display:block;
   object-fit:cover;object-position:center 22%;
 }
-/* CEO photo is shot wider — zoom in so the face matches the CTO portrait */
+/* CEO photo is shot wider — zoom in so the face fills the round frame */
 .member-photo--zoom img{transform:scale(1.4);transform-origin:center 26%}
 .team-member:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
 .member-info h3{font-size:1.15rem;font-weight:600;color:var(--text);margin-bottom:8px}

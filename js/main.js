@@ -247,8 +247,10 @@
   }
 
   /* ---------- Hero background video ---------- */
-  // Three encodes of the same seamless loop: a portrait crop for portrait screens, 1080p for large screens,
-  // 720p for the rest. The file starts buffering during the opening animation and plays once the page is shown.
+  // Three encodes of the same 10-second loop, each with the film's sound (since 2026-12-19): a portrait crop for
+  // portrait screens, 1080p for large screens, 720p for the rest. The file starts buffering during the opening
+  // animation and plays once the page is shown; it pauses while the main visual is out of view (once its sound
+  // has faded, below) or the tab is hidden.
   const heroVideo = $("#heroVideo");
   const videoBtn = $("#heroVideoToggle");
   let startHeroVideo = () => {};
@@ -258,6 +260,191 @@
     const saveData = navigator.connection?.saveData;
     let userPaused = reduceMotion || saveData; // motion-sensitive / data-saving visitors get the still frame
     let inView = true;
+    let update = () => {};
+
+    /* The film's sound (2026-12-19). It is heard while the main visual is on screen on its own. Once another
+       section comes into view it holds for 0.5 s, then fades out (the film plays on until it has), and it comes
+       back as the main visual does. With the pass into Why HackLab (js/hero-pass.js) that is the moment the page
+       starts to move, as the light starts closing in on the main visual at once; on the way back, the moment the
+       page starts back up.
+       Browsers let a page start sound only after a click, tap or key press on it (a scroll does not count), so
+       until then the film plays muted; the first one anywhere lets the sound on (a page of this site reached by
+       a link counts too in Chrome: asked of the browser at the start). The SOUND button, left of BG VIDEO, turns
+       it on or off for the visit.
+       The fades run on a Web Audio gain: exact to the sample however busy the page is, and the only way to fade
+       on iPhones, where a film's volume cannot be set. Once the film is wired to it, the film runs on the audio
+       context's clock, so the context is never suspended (Chrome rests a silent one on its own). */
+    const sound = (() => {
+      const btn = $("#heroSoundToggle");
+      const hero = $("#hero");
+      const html = document.documentElement;
+      const KEY = "hl-mv-sound"; // "off": switched off with the button, for the rest of the visit
+      const HOLD = 0.5; // s, another section on screen before the fade starts
+      const OUT = 0.5; // s, time constant of the fade out (−8.7 dB every half second) …
+      const OUT_END = 2.5; // s … all but silent by here (−43 dB): the film may pause
+      const IN = 0.3; // s, time constant of the fade in (95 % after 0.9 s)
+      const QUICK = 0.06; // s, switched off, the film paused or the tab hidden
+      // 50 ms of silence, to ask whether the browser would let sound start now
+      const SILENT = "data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACA" + "gICA".repeat(133);
+      let want = true; // the visitor's choice (the button)
+      try { want = sessionStorage.getItem(KEY) !== "off"; } catch (_) { /* storage blocked */ }
+      let unlocked = false; // the browser lets the page sound
+      let ctx = null;
+      let gain = null;
+      let up = false; // the gain going to, or at, full
+      let tailTill = 0; // the fade out under way: the film plays on until then
+      let tailTimer = 0;
+      let near = true; // the main visual on screen on its own
+      let lastY = -1;
+      let heroTop = 0;
+      let heroH = 0; // 0 until the page is laid out (the opening)
+
+      const ready = () => document.body.classList.contains("is-ready");
+      const audible = () => want && unlocked && near && !userPaused && !document.hidden && ready();
+      const tail = () => tailTill > performance.now();
+      const clearTail = () => { clearTimeout(tailTimer); tailTill = 0; };
+      const ramp = (to, at, tc) => {
+        gain.gain.cancelScheduledValues(ctx.currentTime);
+        gain.gain.setTargetAtTime(to, at, tc); // (from wherever it is then, so a fade can turn back smoothly)
+      };
+
+      const sync = () => {
+        btn?.setAttribute("aria-pressed", String(want && unlocked));
+        // (also while the audio context is held, as iOS does during a call: the next click or tap resumes it)
+        arm(want && (!unlocked || (!!ctx && ctx.state !== "running")));
+        if (!unlocked) return;
+        const on = audible();
+        if (!gain) return void (heroVideo.muted = !on); // (no Web Audio: on or off, without fades)
+        if (on) {
+          clearTail();
+          if (ctx.state !== "running") ctx.resume().catch(() => {});
+          if (!up) { up = true; ramp(1, ctx.currentTime, IN); }
+          return;
+        }
+        if (!up) return;
+        up = false;
+        if (want && !near && !userPaused && !document.hidden) {
+          // another section came into view: hold, then fade (and silence at its end); the film plays on meanwhile
+          ramp(0, ctx.currentTime + HOLD, OUT);
+          gain.gain.setValueAtTime(0, ctx.currentTime + HOLD + OUT_END);
+          clearTimeout(tailTimer);
+          tailTill = performance.now() + (HOLD + OUT_END) * 1000;
+          tailTimer = setTimeout(() => { tailTill = 0; update(); }, (HOLD + OUT_END) * 1000);
+        } else {
+          ramp(0, ctx.currentTime, QUICK);
+        }
+      };
+
+      // the main visual on screen on its own? With the pass: at the top, or on the way back up into it; without:
+      // its foot at or below the screen's (at the top always: it may be shorter than the screen)
+      const measure = () => {
+        if (!heroH) return false;
+        const y = scrollY;
+        let n;
+        if (html.classList.contains("hv-on") && html.classList.contains("hv-ready")) {
+          if (y < 1) n = true;
+          else if (y >= heroH) n = false;
+          else n = y < lastY ? true : y > lastY ? false : near;
+        } else {
+          n = y <= Math.max(0, heroTop + heroH - innerHeight) + 2;
+        }
+        lastY = y;
+        if (n === near) return false;
+        near = n;
+        return true;
+      };
+      let raf = 0;
+      const onScroll = () => {
+        if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (measure()) update(); }); // (scrollY read in a frame)
+      };
+      addEventListener("scroll", onScroll, { passive: true });
+      addEventListener("resize", onScroll);
+      if (hero && window.ResizeObserver) {
+        new ResizeObserver(() => { heroTop = hero.offsetTop; heroH = hero.offsetHeight; if (measure()) update(); }).observe(hero);
+      }
+
+      // let on: the film's sound wired to the gain (once), the film unmuted; after a click elsewhere, what is heard
+      // is settled a moment later, once that click has done its own work (BG VIDEO pausing the film, say)
+      const unlock = (later) => {
+        if (!unlocked) {
+          unlocked = true;
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC && !ctx) {
+            try {
+              ctx = new AC();
+              gain = ctx.createGain();
+              gain.gain.value = 0;
+              gain.connect(ctx.destination);
+              ctx.createMediaElementSource(heroVideo).connect(gain);
+              ctx.addEventListener?.("statechange", sync);
+            } catch (_) {
+              ctx?.close?.().catch?.(() => {});
+              ctx = gain = null; // (the film's own sound, then)
+            }
+          }
+          heroVideo.muted = false;
+          // (Safari lets a film go on with sound only if play() was called in the click, tap or key too)
+          if (!heroVideo.paused) heroVideo.play().catch(() => {});
+        }
+        if (ctx && ctx.state !== "running") ctx.resume().catch(() => {});
+        if (later) setTimeout(sync);
+        else sync();
+      };
+
+      // the visitor's first click, tap or key anywhere (the SOUND button handles its own)
+      const GESTURES = ["pointerdown", "keydown", "touchend", "click"];
+      const onGesture = (e) => {
+        if (!e.isTrusted || (btn && btn.contains(e.target))) return;
+        // a press on a button or link: its click follows
+        if (e.type !== "click" && e.type !== "keydown" && e.target instanceof Element && e.target.closest("a, button, [role=button]")) return;
+        // only input that lets a page start sound (a tap that became a scroll does not); browsers without the
+        // userActivation API: clicks and keys
+        const may = navigator.userActivation ? navigator.userActivation.isActive : e.type === "click" || e.type === "keydown";
+        if (may) unlock(true);
+      };
+      let armed = false;
+      function arm(on) {
+        if (on === armed) return;
+        armed = on;
+        GESTURES.forEach((t) => (on ? addEventListener : removeEventListener)(t, onGesture, { capture: true, passive: true }));
+      }
+
+      btn?.addEventListener("click", () => {
+        if (want && unlocked) want = false;
+        else { want = true; unlock(); }
+        try { sessionStorage.setItem(KEY, want ? "on" : "off"); } catch (_) { /* storage blocked */ }
+        update();
+      });
+
+      // where the browser already lets the page sound, it starts without waiting for a click
+      if (want) {
+        let ask = null;
+        try { if (navigator.getAutoplayPolicy) ask = Promise.resolve(navigator.getAutoplayPolicy("mediaelement") === "allowed"); } catch (_) { /* older form of the API */ }
+        if (!ask) {
+          const probe = new Audio(SILENT);
+          ask = probe.play().then(() => { probe.pause(); return true; }, () => false);
+        }
+        ask.then((ok) => { if (ok && want && !unlocked) unlock(); });
+      }
+      sync();
+
+      return {
+        sync,
+        tail,
+        measure,
+        // a play() the browser refused because of the sound (Safari, if the sound was let on otherwise than by
+        // a click): muted again, the film goes on, and the next click lets the sound on
+        refused() {
+          if (heroVideo.muted) return;
+          heroVideo.muted = true;
+          unlocked = false;
+          up = false;
+          if (gain) { gain.gain.cancelScheduledValues(ctx.currentTime); gain.gain.setValueAtTime(0, ctx.currentTime); }
+          sync();
+          heroVideo.play().then(() => wrap.classList.add("is-playing")).catch(() => {});
+        },
+      };
+    })();
 
     const pickSrc = () => {
       if (portrait.matches) return heroVideo.dataset.srcPortrait;
@@ -276,17 +463,18 @@
       videoBtn.setAttribute("aria-pressed", String(userPaused));
       videoBtn.setAttribute("aria-label", userPaused ? "背景動画を再生" : "背景動画を一時停止");
     };
-    const update = () => {
+    update = () => {
+      sound.sync(); // (first: a sound fading out keeps the film playing)
       const shown = document.body.classList.contains("is-ready") || document.body.classList.contains("is-revealing");
-      if (!userPaused && inView && !document.hidden && shown) {
+      if (!userPaused && (inView || sound.tail()) && !document.hidden && shown) {
         load();
-        heroVideo.play().then(() => wrap.classList.add("is-playing")).catch(() => {});
+        heroVideo.play().then(() => wrap.classList.add("is-playing")).catch((e) => { if (e?.name === "NotAllowedError") sound.refused(); });
       } else {
         heroVideo.pause();
       }
     };
 
-    startHeroVideo = update;
+    startHeroVideo = () => update();
     if (!userPaused) load(); // buffer while the opening animation runs
     syncBtn();
     videoBtn.addEventListener("click", () => {
@@ -296,7 +484,10 @@
     });
     // turning a phone or tablet: switch to the file cut for the new orientation
     portrait.addEventListener("change", () => { if (heroVideo.getAttribute("src")) { load(); update(); } });
-    new IntersectionObserver(([e]) => { inView = e.isIntersecting; update(); }).observe(wrap);
+    // (where the main visual stands is read again with it, so a jump far down the page fades the sound rather than
+    // pausing the film under it; the screen taken 1 px in, as after the pass into Why HackLab the film's foot
+    // lies exactly on the screen's top edge, which counts as in view: it played on there unseen until 2026-12-19)
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; sound.measure(); update(); }, { rootMargin: "-1px 0px" }).observe(wrap);
     document.addEventListener("visibilitychange", update);
   }
 
@@ -304,8 +495,8 @@
   // Fully clipped elements never report an intersection, so "reveal" targets are watched via their parent.
   // While the main visual is pinned for the pass into the next section (js/hero-pass.js, html.hv-hold), the
   // sections behind it are held where the pass ends, so they count as on screen although nothing of them shows
-  // yet. Their entrances wait: those seen through the ring play as the pass starts ("hv:open", html.hv-open),
-  // the counting numbers once the camera is through ("hv:arrive").
+  // yet. Their entrances wait: Why HackLab's play as it opens in the light ("hv:open", html.hv-open), the
+  // counting numbers once it is mostly open ("hv:arrive").
   const watched = new Map();
   const waiting = new Set();
   const enter = (t) => {
@@ -455,8 +646,12 @@
     progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
 
     header.classList.toggle("is-scrolled", y > 40);
-    if (!document.body.classList.contains("is-open")) {
-      header.classList.toggle("is-hidden", y > lastY && y > 600);
+    // (only when the page has moved: the pass into Why HackLab scrolls the page from a script, so this can run a
+    // second time on the same place, which read as "not going down" and brought the header back; 2026-12-19)
+    // While the pass plays on its own (html.hv-move, js/hero-pass.js) the header is not sent away: it stays as a
+    // steady frame round the move rather than sliding off halfway through it (2026-12-19, later).
+    if (y !== lastY && !document.body.classList.contains("is-open")) {
+      header.classList.toggle("is-hidden", y > lastY && y > 600 && !document.documentElement.classList.contains("hv-move"));
     }
     lastY = y;
 

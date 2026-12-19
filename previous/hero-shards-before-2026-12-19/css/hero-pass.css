@@ -1,0 +1,118 @@
+/* ============ Main visual → Why HackLab: through the full stop (2026-12-18, second version) ============
+   After keitodaze.jp, where the camera flies at the hero word and through the hole of its last letter into the
+   next scene. Here the camera goes through the full stop that ends the main visual's title (長く守る。), and
+   Why HackLab is what is seen through it. js/hero-pass.js runs it; this file holds the layering and the states.
+   - The first screen of scrolling pins the main visual (scroll-linked animation hv-pin) and holds what lies
+     below it (.hv-held, animation hv-hold: Why HackLab, the numbers, the page-long sky layer) where it will be
+     when the pass ends. Both follow the scroll on the compositor; their keyframes and range are written in
+     pixels by the script (style#hv-keyframes), from the main visual's height, which is also the scroll
+     distance, so every section keeps its place on the page.
+   - During the pass (html.hv-pass) the held sections come in front of the main visual, moved and scaled from
+     their own corner by the script and cut to the opening in the full stop by a circle (inline transform and
+     clip-path), so the page beyond is only seen through the ring. The ring and the title's letters are drawn on
+     one canvas (.hv-dot) over the film and its shade; the page's own title is hidden meanwhile.
+   - Once the copy has gone (#hero.hv-thru) nothing in the main visual takes the pointer or the keyboard, so
+     the page seen through the ring can be used.
+   - (2026-12-19) A scroll no longer drives the pass bit by bit: it starts it, and the script plays it through
+     on its own by scrolling the page (html.hv-lock, at the end of this file, while it must).
+   Without the script, with reduced motion or without scroll-linked animations, none of this applies and the
+   page scrolls as before.
+   Undo: remove the hero-pass.css link and the hero-pass.js script from index.html, and copy js/main.js back
+   from previous/hero-pass-before-2026-12-18/js/ (or simply restore both files from that folder). */
+
+html.hv-on.hv-ready #hero {
+  z-index: 2;
+  animation-name: hv-pin;
+  animation-duration: auto;
+  animation-timing-function: linear;
+  animation-fill-mode: none;
+  animation-timeline: scroll(root block);
+}
+html.hv-on.hv-ready .hv-held {
+  animation-name: hv-hold;
+  animation-duration: auto;
+  animation-timing-function: linear;
+  animation-fill-mode: none;
+  animation-timeline: scroll(root block);
+}
+
+/* during the pass, the page beyond in front of the main visual (cut to the opening by the script) */
+html.hv-on.hv-pass .hv-held {
+  z-index: 3;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+/* until the ring covers the screen only the first of them (Why HackLab) is seen through it; the others wait */
+html.hv-on.hv-pass:not(.hv-covered) .hv-held:not(.hv-lead) {
+  visibility: hidden;
+}
+
+/* the shade fades on its own layer, made before the pass so the first frame does not have to */
+html.hv-on.hv-ready #hero .hero__shade {
+  will-change: opacity;
+}
+
+/* the ring and the title's letters: one canvas over the film and the shade, under the copy; drawn only during
+   the pass. The script sizes it to what is on it and moves it there. */
+html.hv-on #hero .hv-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  display: block;
+  pointer-events: none;
+  visibility: hidden;
+  will-change: transform;
+}
+html.hv-on #hero.hv-pass .hv-dot {
+  visibility: visible;
+}
+
+/* during the pass: no ground of its own (once the ring covers the film, the film is hidden and the page's
+   ground is what lies behind the opening), layers for what moves, the page's title replaced by the drawn one */
+html.sky.hv-on #hero.hv-pass {
+  background: transparent;
+}
+html.hv-on #hero.hv-pass .hero__video {
+  will-change: transform;
+}
+html.hv-on #hero.hv-pass .hero__content {
+  transform-origin: 0 0;
+  will-change: transform;
+}
+html.hv-on #hero.hv-pass .hero__title {
+  visibility: hidden;
+}
+/* (the copy and the controls are named .hv-fade by the script: a rule ending in a bare * would make every
+   change of the pass's classes on the root restyle the whole page) */
+html.hv-on #hero.hv-pass .hv-fade {
+  will-change: opacity;
+  transition: none;
+}
+/* once the ring covers the screen (html.hv-covered) the film is hidden, and the main visual comes back in front:
+   its canvas, with the opening left clear, now hides what the cut hid (cheaper without a GPU); the shade goes */
+html.hv-on.hv-ready.hv-covered #hero {
+  z-index: 4;
+}
+html.hv-on.hv-covered #hero .hero__shade {
+  visibility: hidden;
+}
+/* while the pass plays on its own (2026-12-19), where input cannot be cancelled event by event (a touch going on
+   into a fling, a flick already under way, the scroll bar), the page's own scrolling stops; the script still
+   scrolls it. The scroll bar's room is kept so nothing moves sideways: that takes the root (the body's overflow,
+   carried up to the page, would not keep it), so the body's own goes meanwhile (the root clips the same). */
+html.hv-lock {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+html.hv-lock body {
+  overflow: visible;
+}
+
+html.hv-on #hero.hv-thru,
+html.hv-on #hero.hv-thru * {
+  pointer-events: none !important;
+}
+html.hv-on #hero.hv-thru :is(.hero__content, .hero__vbtn, .hero__scroll) {
+  visibility: hidden;
+}

@@ -1,6 +1,7 @@
 /* ============ Main visual (#hero) — v2 for the new film, 2026-12-18 ============
-   The film (assets/MV-vi.mp4: a presenter at a "System Architecture" screen, the audience in front) is the
-   picture; the copy sits on a soft pool of shade low on the left, and the rest of the film stays clear.
+   The film (assets/MV-vi.mp4; since 2026-12-19 assets/mv.mp4, with its sound: a presenter at a "System
+   Architecture" screen, the audience in front) is the picture; the copy sits on a soft pool of shade low on
+   the left, and the rest of the film stays clear.
    - Shade: four eased gradients instead of three flat ones. A pool behind the copy (an ellipse centred on it),
      a light veil from the left that ends well before the presenter, and thin top and bottom edges for the
      header and the controls. The stops follow an ease-out curve, so no band shows where the shade ends.
@@ -36,7 +37,7 @@ html.sky #hero {
 /* ---------- film and shade ---------- */
 html.sky #hero .hero__video {
   background-color: rgb(var(--hv-ink));
-  background-image: url("../assets/video/mv-vi2-poster.webp");
+  background-image: url("../assets/video/mv-1219-poster.webp");
 }
 html.sky #hero .hero__shade {
   background:
@@ -48,7 +49,7 @@ html.sky #hero .hero__shade {
 /* portrait screens (the film is the portrait crop, the copy fills the lower half): shade from the bottom */
 @media (max-aspect-ratio: 4/5) {
   html.sky #hero .hero__video {
-    background-image: url("../assets/video/mv-vi2-poster-portrait.webp");
+    background-image: url("../assets/video/mv-1219-poster-portrait.webp");
   }
   html.sky #hero .hero__shade {
     background:
@@ -323,6 +324,39 @@ html.sky #hero .hero__vbtn:hover {
 html.sky #hero .hero__vbtn svg {
   width: 11px;
   height: 11px;
+}
+/* the film's sound (2026-12-19): SOUND stands left of BG VIDEO, the two as one group where BG VIDEO stood alone
+   (style.css), each with BG VIDEO's look; a speaker with waves when the sound is on, with a cross when it is off */
+html.sky #hero .hero__ctrls {
+  position: absolute;
+  right: clamp(16px, 4vw, 40px);
+  bottom: 24px;
+  z-index: 3;
+  display: flex;
+  gap: 8px;
+}
+html.sky #hero .hero__ctrls .hero__vbtn {
+  position: relative;
+  right: auto;
+  bottom: auto;
+}
+html.sky #hero .hero__sbtn svg .ln {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+html.sky #hero .hero__sbtn .i-snd-on,
+html.sky #hero .hero__sbtn[aria-pressed=true] .i-snd-off {
+  display: none;
+}
+html.sky #hero .hero__sbtn[aria-pressed=true] .i-snd-on {
+  display: block;
+}
+@media (max-width: 599px) {
+  html.sky #hero .hero__ctrls {
+    bottom: 20px;
+  }
 }
 
 /* ---------- entrance: a short rise for the groups, the letters rise into their lines ---------- */

@@ -47,7 +47,8 @@ reports to the company's Cloudflare Web Analytics. A copy must not do either.
 5. **`CNAME` left out:** it contains `0x48lab.com` and would claim the company's domain if this folder were pushed to GitHub Pages.
 
 Everything else is unchanged: `canonical` / `og:` URLs, the public Web3Forms key in the markup, external links
-(8x9.jp, App Store, Google Play, Unsplash credits, the Google Form fallback link).
+(8x9.jp, App Store, Google Play, Unsplash credits, the Google Form fallback link). (The Unsplash credits went with
+the industry photos they named on 2026-12-19: see "Industries: new photos".)
 
 Since 2026-12-18 the top page's form lives on its own page, `contact/index.html` (see "Inquiry page" below). Points 2–4
 apply there in the same way: it loads `js/replica-guard.js`, its form `action` is `#`, and it has the `noindex` tag.
@@ -162,6 +163,8 @@ sections are still the replica.
   - Undo: copy `index.html` and `css/style.css` back from `previous/mv-before-2026-12-18/`.
   - The same day the hero was redesigned around this film; see "Main visual redesigned for the new film
     (2026-12-18)" near the end of this file (new film copies `mv-vi2-*`).
+- **Film replaced a third time (2026-12-19)** with the client's `assets/mv.mp4`, now played with its sound: see
+  "Main visual: the client's new film, with its sound (2026-12-19)" near the end of this file (copies `mv-1219-*`).
 
 **Section 01 "Why HackLab" (`#intro`, 2026-12-04)**, built from the 1672 px design image:
 
@@ -1508,6 +1511,8 @@ more natural effect, a better treatment around the film so the film itself looks
 
 ### Main visual → Why HackLab: through the full stop (2026-12-18, second version)
 
+*Replaced on 2026-12-19 by "the glass gathers" (third version, below). Kept here as a record.*
+
 Request: the move from the main visual to the next section with an effect like keitodaze.jp's, made even more
 compelling, after studying that site closely. Redone the same day, after the first version was judged awkward:
 natural, elegant and impressive.
@@ -1753,6 +1758,508 @@ main visual and the footer as they are.
 - **Undo:** remove the `compact.css` link from `index.html` (or copy `index.html` back from
   `previous/compact-before-2026-12-18/`), copy `js/hero-pass.js` and `js/main.js` back from the same folder, then
   delete `css/compact.css`.
+
+### Main visual → Why HackLab as one move, not a scrub (2026-12-19)
+
+Request: the pass from the main visual into the next section felt awkward because it followed the scroll bit by
+bit; it should happen the moment you scroll and take you straight to the next section.
+
+- **Now:** the first scroll down at the main visual starts the pass (the full stop, as before), and it plays
+  through on its own in 1.3 s, landing on Why HackLab. The first scroll up from the top of Why HackLab (or from a
+  little below it, if that scroll would reach it) plays it back to the main visual. The rest of the page scrolls
+  as before.
+  - Starts it: the mouse wheel, a trackpad, a touch swipe, ↓ / PageDown / Space (↑ / PageUp / Shift+Space back),
+    and the SCROLL link. Home, End and the header's links to later sections scroll as they did.
+  - The move's pace: under way on the next frame (the light opens in the full stop and the copy starts to go
+    within about 0.2 s on this machine), even through the title, then a long, soft landing through the ring and
+    as Why HackLab settles. Frames on the camera's course are the same as before; only their timing is new.
+  - Input that comes while it plays is ignored, and so is the rest of the same flick once it lands (until the
+    wheel or touch has been still for 0.2 s, at most 0.7 s). A notch after a pause scrolls the page as usual.
+  - Left part-way through the pass some other way (the scroll bar dragged, a search on the page), the page plays
+    the pass on, the way it was going.
+  - A link clicked during the move goes where it says, from where the page is.
+- **How:** `js/hero-pass.js` scrolls the page itself, frame by frame, along the pass, and draws each frame at
+  once, so the pinned main visual, the held sections and everything else that follows the scroll stay exactly as
+  before. Wheel and key presses are cancelled one by one, so the scroll bar stays in place. Where the browser no
+  longer lets the page cancel them (a touch, which flings on once let go; a trackpad flick already under way; the
+  scroll bar), the page's own scrolling is stopped for the move (`html.hv-lock` in `css/hero-pass.css`), keeping
+  the scroll bar's room so nothing shifts sideways; the bar itself is not drawn for that moment. The wheel and
+  touch listeners that can cancel are only attached near the main visual, so the rest of the page scrolls as
+  freely as before. On a slow frame (this machine without a GPU, while the ring first covers the screen) the
+  move advances at most 100 ms, so it slows for a moment rather than skipping part of the pass.
+- **`js/main.js`:** the header hides when scrolling down and shows when scrolling up. During the move its check
+  could run twice on the same place and read that as "not going down", bringing the header back after the move
+  some of the time. It now changes only when the page has moved. Nothing else changed.
+- **Not changed:** the pass's look, the main visual, the sections, the footer, reduced motion (the pass is still
+  off: the page scrolls normally), and browsers without scroll-linked animations (plain scrolling).
+- **Text:** none added or removed.
+- **Checks** (Chrome, headless):
+  - wheel down and up, ↓ / PageUp / Space / Shift+Space, the SCROLL link (hash `#intro` set) at 1536 × 864;
+    wheel or swipe down and up at 1920 × 1080, 1280 × 720, 1024 × 768, 768 × 1024 and 390 × 844;
+  - extra wheel notches during the move are all cancelled; a trackpad-style flick from below Why HackLab and a
+    touch drag from below it (the browser makes most of their events uncancellable) both play back to the top
+    with the page never pulled the other way; the stop comes on and goes after; page and header width unchanged
+    with real scroll bars;
+  - the page left at 30 % / 40 % of the pass, going down / up: played on to Why HackLab / the top;
+  - Why HackLab after the move is pixel-identical to the page before this change scrolled there (three runs); the
+    main visual after the move back is identical to a fresh load except the two looping animations (the pulsing
+    dot, the SCROLL line);
+  - phone menu open: no pass; reduced motion: plain scrolling; opening `/#intro`; resizing during the move; a header
+    link to Services from the top; no console errors.
+  - Frame times on this machine are the same as for the scrolled pass before (about 15–20 frames a second for this
+    part of the page here; the machine was heavily loaded).
+
+  Not checked: Safari, Firefox, real phones and trackpads (the touch fling could only be imitated step by step).
+- **Undo:** copy `index.html`, `js/hero-pass.js`, `css/hero-pass.css` and `js/main.js` back from
+  `previous/hero-snap-before-2026-12-19/`.
+
+### Development & Support: seven services (2026-12-19)
+
+Request: two more services in 開発も、保守も、頼めます。, an app one and an AI one, in the style of the other five,
+with their pictures left blank for now and their text written in full.
+
+(Later the same day the two cards got their pictures and the seven were put in two groups, with new numbers: see
+the next section. The numbers below are the ones this first version used.)
+
+- **The two new cards** (all of this is new text):
+  - **SERVICE 06 モバイルアプリの開発**
+    - Text: Flutter を中心に、iOS と Android のアプリを一つのコードで開発します。ストアへの申請と、公開後の OS
+      更新に合わせた改修まで行います。
+    - 対応範囲: Flutter / Swift / Kotlin / ストア申請
+    - Button 相談する → `contact/?topic=モバイルアプリ開発` (the form opens with モバイルアプリ chosen).
+  - **SERVICE 07 生成AIの導入・組み込み**
+    - Text: 問い合わせへの自動応答や、書類・レポートの作成など、生成AIを今の業務やシステムに組み込みます。
+      小さな試作で効果を確かめてから、本格的な導入へ進めます。
+    - 対応範囲: 生成AI / 自動応答 / 物体認識 / PoC
+    - Button 相談する → `contact/?topic=AI活用型 受託開発` (the form opens with AI活用型 受託開発 chosen). 01's
+      詳しく見る already leads to `lp/ai-development/`, and that page's own form sends nothing (see "Found on the live
+      site" below), so 07 goes to the inquiry form.
+  - Every claim is one the site already makes: Flutter first, iOS and Android from one code base (Strengths);
+    Swift and Kotlin, 生成AI replies to enquiries and automatic reports (Works, by industry); store re-submission
+    (02, `lp/flutter/`); AI-linked systems for three years and more, and a 3D object-recognition project (Works);
+    小規模なPoCから本格開発まで (Why HackLab). The cards are written like the five: a short title, two sentences in
+    です・ます, four items in 対応範囲.
+  - 01 システム・アプリの開発 also names apps and 生成AI; it is the broad "we build it" card and is unchanged.
+- **Pictures:** each new card has a blank frame where the picture goes: the same box as the others' pictures
+  (120 × 90 in the drawings' units, 95 × 71 px at 1536 px), a dashed edge in the cards' pale blue
+  (`.svc__icon--blank` in `css/services.css`). To put a picture in, replace the `<span class="svc__icon
+  svc__icon--blank">` with an `<svg class="svc__icon" viewBox="0 0 120 90">` (as the five: a `<symbol>` in the
+  `<svg>` block at the top of `<body>`) or an `<img class="svc__icon" alt="">`. It takes the same box, keeps its
+  proportions, and floats in and lifts on hover like the others (tried with a stand-in image).
+- **Layout:**
+  - **From 900 px:** two rows, four cards and three, the second row centred (an 8-column grid, two columns a
+    card, so the gaps match).
+    - From 1200 px the rows keep the section's width, so the cards are about a quarter wider than when five
+      shared it (237 → 299 px at 1536).
+    - At 900–1199 px the rows take the width of the sections around them (before: a fixed 880 px block, 792 px
+      on screen at that range's zoom, three across).
+      The cards are 200–270 px there, so the 対応範囲 label sits in the line, as at 1200–1599 px; in its own
+      column it squeezed the lists to a word a line.
+  - **600–899 px:** two by two, with 07 centred below. **Phones:** one column, as before.
+  - **Section height:** about 1170–1250 px from 1024 px up (before: 810–850 from 1200, 1140 at 900–1199). Phones:
+    3430 px (before: 2560).
+- **Line breaks:**
+  - At 1200–1599 px the card text used to break between any two characters (「システ/ム」「レポー/ト」「OS 更/新」),
+    because five columns were too narrow for whole phrases. Four leave room, so the text now breaks between
+    phrases there, as at every other width, and the lines stay balanced.
+  - A few words the phrase breaks still split at some widths are kept on one line (`.svc__nb`, as 03 already did
+    for 「PHP2Shell」や、): Node.js を、 (02), Cloudflare による (05), OS 更新 (06) and 生成AI (07). This is markup
+    only; the text of 02 and 05 is unchanged.
+- **Entrance:** 05 now starts the second row's stagger (delay 0, then 06 at 80 ms and 07 at 160 ms), as the first
+  row runs 0–240 ms.
+- **Not changed:** the five cards' text, links and pictures, the section's head, the other sections, the footer.
+- **Text:** new as listed above (two titles, two texts, eight 対応範囲 items, two 相談する buttons); none removed.
+- **Checks** (Chrome, headless; 1920, 1536, 1280, 1200, 1100, 1024, 900, 768, 600 and 390 px):
+  - no console errors at any width;
+  - every card's lines read out at every width: no split word, and no line starting with a particle;
+  - 06 and 07 render their type at exactly 01's sizes at every width;
+  - the entrance, the hover lift, keyboard focus (card outline and filled button), the 開発・保守 highlight in the
+    header, and both buttons opening the form with the right topic (nothing sent);
+  - the main visual → Why HackLab pass still lands on Why.
+
+  Found, not changed: on phones the 対応範囲 label is 11 px in all seven cards (`css/sky.css`), under the 12 px
+  floor for Japanese text. Not checked: Safari, Firefox, real phones and tablets.
+- **Undo:** copy `index.html` and `css/services.css` back from `previous/services-seven-before-2026-12-19/`.
+
+### Development & Support: pictures for the new cards, and the services in two groups (2026-12-19, later)
+
+Request: pictures for the two new cards in the style of the others, in the place of the blank frames, and a
+better arrangement of the section.
+
+- **Pictures** (`<symbol>`s in the `<svg>` block at the top of the section, drawn in the set's 120 × 90 box with
+  its four blue gradients, the darker band under each shape for its thickness, the soft ground shadow and one
+  motif in #1f64dc):
+  - モバイルアプリの開発 (`#svc-app`): two phones, the front one in the deep blue with an app on its screen (a
+    header and four tiles), the one behind in the paler blue with a list: one app on iOS and Android.
+  - 生成AIの導入・組み込み (`#svc-ai`): a reply bubble outlined like the cloud of the server card, the sparkle of
+    生成AI inside, and a small deep-blue bubble with "…" in front: an enquiry answered automatically.
+  - Tried and dropped: a chip with a sparkle (its pins read as a crown at card size). The blank-frame styles are
+    gone with the frames.
+- **Two groups:** the title says 開発も、保守も, so the cards now stand under those two words:
+  - **開発** (Development, building something new): 01 システム・アプリの開発, 02 モバイルアプリの開発,
+    03 生成AIの導入・組み込み;
+  - **保守** (Support, looking after what already runs): 04 保守・バージョンアップ, 05 脆弱性への緊急対応 (still in
+    orange), 06 古いシステムの作り直し, 07 サーバー・Cloudflare の設定.
+  - The heading of each group: the word in the serif and sky gradient of the card numbers, DEVELOPMENT /
+    SUPPORT in the spaced capitals of SERVICE, and a fine line to the right edge. Both words come from the
+    section's own title and label.
+  - The cards are numbered 01–07 in reading order: the five older services moved from 01–05 to 01, 04, 05, 06
+    and 07; the new ones are 02 and 03 (they were 06 and 07).
+- **Rows:** from 900 px each group is one row across the full width, on a 12-column grid: the three 開発 cards
+  take four columns each, the four 保守 cards three, so both rows end at the same edges with the same gaps (at
+  1536 px: 404 and 299 px wide). 600–899 px: two across, 03 centred under 01 and 02; phones: one column. Each
+  group's row lines up its number rows, titles and footers on its own.
+- **Line breaks:** the card text is set in balanced lines at every width now (it was only below 1600 px), so the
+  wide 開発 cards don't end on a lone 「導入へ進めます。」. A paragraph of seven lines is not balanced by Chrome:
+  保守・バージョンアップ at 1024 and 1200 px still ends on 「行います。」.
+- **Structure:** each group is an h3 heading with its list labelled by it, and the cards' titles are h4 (they were
+  h3), so the outline reads 開発も、保守も、頼めます。 → 開発 → its three services → 保守 → its four. The h4
+  titles are given the phrase breaking that h1–h3 have; they render exactly as before (checked).
+- **Section height:** at 1536 px 1209 → 1257 px; at 1920 1171 → 1255; phones (390 px) 3434 → 3524.
+- **Text:** new: 開発 / Development and 保守 / Support as group headings; the numbers on the cards changed as
+  above. Nothing else added or removed.
+- **Checks** (Chrome, headless; 1920, 1536, 1280, 1200, 1100, 1024, 900, 768, 600 and 390 px):
+  - no console errors;
+  - every card's lines read out at every width: no split word, no line starting with a particle;
+  - 02 and 03 render their type and pictures at exactly 01's sizes; DEVELOPMENT / SUPPORT are drawn at 10 px
+    (zoom included, like SERVICE), 開発 / 保守 at 19–22 px;
+  - the entrance (headings fade in, each row rises 0–160 / 0–240 ms), the pictures' float-in and hover lift,
+    the tab order 01 → 02 → 03 → 04 with the focus outline, the header highlight, each button described by its
+    own card's title, both new buttons opening the form with the right topic (nothing sent), and the main
+    visual → Why HackLab pass.
+
+  Not checked: Safari, Firefox, real phones and tablets.
+- **Undo:** copy `index.html` and `css/services.css` back from `previous/services-groups-before-2026-12-19/` (seven
+  cards in rows of four and three, blank frames), or from `previous/services-seven-before-2026-12-19/` (the five).
+
+### Development & Support: an eighth service, kintone (2026-12-19, later)
+
+Request: one more card in the same style, for the no-code platform most used in Japan.
+
+- **Which platform:** kintone (Cybozu), the no-code business-app platform most widely used in Japan (Cybozu
+  reports over 40,000 companies under contract by mid-2026; in Norkresearch's 2024 survey of mid-sized and small
+  companies it was the tool most of them planned to adopt). The other well-known names are narrower for this
+  section: STUDIO makes websites, Bubble web services, and Power Apps / AppSheet live inside the Microsoft and
+  Google suites. kintone suits a company that builds and then looks after systems: apps built for the client,
+  extended with JavaScript and plugins, linked to other systems.
+- **The card** (SERVICE 04, in 開発 after 生成AI):
+  - title: kintone の導入・アプリ開発;
+  - text: Excel や紙で管理している業務を、ノーコードの kintone でアプリにします。現場の方が自分で直せる形でつくり、足りない
+    機能は JavaScript で補います。 (Two longer wordings ran a line longer than the other 開発 cards at some widths
+    and made the whole row taller.)
+  - 対応範囲: kintone / プラグイン / JavaScript / API連携;
+  - button: 相談する → `contact/?topic=Webシステム開発`. The form has no kintone option, so it opens with Webシステム,
+    the nearest, chosen.
+  - 「kintone で」 is kept on one line (`.svc__nb`), so no line starts with で (it did at 1280 px).
+- **Picture** (`#svc-nocode`): an app's window outlined like the chat and cloud pictures, with its parts in place in
+  the pale and mid blues and one slot empty (dashed). The missing part, in the deep blue, is being carried to it
+  by the pointer: an app put together without code. No kintone logo. Tried and dropped: a solid deep-blue
+  window, where the carried part disappeared into the frame.
+- **Rows:** 開発 now has four cards like 保守, so from 900 px both groups are one row of four (three of the 12
+  columns each). At 600–899 px both groups are two rows of two; phones get one column. The rule that centred
+  開発's third card at 600–899 px is gone.
+- **Numbers:** the four 保守 cards moved from 04–07 to 05–08 (脆弱性への緊急対応 is now 06).
+- **Section height** (as drawn): 1920 px 1255 → 1255; 1536 1257 → 1297; 1280 1250 → 1290; 1024 1311 → 1373;
+  900 1343 → 1450; 768 2062 → 2076; phones (390) 3524 → 3988.
+- **Text:** new: the card's title, text and 対応範囲 list above (the 対応範囲 label and the 相談する button are the
+  set's own). Changed: the numbers of the 保守 cards. Nothing removed.
+- **Checks** (Chrome, headless):
+  - at 19 widths from 320 to 1920 px, the picture, type sizes and icon size match the other cards, and no line in
+    any card starts with a particle;
+  - the 開発 row's titles, text, buttons and card heights line up (1440, 1024, 768 and 390 px);
+  - the entrance plays when the section is reached by mouse wheel, past the opening pass;
+  - tab order 03 → 04 → 05, and the 04 button is described by its own title;
+  - the link opens the form with Webシステム chosen (nothing sent);
+  - no console errors.
+
+  Not checked: Safari, Firefox, real phones and tablets.
+- **Undo:** copy `index.html` and `css/services.css` back from `previous/services-eight-before-2026-12-19/`.
+
+### Industries: new photos (2026-12-19)
+
+Request: replace the eleven photos in 業界ごとの課題に、合わせてつくります。 with eleven pictures the client sent, in
+order.
+
+- **Which goes where:** the pictures came in the tabs' reverse order (a government building with the national flag
+  first, a factory robot last), so each went to the industry it shows: 製造 ← factory robot arm, 建設 ← helmet and
+  drawings before cranes, 不動産 ← apartment block at dusk, 物流 ← container ship, truck and plane, 金融 ← coins and
+  a chart, IT・通信 ← Tokyo Tower in a web of light, 医療・福祉 ← doctor with a tablet in an operating room, 教育 ←
+  books on a classroom desk, 小売 ← shirts on a rail, 宿泊・飲食 ← hotel reception with a bell, 官公庁 ← government
+  building with the flag.
+- **Files:** `assets/industries/<industry>-v2.webp` (WebP, quality 84, at the pictures' own sizes, 1329–1672 px
+  wide; 1.44 MB for all eleven, 1.55 MB before). The old photos stay in the folder, unused. Only the open tab's
+  picture loads, as before.
+- **Crops:** the frame is about square from 1100 px, 2 : 1 at 600–1099 px and 16 : 11 on phones, and the
+  pictures are 16 : 9 to 9 : 8, so each is anchored on its subject (`object-position`, end of
+  `css/industries.css`): the whole helmet, the ship's bow and the plane, the coins, Tokyo Tower, the doctor and
+  the tablet, the books, the shirts, the flowers and the bell, the building and the flag. 製造 and 不動産 stay
+  centred. At 600–767 px the sample-UI card still covers part of the frame's right half, as it did before (Tokyo
+  Tower in IT, most of the coins in 金融).
+- **Credits and shade:** the eleven "Photo: … / Unsplash" links named the photographers of the old photos, so they
+  are removed. The dark shade along the bottom of each photo only kept those credits readable, so it went with
+  them (`css/sky.css`, and the plain version in `css/industries.css`); the shade at the top behind 01 / 11 and the
+  industry's name stays.
+- **Text:** new: the eleven `alt` texts (工場のラインで部品を組み立てる産業用ロボットアーム, 建設中のビルとクレーンを背に
+  置かれたヘルメットと図面, 夕暮れに窓の明かりがともる集合住宅, コンテナ船とトラックが並ぶ港と、上空を飛ぶ旅客機,
+  高層ビル街とチャートを背に積み上がる硬貨, 光の線で結ばれた東京タワーと高層ビル群, モニターが並ぶ手術室でタブレットを
+  操作する医師, 黒板のある教室で机に置かれた教科書とペン, シャツやジャケットが並ぶアパレル店の売り場,
+  花と呼び鈴が置かれたホテルのフロント, 日本の国旗が掲げられた官公庁の建物). Removed: the eleven credits.
+- **Note on 宿泊・飲食:** the picture carries a small embossed logo in its top-right and bottom-right corners (a
+  stock-photo or generator mark). It is not visible on the page at any width (cropped off or under the top shade),
+  but it is in the file; if the picture is licensed, the clean file can replace `hospitality-v2.webp` as it is.
+- **Checks** (Chrome, headless): all eleven frames at 1920, 1536, 1100, 1099, 1024, 600 and 390 px; no console
+  errors or missing files; switching tabs by click and by keyboard (→, End) loads each picture; the alt texts in
+  the accessibility tree; the contact page with the new `css/sky.css`. Not checked: Safari, Firefox, real devices.
+- **Undo:** copy `index.html`, `css/industries.css` and `css/sky.css` back from
+  `previous/industries-photos-before-2026-12-19/` and set `css/sky.css?v=10` again in `contact/index.html`.
+
+### Main visual: the client's new film, with its sound (2026-12-19)
+
+Request: replace the main visual's film with `assets/mv.mp4`; whenever the main visual is on screen, play it
+automatically with its sound; when another section comes into view, fade the sound out, starting after about 0.5 s.
+
+- **The film:** `assets/mv.mp4` (1280×720, 24 fps, 10.0 s, stereo AAC). The same scene as before (the presenter
+  in pink at "System Architecture"), with new movement. Its sound is the same track as the previous film's (same
+  level curve, −14.4 LUFS).
+- **Copies** (`assets/video/`, new names so that a browser holding the old film can't keep showing it):
+  `mv-1219-1080.mp4` (1920×1080, 2.7 MB), `mv-1219-720.mp4` (1.1 MB), `mv-1219-portrait.mp4` (810×1080, the same
+  crop at x = 740, which keeps the presenter in view in every frame, 1.3 MB). Stills `mv-1219-poster.webp` and
+  `mv-1219-poster-portrait.webp` are the first frame. The processing is the same as `mv-vi2-*`: Lanczos, light
+  sharpening, the same light grade; x264 veryslow, CRF 23 / 27 / 25, 2 s keyframes, fast start. What's new is the
+  sound, in each copy (AAC 192 kbit/s, about 240 KB per file). The source's colour tags (BT.601 matrix) are kept;
+  the `mv-vi2-*` copies had lost them, so Chrome drew those slightly off their stills.
+- **The loop point, sound:** the sound runs right up to the cut (its first sample is far from zero), so every
+  10-second loop would click. It is trimmed to exactly 10.000 s and given a 10 ms fade at each end. Level
+  unchanged (−14.4 LUFS, peak −1.4 dBFS).
+- **The loop point, picture:** the last frame doesn't quite meet the first. SSIM is 0.948 there, against 0.997
+  between neighbouring frames (the previous film: 0.971), so the presenter jumps slightly every 10 s. Left as
+  supplied: a cross-fade would shorten the film and blend its sound.
+- **When the sound plays** (`js/main.js`): while the main visual is on screen on its own.
+  - When another section comes into view, the sound holds for 0.5 s, then fades out (exponentially, time
+    constant 0.5 s: −9 dB after the first second of the fade, silent by 2.5 s). The film plays on until then,
+    then pauses.
+  - With the pass into Why HackLab, "another section comes into view" means the page starts to move, because
+    Why HackLab shows in the full stop from its first pixels.
+  - Coming back (the pass played back, or a scroll to the top) fades the sound back in (95 % after 0.9 s).
+  - A quick move away and back within 0.5 s doesn't fade at all.
+- **What browsers allow:** a page may start sound only after the visitor clicks, taps or presses a key on it;
+  scrolling doesn't count. Chrome also allows it on a page reached by a link from the same site, and on sites
+  where the visitor often plays media. So:
+  - the film always starts muted;
+  - the sound comes on at the first click, tap or key anywhere, or at once where the browser already allows it
+    (asked with a 50 ms silent clip);
+  - the new **SOUND** button turns it on or off, and the choice is kept for the visit (sessionStorage
+    `hl-mv-sound`).
+- **The SOUND button** (`index.html`, `css/hero.css`):
+  - It sits left of BG VIDEO and looks the same: the same pill, Montserrat 10 px, and icon only on phones.
+  - The icon is a speaker with waves when the sound is on, with a cross when it is off.
+  - It is a toggle (`aria-pressed`) named 背景動画の音声.
+  - Both buttons now sit in `.hero__ctrls`; BG VIDEO hasn't moved.
+  - The button carries the `hero__vbtn` class, so it fades with the other controls during the pass.
+- **How the fade works:** a Web Audio gain on the film's sound. It is exact however busy the page is (the pass is
+  heavy here), and it is the only way to fade on iPhones, where a film's volume can't be set.
+  - The audio context is never suspended: once the film is wired to it, a suspended context stops the film
+    (measured).
+  - The films must be served from the site itself: Web Audio plays a film from another domain silent unless that
+    domain sends CORS headers.
+  - On iPhones the sound then follows the silent switch (not checked on a device).
+- **Also changed:** the film now pauses at the top of Why HackLab once its sound has faded. There the film's foot
+  lies exactly on the screen's top edge, which the visibility observer counted as on screen, so it used to play
+  on unseen. The observer's view is now taken 1 px in.
+- **Text:** new: SOUND, and the button's name 背景動画の音声. Nothing removed.
+- **Checks** (headless Chrome under Chrome's real autoplay rule; page state read without a user gesture, which
+  would otherwise count as one):
+  - with no click, the film plays muted, no audio context is made, it pauses at Why HackLab and plays again at
+    the top; no console messages;
+  - a click on the film brings the sound up (about −15 dB);
+  - scrolling down, the gain holds at 1.0 for 0.5 s and is 0 by about 3.1 s, then the film pauses;
+  - scrolling back up, the sound rises from the first frame of the move;
+  - SOUND off and on, and BG VIDEO pause and play, all behave;
+  - Enter on SOUND before any click turns the sound on;
+  - from the inquiry page by a link, the sound starts without a click; so it does where the browser allows sound;
+  - reduced motion: BG VIDEO starts the film with its sound, and a nudge down and back within 0.25 s doesn't fade;
+  - phone (390×844, touch): the portrait copy loads, and a tap lets the sound on;
+  - the button pair at 16 sizes from 1920×1080 to 320×568: aligned 8 px apart, inside the screen, clear of the
+    SCROLL cue and the copy;
+  - only one copy is downloaded per visit; no missing files.
+- **Not checked:** Safari (macOS, iOS), Firefox, real phones, and how the sound actually sounds (no audio output
+  here; levels were measured).
+- **Undo:** copy `index.html`, `js/main.js` and `css/hero.css` back from `previous/mv-sound-before-2026-12-19/`.
+  The `mv-vi2-*` copies are still in `assets/video/`.
+
+### Main visual → Why HackLab: the glass gathers (2026-12-19, third version)
+
+*Refined later the same day into the fourth version, "the light gathers" (below). Kept here as a record.*
+
+Request: replace the pass from the main visual into the next section with an effect like the opening's, but
+different: fragments coming from every direction and converging on the centre as the second section appears.
+
+- **Now** (`js/hero-pass.js`, `css/hero-pass.css`). It is still one move, started by the first scroll, and now
+  takes 1.4 s (was 1.3 s). Positions are shares of the move.
+  - **Gather:** the copy and the buttons fade at once. About two hundred triangles of glass in the brand's light
+    blues fly in from beyond every edge, all turning a little the same way, tumbling, nearer the camera at first.
+    Each one settles flat into its own place and takes on the page's light, with a faint tint of its own colour
+    left so the pane reads as glass. Its edges catch the light as it lands. They land from the edges inward, so a
+    pale pane closes in round the film, which recedes and darkens. A piece's place lightens just before it
+    arrives, so the last gaps close softly rather than as dark cracks.
+  - **Lock-in** (about 60 %): the last pieces meet in the middle. The pane is whole for a moment and a soft light
+    gathers where they met. The main visual is switched off behind it, unseen.
+  - **Open:** a soft band of light spreads from the middle to past the corners, and the pane clears behind it.
+    Each piece lifts slightly as it goes, and its edges glint as the band passes. Why HackLab's entrances start
+    behind the pane just before it opens, so they are under way as it shows; the numbers count from halfway.
+  - **Played back** (scrolling up from the top of Why HackLab): the same in reverse. The band closes in, the pane
+    re-forms, the pieces lift off from the middle outward, and the film and copy return.
+- **Kinship with the opening:** the same glass (triangles in two lit facets, light from the upper left, the same
+  family of blues, lighter here), a shared turn, and a lock-in followed by light.
+  **Differences:** the pieces come straight at the screen from all four sides (no tilted disc), they build a pane
+  of the page rather than the logo, and they land from the outside in.
+- **Why a pane, not a cut-out:** a first build cut the main visual away under each landed piece (a clip path
+  updated as they landed), so Why HackLab appeared tile by tile. On this machine without a GPU that mask cost
+  about 25 ms every frame, with or without the film, and halved the frame rate (about 40 frames in 1.4 s, against
+  57–66 before). The pane is drawn on the same canvas as the pieces, and the main visual is never cut.
+- **Cost on this machine** (frames drawn in the same 1.4 s window, against the full-stop pass, runs alternating):
+  - 1440×900: 69–83 frames against 62–72 (four runs each);
+  - 1920×1080: 64–80 against 49–55 (two runs each);
+  - the compositor's median frame: 13–17 ms against 17–20 ms;
+  - the main thread is busier (about 0.85 s of the 1.4 s, against 0.6 s), because the canvas is drawn there.
+
+  There is no blur and no backdrop filter. The canvas covers only what is drawn on it and is empty (0×0) outside
+  the pass.
+- **Kept from the one-move version:** how the pass starts and plays, input ignored while it plays, links and
+  `#intro`, the pin and the hold, the header, and reduced motion (no pass).
+- **`js/main.js`:** two comments only; they now describe the glass instead of the full stop. The sound still holds
+  for 0.5 s after the page starts to move, then fades.
+- **Text:** none added or removed. The canvas and the film's veil are `aria-hidden`.
+- **Checks** (Chrome, headless):
+  - frame by frame in slow motion at 1440×900 (down and up) and at 390×844;
+  - wheel down and up with the sound on:
+    - it lands at Why HackLab (900 px);
+    - the gain holds, then fades out, and comes back on the way up;
+    - at both ends the canvas is empty, and the film's size, its veil and the copy are restored;
+  - also: the SCROLL link (hash `#intro`), PageDown, a phone swipe down and up, opening `/#intro` from outside,
+    resizing during the move (both ways), and reduced motion;
+  - no errors.
+- **Console:** one new warning on this machine. Chrome says the main visual's still (`mv-1219-poster.webp`) was
+  preloaded but not used within a few seconds of load.
+  - Cause: the full-stop pass happened to lay out the main visual while the fonts loaded, which used the still
+    early; the new pass has no reason to.
+  - Effect: none. The still is downloaded once and shown as before.
+  - The warning appears only when the opening ends more than about 3 s after load (4 s here).
+- **Not checked:** Safari, Firefox, real phones, a machine with a GPU.
+- **Undo:** copy `js/hero-pass.js`, `css/hero-pass.css`, `js/main.js` and `index.html` back from
+  `previous/hero-shards-before-2026-12-19/`. That restores the full-stop pass as one move, with the film and its
+  sound.
+
+### Main visual → Why HackLab refined: the light gathers (2026-12-19, fourth version)
+
+Request: the third version still felt a bit awkward, going down and coming back up alike; polish both into a more
+refined, pleasing experience.
+
+- **What was awkward in the third version:**
+  - about two hundred saturated pieces tumbling over the film at once;
+  - a hard, ragged white pane closing over a darkened film, with dark cracks between the pieces;
+  - a blank white screen for the middle third of the move;
+  - Why HackLab appearing inside a blue "radar" ring, so the move played as two separate acts;
+  - going up, the same film played backwards (the pieces sucked out of the pane), ending with a burst of shards
+    over the main visual;
+  - the header sliding away halfway through the reveal.
+- **Now:** one gesture, 1.3 s, played forward in both directions.
+  - **Gather:** the page's own light closes in from the edges toward the middle, as an ellipse of the screen's
+    shape with a soft edge. The edge sharpens as it closes, so the last of the page shuts like a camera iris.
+  - **The glass:** about seventy slivers of clear glass (about forty on a phone) ride that edge. They all turn a
+    little the same way and tumble slowly, so their faces flash as they turn to the light. They grow smaller as
+    they go deeper and are gone into the light before the middle.
+  - **The main visual:** the film recedes a little (6 %); the copy and the buttons go at once.
+  - **Meet** (halfway): the light shuts with a soft glow where it met; the main visual is switched off behind it.
+  - **Open:** Why HackLab opens from the middle, fast at first and slowing toward the corners, with the light's
+    edge glowing faintly as it goes. Its entrances play as it opens; the numbers count once it is mostly open.
+  - **Back up:** the same gesture plays forward again, not as a rewind. The glass and the light gather over Why
+    HackLab, then the main visual opens from the middle; the film settles to full size and the copy fades back
+    in at the end.
+- **The glass itself:** paler and clearer than before (mostly ice and pale blue, little cyan). The pieces are long
+  slivers with light edges, and the two facets are only slightly apart (no "paper dart" look). Larger pieces start
+  near the camera.
+- **Header:** it no longer slides off halfway through the move; it stays as a steady frame while the pass plays
+  (`html.hv-move`, read by `js/main.js`). It hides as before once you scroll on.
+- **Removed:** the tiled pane, the film's dark veil (and its CSS), the blue ring.
+- **Cost on this machine:** 46–58 frames in the same 1.4 s window, against 40–50 for the full-stop version (four
+  runs each, alternating; the machine was busy, load 6–7). No blur, no backdrop filter, no mask. The canvas is
+  empty outside the pass.
+- **Text:** none added or removed.
+- **Checks** (headless Chrome):
+  - slow-motion frames down and up at 1440×900, and down at 390×844;
+  - wheel down and up with the sound on:
+    - it lands at 900 px;
+    - the sound fades out, then comes back on the way up;
+    - at both ends the canvas is empty, and the film's size and the copy are restored;
+  - the header stays during the move and hides on the next scroll down;
+  - the SCROLL link (`#intro`), PageDown, a phone swipe both ways, `/#intro` from outside, resizing during the
+    move (both ways), and reduced motion (no pass);
+  - console: only the poster-preload warning noted in the third version.
+- **Not checked:** Safari, Firefox, real phones, a machine with a GPU.
+- **Undo:** copy `js/hero-pass.js`, `css/hero-pass.css`, `js/main.js` and `index.html` back from
+  `previous/hero-glass-before-2026-12-19/`. That restores the third version.
+
+### Team (07) → Leadership: the representative and a message (2026-12-19)
+
+Request: take the second member card out of the project entirely; show the CEO's photo on the left with the
+details on the right, a message from the CEO under them, and a section title that fits the new content.
+
+- **Removed:** the second member card (photo, role, name, English title). Its photo file is no longer in
+  `assets/team/`; it was moved into the backup folder. Its rules in `css/sky.css` and a comment in the old
+  `style.css` that named it went too. No other page, the sitemap or the structured data mentioned it. Not changed:
+  the older backups in `previous/` and the design brief in `redesign-brief/` still show it.
+- **Title:** label 07 Team → 07 Leadership; 一緒に、つくる人たち。 → ハックラボを、率いる人。 The footer link チーム →
+  代表メッセージ (same `#team` anchor; the section keeps its id).
+- **The card** (`css/team.css`, loaded after `css/sky.css`): one white card in the page's card style.
+  - Top: the photo on the left in the old cards' sky duotone (full colour under the pointer, the page's tilt), a
+    little closer than before so the face carries the frame. On the right: the role chip, the name in the titles'
+    serif, Representative Director, a short sky bar and a short profile.
+  - Below: 代表メッセージ / MESSAGE FROM THE CEO with a fine line to the card's edge, like the 開発 / 保守 headings of
+    the services. Then the lead line under the photo's column and the message with the signature under the
+    profile's column.
+  - The 8x9 school card below is unchanged.
+- **Layouts:** from 900 px, two columns (photo 340 px; 300 px below 1200). At 600–899 px a narrower photo, with
+  the lead line and message in one column. Below 600 px a small photo beside the role and name, with the profile
+  and message at full width (88 px photo below 375 px).
+- **Entrance:** the card rises in and the photo settles from a slight zoom; the message rises in as it is
+  reached. No blur.
+- **Text (new, drafted for the client to confirm):**
+  - profile: Androidの黎明期からアプリ開発に携わり、入門書『10日でおぼえるAndroidアプリ開発入門教室』（翔泳社）を執筆。
+    現在は、生成AIを取り入れた受託開発と、長く安定して動き続けるシステムづくりに取り組んでいる。
+  - lead: 丁寧に作り、長く守る。 (the company's own line, from the footer)
+  - message: 2010年の創業以来、私たちは受託開発を仕事の中心に置いてきました。Androidの黎明期から生成AIの時代まで、技術が
+    大きく変わるたびに学び直しながら、お客さまのシステムをつくり、支え続けています。／大切にしているのは、つくったものが
+    長く、安心して使い続けられることです。リリースはゴールではなく、お付き合いの始まりだと考えています。生成AIで開発を
+    速くするのも、そうして生まれた時間を、お客さまの課題と向き合うことに使うためです。／構想がまだ固まっていなくても、
+    古いシステムをどうすべきか迷っていても構いません。まずはお気軽に、お話をお聞かせください。
+  - signature: 株式会社ハックラボ 代表取締役 寺園 聖文
+  - headings: ハックラボを、率いる人。, Leadership, 代表メッセージ, Message from the CEO; footer link 代表メッセージ.
+- **Facts used:**
+  - the founding year and the Android book come from the page's own History and Strengths sections;
+  - the National Diet Library's record of the book names 寺園聖文 as its author;
+  - the rest of the message restates the page's own points: systems that keep running, AI in the development
+    process, and enquiries welcome from the planning stage.
+
+  Nothing about the representative's personal history beyond that.
+- **Sizes drawn** (after the section zoom), at 1440 px:
+  - name 26 px, lead line 23 px, body text 13.6 px;
+  - smaller text at least 12 px (Japanese) and 10 px (MESSAGE FROM THE CEO), with the floors in
+    `css/compact.css`.
+- **Checks** (Chrome, headless; 14 widths from 320 to 1920 px):
+  - no overflow, and no line starting with a particle;
+  - two phrases that the phrase breaking split at narrow widths are kept whole (取り組んでいる, お聞かせください);
+  - reached by mouse wheel from the top, the card and the message enter and the photo settles;
+  - the tilt and the colour work under the pointer;
+  - the heading order is h2 → name → 代表メッセージ → school;
+  - the footer link lands on the section;
+  - with reduced motion everything simply shows;
+  - no console errors and no failed requests.
+
+  Not checked: Safari, Firefox, real phones.
+- **Undo:** copy `index.html`, `README.md`, `style.css`, `css/sky.css` and `css/compact.css` back from
+  `previous/team-before-2026-12-19/`. Move the photo in its `assets/team/` folder back to `assets/team/`, and
+  remove the `css/team.css` link.
 
 ## Found on the live site (for the renewal)
 

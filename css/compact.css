@@ -85,7 +85,8 @@
   #industries .ind__kicker { font-size: max(12.5px, 12px / var(--cz)); }
   #industries .ind__cases-title { font-size: max(12.5px, 12px / var(--cz)); }
   html.sky #history .tl p { font-size: max(13.5px, 12px / var(--cz)); }
-  html.sky #team .member__role { font-size: max(12px, 12px / var(--cz)); }
+  html.sky #team .ceo__role { font-size: max(12px, 12px / var(--cz)); }
+  html.sky #team .ceo__sign-role { font-size: max(13px, 12px / var(--cz)); }
   html.sky #team .btn { font-size: max(13px, 12px / var(--cz)); }
   html.sky #company .corp__names dt { font-size: max(13px, 12px / var(--cz)); }
   html.sky #company .corp__sub { font-size: max(13px, 12px / var(--cz)); }
@@ -97,6 +98,7 @@
   html.sky .prd__tag { font-size: max(11px, 10px / var(--cz)); }
   .prd__body .store small { font-size: max(8.5px, 10.5 * var(--k), 10px / var(--cz)); }
   #industries .ind__credit { font-size: max(10.5px, 10px / var(--cz)); }
+  html.sky #team .ceo__head-en { font-size: max(10.5px, 10px / var(--cz)); }
 }
 @media (min-width: 1100px) {
   #industries .ind__tab-no { font-size: max(11px, 12 * var(--k), 10px / var(--cz)); }

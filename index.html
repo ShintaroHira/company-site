@@ -22,8 +22,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- fonts load without blocking the opening animation -->
-  <link rel="preload" as="image" href="assets/video/mv-vi2-poster.webp" type="image/webp" media="(min-aspect-ratio: 4/5)">
-  <link rel="preload" as="image" href="assets/video/mv-vi2-poster-portrait.webp" type="image/webp" media="(max-aspect-ratio: 4/5)">
+  <link rel="preload" as="image" href="assets/video/mv-1219-poster.webp" type="image/webp" media="(min-aspect-ratio: 4/5)">
+  <link rel="preload" as="image" href="assets/video/mv-1219-poster-portrait.webp" type="image/webp" media="(max-aspect-ratio: 4/5)">
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700;800;900&family=Shippori+Mincho+B1:wght@500;800&family=Montserrat:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700;800;900&family=Shippori+Mincho+B1:wght@500;800&family=Montserrat:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700;800;900&family=Shippori+Mincho+B1:wght@500;800&family=Montserrat:wght@400;500;600&display=swap"></noscript>
@@ -33,23 +33,24 @@
   <link rel="stylesheet" href="css/section-titles.css?v=4">
   <link rel="stylesheet" href="css/layout-scale.css?v=4">
   <link rel="stylesheet" href="css/strengths.css?v=7">
-  <link rel="stylesheet" href="css/services.css?v=2">
+  <link rel="stylesheet" href="css/services.css?v=6">
   <link rel="stylesheet" href="css/products.css?v=6">
   <link rel="stylesheet" href="css/works.css?v=6">
-  <link rel="stylesheet" href="css/industries.css?v=1">
+  <link rel="stylesheet" href="css/industries.css?v=2">
   <link rel="stylesheet" href="css/section-bg.css?v=5">
   <link rel="stylesheet" href="css/header-cta.css?v=1">
   <link rel="stylesheet" href="css/footer.css?v=4">
   <link rel="stylesheet" href="css/intro.css?v=9">
   <link rel="stylesheet" href="css/why.css?v=3">
   <link rel="stylesheet" href="css/numbers.css?v=2">
-  <link rel="stylesheet" href="css/sky.css?v=10">
+  <link rel="stylesheet" href="css/sky.css?v=12">
   <link rel="stylesheet" href="css/company.css?v=4">
+  <link rel="stylesheet" href="css/team.css?v=1">
   <link rel="stylesheet" href="css/motion.css?v=1">
   <link rel="stylesheet" href="css/stages.css?v=1">
-  <link rel="stylesheet" href="css/hero.css?v=1">
-  <link rel="stylesheet" href="css/hero-pass.css?v=8">
-  <link rel="stylesheet" href="css/compact.css?v=5">
+  <link rel="stylesheet" href="css/hero.css?v=2">
+  <link rel="stylesheet" href="css/hero-pass.css?v=12">
+  <link rel="stylesheet" href="css/compact.css?v=6">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -213,11 +214,12 @@
 
     <!-- ============ Hero ============ -->
     <section class="hero" id="hero">
-      <!-- background film: assets/MV-vi.mp4 (supplied by the client, 2026-12-18; 1280×720), re-encoded as a seamless 10-second loop without sound,
-           sharpened and lightly graded: mv-vi2-1080.mp4 (large screens), mv-vi2-720.mp4 (smaller landscape screens), mv-vi2-portrait.mp4 (portrait crop for phones) -->
+      <!-- background film: assets/mv.mp4 (supplied by the client, 2026-12-19; 1280×720, 10 s, with sound), re-encoded with its sound,
+           sharpened and lightly graded: mv-1219-1080.mp4 (large screens), mv-1219-720.mp4 (smaller landscape screens), mv-1219-portrait.mp4 (portrait crop for phones).
+           It starts muted; js/main.js lets the sound on (and fades it as the page moves on) -->
       <div class="hero__video" aria-hidden="true">
         <video id="heroVideo" muted playsinline loop preload="none" disablepictureinpicture
-          data-src-sd="assets/video/mv-vi2-720.mp4" data-src-hd="assets/video/mv-vi2-1080.mp4" data-src-portrait="assets/video/mv-vi2-portrait.mp4"></video>
+          data-src-sd="assets/video/mv-1219-720.mp4" data-src-hd="assets/video/mv-1219-1080.mp4" data-src-portrait="assets/video/mv-1219-portrait.mp4"></video>
       </div>
       <div class="hero__shade" aria-hidden="true"></div>
 
@@ -243,11 +245,18 @@
         </ul>
       </div>
 
-      <button type="button" class="hero__vbtn" id="heroVideoToggle" aria-pressed="false" aria-label="背景動画を一時停止">
-        <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
-        <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11a.8.8 0 0 0 1.2.7l9-5.5a.8.8 0 0 0 0-1.4l-9-5.5A.8.8 0 0 0 4 2.5z"/></svg>
-        <span>BG VIDEO</span>
-      </button>
+      <div class="hero__ctrls">
+        <button type="button" class="hero__vbtn hero__sbtn" id="heroSoundToggle" aria-pressed="false" aria-label="背景動画の音声">
+          <svg class="i-snd-off" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 5.6h2.7L8 2.4v11.2l-3.8-3.2H1.5z"/><path class="ln" d="M10.6 6l3.9 4m0-4-3.9 4"/></svg>
+          <svg class="i-snd-on" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 5.6h2.7L8 2.4v11.2l-3.8-3.2H1.5z"/><path class="ln" d="M10.6 5.4a3.6 3.6 0 0 1 0 5.2M12.8 3.3a6.6 6.6 0 0 1 0 9.4"/></svg>
+          <span>SOUND</span>
+        </button>
+        <button type="button" class="hero__vbtn" id="heroVideoToggle" aria-pressed="false" aria-label="背景動画を一時停止">
+          <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
+          <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11a.8.8 0 0 0 1.2.7l9-5.5a.8.8 0 0 0 0-1.4l-9-5.5A.8.8 0 0 0 4 2.5z"/></svg>
+          <span>BG VIDEO</span>
+        </button>
+      </div>
       <a href="#intro" class="hero__scroll" aria-label="下へスクロール"><span>SCROLL</span><i></i></a>
     </section>
 
@@ -432,7 +441,7 @@
 
     <!-- ============ Services ============ -->
     <section class="services section" id="services">
-      <!-- illustrated icons for the five services (drawn in a 120 × 90 box) -->
+      <!-- illustrated icons for the eight services (drawn in a 120 × 90 box) -->
       <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <defs>
           <linearGradient id="svc-g-deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ea9ff"/><stop offset="1" stop-color="#1d62dc"/></linearGradient>
@@ -447,6 +456,12 @@
         <symbol id="svc-shield" viewBox="0 0 120 90"><ellipse cx="60" cy="84" rx="26" ry="3.5" fill="#1d62dc" opacity=".12"/><path d="M60 4 89 14.5v24C89 59 77 73.5 60 81 43 73.5 31 59 31 38.5v-24Z" fill="url(#svc-g-deep)"/><path d="M60 12.5 82 20.5V39c0 15.5-8.8 27-22 33.3C46.8 66 38 54.5 38 39V20.5Z" fill="url(#svc-g-pale)"/><path d="M64.5 22.5 49 46h10.5l-4 19.5L72 40.5H61.5Z" fill="#1f64dc" stroke="#1f64dc" stroke-width="1.5" stroke-linejoin="round"/></symbol>
         <symbol id="svc-legacy" viewBox="0 0 120 90"><ellipse cx="60" cy="83" rx="42" ry="4.5" fill="#1d62dc" opacity=".1"/><rect x="21" y="43" width="78" height="33" rx="6" fill="url(#svc-g-side)"/><rect x="21" y="43" width="78" height="28" rx="6" fill="url(#svc-g-deep)"/><rect x="21" y="9" width="78" height="33" rx="6" fill="url(#svc-g-side)"/><rect x="21" y="9" width="78" height="28" rx="6" fill="url(#svc-g-deep)"/><rect x="30" y="19.5" width="26" height="7" rx="3.5" fill="#fff"/><rect x="30" y="53.5" width="26" height="7" rx="3.5" fill="#fff"/><g fill="#d6e9ff"><circle cx="75" cy="23" r="2.4"/><circle cx="82" cy="23" r="2.4"/><circle cx="89" cy="23" r="2.4"/><circle cx="75" cy="57" r="2.4"/><circle cx="82" cy="57" r="2.4"/><circle cx="89" cy="57" r="2.4"/></g></symbol>
         <symbol id="svc-cloud" viewBox="0 0 120 90"><ellipse cx="60" cy="83" rx="42" ry="4.5" fill="#1d62dc" opacity=".1"/><path d="M38 72h48a18 18 0 0 0 2-35.9A26 26 0 0 0 38.5 30 21 21 0 0 0 38 72Z" fill="url(#svc-g-pale)" stroke="url(#svc-g-deep)" stroke-width="6" stroke-linejoin="round"/><path d="M53 42v19m-7-7 7 7 7-7M69 61V42m-7 7 7-7 7 7" fill="none" stroke="#1f64dc" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <!-- 2026-12-19: 02 two phones, one app (iOS and Android from one code base); 03 a reply with the sparkle of 生成AI -->
+        <symbol id="svc-app" viewBox="0 0 120 90"><ellipse cx="60" cy="83" rx="40" ry="4.5" fill="#1d62dc" opacity=".1"/><rect x="22" y="15" width="36" height="65" rx="8" fill="#6fa9f3"/><rect x="22" y="15" width="36" height="61" rx="8" fill="url(#svc-g-mid)"/><rect x="26.5" y="22" width="27" height="46" rx="2.8" fill="#eef6ff"/><rect x="30" y="26.5" width="20" height="9" rx="2.4" fill="#8fbdf7"/><rect x="30" y="39.5" width="20" height="10" rx="2.4" fill="#cfe4fd"/><rect x="30" y="53" width="20" height="10" rx="2.4" fill="#cfe4fd"/><rect x="50" y="4" width="44" height="78" rx="9" fill="url(#svc-g-side)"/><rect x="50" y="4" width="44" height="74" rx="9" fill="url(#svc-g-deep)"/><rect x="54.5" y="11" width="35" height="58" rx="3.2" fill="url(#svc-g-pale)"/><rect x="66" y="6.9" width="12" height="2.2" rx="1.1" fill="#d6e9ff"/><rect x="66" y="72.6" width="12" height="2" rx="1" fill="#d6e9ff"/><rect x="59" y="15.5" width="26" height="14" rx="3" fill="#2a6fe0"/><rect x="62.5" y="19.4" width="11" height="2.6" rx="1.3" fill="#fff"/><rect x="62.5" y="24" width="16" height="2.6" rx="1.3" fill="#8fbdf7"/><rect x="59" y="33.5" width="12" height="12" rx="2.8" fill="#8fbdf7"/><rect x="73" y="33.5" width="12" height="12" rx="2.8" fill="#5d9bec"/><rect x="59" y="47.5" width="12" height="12" rx="2.8" fill="#5d9bec"/><rect x="73" y="47.5" width="12" height="12" rx="2.8" fill="#8fbdf7"/><rect x="59" y="62.5" width="26" height="3.4" rx="1.7" fill="#b3d6ff"/></symbol>
+        <symbol id="svc-ai" viewBox="0 0 120 90"><ellipse cx="62" cy="83" rx="42" ry="4.5" fill="#1d62dc" opacity=".1"/><path d="M30 9h42a14 14 0 0 1 14 14v24a14 14 0 0 1-14 14H45l-12 10 1.5-10H30a14 14 0 0 1-14-14V23A14 14 0 0 1 30 9Z" fill="url(#svc-g-pale)" stroke="url(#svc-g-deep)" stroke-width="6" stroke-linejoin="round"/><path d="M49 18.5c1.5 9.6 4.9 13 14.5 14.5-9.6 1.5-13 4.9-14.5 14.5-1.5-9.6-4.9-13-14.5-14.5 9.6-1.5 13-4.9 14.5-14.5Z" fill="#1f64dc"/><path d="M68 17c.7 3.7 2 5 5.7 5.7-3.7.7-5 2-5.7 5.7-.7-3.7-2-5-5.7-5.7 3.7-.7 5-2 5.7-5.7Z" fill="#4f8fe9"/><path d="M80 51h18a10 10 0 0 1 10 10v2a10 10 0 0 1-10 10h-1l2.5 6.5L91 73H80a10 10 0 0 1-10-10v-2a10 10 0 0 1 10-10Z" fill="url(#svc-g-deep)"/><g fill="#fff"><circle cx="81.5" cy="62" r="2.3"/><circle cx="89" cy="62" r="2.3"/><circle cx="96.5" cy="62" r="2.3"/></g></symbol>
+        <!-- 2026-12-19, later: 04 an app put together without code (kintone): the app's window, its parts in place,
+             and the last part carried to its empty slot by the pointer -->
+        <symbol id="svc-nocode" viewBox="0 0 120 90"><ellipse cx="60" cy="83" rx="42" ry="4.5" fill="#1d62dc" opacity=".1"/><rect x="15" y="9" width="74" height="64" rx="10" fill="url(#svc-g-pale)" stroke="url(#svc-g-deep)" stroke-width="6"/><g fill="#8fbdf7"><circle cx="25" cy="18.5" r="2"/><circle cx="31.2" cy="18.5" r="2"/><circle cx="37.4" cy="18.5" r="2"/></g><rect x="23" y="26" width="24" height="10" rx="2.4" fill="#5d9bec"/><rect x="50" y="26" width="31" height="10" rx="2.4" fill="#cfe4fd"/><rect x="23" y="40" width="58" height="10" rx="2.4" fill="#cfe4fd"/><rect x="23" y="54" width="24" height="10" rx="2.4" fill="#8fbdf7"/><rect x="50.7" y="54.7" width="29.6" height="8.6" rx="2.2" fill="none" stroke="#5d9bec" stroke-width="1.4" stroke-dasharray="3.2 2.4"/><g transform="rotate(-6 80 46.5)"><rect x="64.8" y="45.5" width="33" height="11" rx="2.8" fill="#1d62dc" opacity=".16"/><rect x="63" y="41" width="33" height="11" rx="2.8" fill="url(#svc-g-deep)" stroke="#fff" stroke-width="2"/><rect x="67.8" y="45.1" width="13" height="2.8" rx="1.4" fill="#fff"/></g><path d="M88.5 47.5v16.4l4.4-4.1 3.1 6.8 3.4-1.5-3.1-6.7 6-.4Z" fill="#fff" stroke="#1f64dc" stroke-width="2" stroke-linejoin="round"/></symbol>
       </svg>
       <div class="container">
         <div class="section-head">
@@ -456,80 +471,132 @@
           <p class="section-desc" data-anim="fade-up">新しくつくる開発から、今あるサイトやシステムの保守まで。一部だけのご依頼にも対応します。</p>
         </div>
 
-        <!-- the five services side by side from 1200 px, so the whole section fits on one screen;
-             the number rows, titles and footers (対応範囲 + buttons) line up across the cards -->
-        <ul class="svc">
-          <li class="svc__card" data-anim="rise" data-delay="0">
-            <div class="svc__head" aria-hidden="true">
-              <p class="svc__no"><span>SERVICE</span>01</p>
-              <svg class="svc__icon" viewBox="0 0 120 90" focusable="false"><use href="#svc-dev"/></svg>
-            </div>
-            <div class="svc__body">
-              <h3 class="svc__title" id="svc-t1">システム・アプリの開発</h3>
-              <p class="svc__text">業務システム、スマートフォンアプリ、生成AIを組み込んだ仕組みをつくります。ご相談から設計・開発・公開後の運用まで引き受けます。</p>
-            </div>
-            <div class="svc__foot">
-              <p class="svc__tags"><span class="svc__tags-label">対応範囲</span><span class="svc__tags-list"><span>Web /</span> <span>iOS・Android /</span> <span>生成AI</span></span></p>
-              <div class="svc__actions"><a href="lp/ai-development/" class="svc__btn" aria-describedby="svc-t1"><span>詳しく見る</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.5 8h13M10 3.5 14.5 8 10 12.5"/></svg></a></div>
-            </div>
-          </li>
-          <li class="svc__card" data-anim="rise" data-delay="80">
-            <div class="svc__head" aria-hidden="true">
-              <p class="svc__no"><span>SERVICE</span>02</p>
-              <svg class="svc__icon" viewBox="0 0 120 90" focusable="false"><use href="#svc-update"/></svg>
-            </div>
-            <div class="svc__body">
-              <h3 class="svc__title" id="svc-t2">保守・バージョンアップ</h3>
-              <p class="svc__text">WordPress・PHP・データベース・Laravel・Node.js を、サイトを動かしたまま最新版へ更新します。Flutter アプリの更新とストアへの再申請も行います。</p>
-            </div>
-            <div class="svc__foot">
-              <p class="svc__tags"><span class="svc__tags-label">対応範囲</span><span class="svc__tags-list"><span>WordPress /</span> <span>PHP /</span> <span>Laravel /</span> <span>Node.js /</span> <span>Flutter</span></span></p>
-              <div class="svc__actions"><a href="lp/version-up/" class="svc__btn" aria-describedby="svc-t2"><span>詳しく見る</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.5 8h13M10 3.5 14.5 8 10 12.5"/></svg></a></div>
-            </div>
-          </li>
-          <li class="svc__card svc__card--alert" data-anim="rise" data-delay="160">
-            <div class="svc__head" aria-hidden="true">
-              <p class="svc__no"><span>SERVICE</span>03</p>
-              <svg class="svc__icon" viewBox="0 0 120 90" focusable="false"><use href="#svc-shield"/></svg>
-            </div>
-            <div class="svc__body">
-              <h3 class="svc__title" id="svc-t3">脆弱性への緊急対応</h3>
-              <p class="svc__text">PHP の重大な脆弱性<span class="svc__nb">「PHP2Shell」や、</span>古い Flutter アプリの脆弱性など、急いで直す必要があるときの更新と確認を行います。</p>
-            </div>
-            <div class="svc__foot">
-              <p class="svc__tags"><span class="svc__tags-label">対応範囲</span><span class="svc__tags-list"><span>PHP2Shell /</span> <span>Flutter /</span> <span>侵害の痕跡確認</span></span></p>
-              <div class="svc__actions"><a href="lp/php2shell/" class="svc__btn" aria-describedby="svc-t3"><span>PHP2Shell 対策</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a><a href="lp/flutter/" class="svc__btn" aria-describedby="svc-t3"><span>Flutter の更新</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a></div>
-            </div>
-          </li>
-          <li class="svc__card" data-anim="rise" data-delay="240">
-            <div class="svc__head" aria-hidden="true">
-              <p class="svc__no"><span>SERVICE</span>04</p>
-              <svg class="svc__icon" viewBox="0 0 120 90" focusable="false"><use href="#svc-legacy"/></svg>
-            </div>
-            <div class="svc__body">
-              <h3 class="svc__title" id="svc-t4">古いシステムの作り直し</h3>
-              <p class="svc__text">COBOL などで作られた古いシステムを読み解き、業務を止めずに新しい仕組みへ移します。</p>
-            </div>
-            <div class="svc__foot">
-              <p class="svc__tags"><span class="svc__tags-label">対応範囲</span><span class="svc__tags-list"><span>COBOL /</span> <span>Java /</span> <span>移行</span></span></p>
-              <div class="svc__actions"><a href="contact/?topic=レガシーシステム刷新" class="svc__btn" aria-describedby="svc-t4"><span>相談する</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.5 8h13M10 3.5 14.5 8 10 12.5"/></svg></a></div>
-            </div>
-          </li>
-          <li class="svc__card" data-anim="rise" data-delay="320">
-            <div class="svc__head" aria-hidden="true">
-              <p class="svc__no"><span>SERVICE</span>05</p>
-              <svg class="svc__icon" viewBox="0 0 120 90" focusable="false"><use href="#svc-cloud"/></svg>
-            </div>
-            <div class="svc__body">
-              <h3 class="svc__title" id="svc-t5">サーバー・Cloudflare の設定</h3>
-              <p class="svc__text">AWS・Azure などのサーバー構築と、Cloudflare によるドメインとセキュリティの設定を行います。</p>
-            </div>
-            <div class="svc__foot">
-              <p class="svc__tags"><span class="svc__tags-label">対応範囲</span><span class="svc__tags-list"><span>AWS /</span> <span>Azure /</span> <span>Cloudflare</span></span></p>
-              <div class="svc__actions"><a href="lp/version-up/#cloudflare" class="svc__btn" aria-describedby="svc-t5"><span>詳しく見る</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.5 8h13M10 3.5 14.5 8 10 12.5"/></svg></a></div>
-            </div>
-          </li>
-        </ul>
+        <!-- the eight services in two groups, after the title's two halves: 開発 (building something new: four
+             cards) and 保守 (looking after what already runs: four). From 900 px each group is one row of four
+             across the full width; 600–899 px two across; phones one column. In a row the number rows, titles and
+             footers (対応範囲 + buttons) line up across the cards. -->
+        <div class="svc-group">
+          <h3 class="svc-group__title" id="svc-g1" data-anim="fade-up"><span class="svc-group__ja">開発</span><span class="svc-group__en" aria-hidden="true">Development</span></h3>
+          <ul class="svc svc--4" aria-labelledby="svc-g1">
+            <li class="svc__card" data-anim="rise" data-delay="0">
+              <div class="svc__head" aria-hidden="true">
+                <p class="svc__no"><span>SERVICE</span>01</p>
+                <svg class="svc__icon" viewBox="0 0 120 90" focusable="false"><use href="#svc-dev"/></svg>
+              </div>
+              <div class="svc__body">
+                <h4 class="svc__title" id="svc-t1">システム・アプリの開発</h4>
+                <p class="svc__text">業務システム、スマートフォンアプリ、生成AIを組み込んだ仕組みをつくります。ご相談から設計・開発・公開後の運用まで引き受けます。</p>
+              </div>
+              <div class="svc__foot">
+                <p class="svc__tags"><span class="svc__tags-label">対応範囲</span><span class="svc__tags-list"><span>Web /</span> <span>iOS・Android /</span> <span>生成AI</span></span></p>
+                <div class="svc__actions"><a href="lp/ai-development/" class="svc__btn" aria-describedby="svc-t1"><span>詳しく見る</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.5 8h13M10 3.5 14.5 8 10 12.5"/></svg></a></div>
+              </div>
+            </li>
+            <li class="svc__card" data-anim="rise" data-delay="80">
+              <div class="svc__head" aria-hidden="true">
+                <p class="svc__no"><span>SERVICE</span>02</p>
+                <svg class="svc__icon" viewBox="0 0 120 90" focusable="false"><use href="#svc-app"/></svg>
+              </div>
+              <div class="svc__body">
+                <h4 class="svc__title" id="svc-t2">モバイルアプリの開発</h4>
+                <p class="svc__text">Flutter を中心に、iOS と Android のアプリを一つのコードで開発します。ストアへの申請と、公開後の <span class="svc__nb">OS 更新</span>に合わせた改修まで行います。</p>
+              </div>
+              <div class="svc__foot">
+                <p class="svc__tags"><span class="svc__tags-label">対応範囲</span><span class="svc__tags-list"><span>Flutter /</span> <span>Swift /</span> <span>Kotlin /</span> <span>ストア申請</span></span></p>
+                <div class="svc__actions"><a href="contact/?topic=モバイルアプリ開発" class="svc__btn" aria-describedby="svc-t2"><span>相談する</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.5 8h13M10 3.5 14.5 8 10 12.5"/></svg></a></div>
+              </div>
+            </li>
+            <li class="svc__card" data-anim="rise" data-delay="160">
+              <div class="svc__head" aria-hidden="true">
+                <p class="svc__no"><span>SERVICE</span>03</p>
+                <svg class="svc__icon" viewBox="0 0 120 90" focusable="false"><use href="#svc-ai"/></svg>
+              </div>
+              <div class="svc__body">
+                <h4 class="svc__title" id="svc-t3">生成AIの導入・組み込み</h4>
+                <p class="svc__text">問い合わせへの自動応答や、書類・レポートの作成など、<span class="svc__nb">生成AI</span>を今の業務やシステムに組み込みます。小さな試作で効果を確かめてから、本格的な導入へ進めます。</p>
+              </div>
+              <div class="svc__foot">
+                <p class="svc__tags"><span class="svc__tags-label">対応範囲</span><span class="svc__tags-list"><span>生成AI /</span> <span>自動応答 /</span> <span>物体認識 /</span> <span>PoC</span></span></p>
+                <div class="svc__actions"><a href="contact/?topic=AI活用型%20受託開発" class="svc__btn" aria-describedby="svc-t3"><span>相談する</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.5 8h13M10 3.5 14.5 8 10 12.5"/></svg></a></div>
+              </div>
+            </li>
+            <li class="svc__card" data-anim="rise" data-delay="240">
+              <div class="svc__head" aria-hidden="true">
+                <p class="svc__no"><span>SERVICE</span>04</p>
+                <svg class="svc__icon" viewBox="0 0 120 90" focusable="false"><use href="#svc-nocode"/></svg>
+              </div>
+              <div class="svc__body">
+                <h4 class="svc__title" id="svc-t4">kintone の導入・アプリ開発</h4>
+                <p class="svc__text">Excel や紙で管理している業務を、ノーコードの <span class="svc__nb">kintone で</span>アプリにします。現場の方が自分で直せる形でつくり、足りない機能は JavaScript で補います。</p>
+              </div>
+              <div class="svc__foot">
+                <p class="svc__tags"><span class="svc__tags-label">対応範囲</span><span class="svc__tags-list"><span>kintone /</span> <span>プラグイン /</span> <span>JavaScript /</span> <span>API連携</span></span></p>
+                <div class="svc__actions"><a href="contact/?topic=Webシステム開発" class="svc__btn" aria-describedby="svc-t4"><span>相談する</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.5 8h13M10 3.5 14.5 8 10 12.5"/></svg></a></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="svc-group">
+          <h3 class="svc-group__title" id="svc-g2" data-anim="fade-up"><span class="svc-group__ja">保守</span><span class="svc-group__en" aria-hidden="true">Support</span></h3>
+          <ul class="svc svc--4" aria-labelledby="svc-g2">
+            <li class="svc__card" data-anim="rise" data-delay="0">
+              <div class="svc__head" aria-hidden="true">
+                <p class="svc__no"><span>SERVICE</span>05</p>
+                <svg class="svc__icon" viewBox="0 0 120 90" focusable="false"><use href="#svc-update"/></svg>
+              </div>
+              <div class="svc__body">
+                <h4 class="svc__title" id="svc-t5">保守・バージョンアップ</h4>
+                <p class="svc__text">WordPress・PHP・データベース・Laravel・<span class="svc__nb">Node.js を、</span>サイトを動かしたまま最新版へ更新します。Flutter アプリの更新とストアへの再申請も行います。</p>
+              </div>
+              <div class="svc__foot">
+                <p class="svc__tags"><span class="svc__tags-label">対応範囲</span><span class="svc__tags-list"><span>WordPress /</span> <span>PHP /</span> <span>Laravel /</span> <span>Node.js /</span> <span>Flutter</span></span></p>
+                <div class="svc__actions"><a href="lp/version-up/" class="svc__btn" aria-describedby="svc-t5"><span>詳しく見る</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.5 8h13M10 3.5 14.5 8 10 12.5"/></svg></a></div>
+              </div>
+            </li>
+            <li class="svc__card svc__card--alert" data-anim="rise" data-delay="80">
+              <div class="svc__head" aria-hidden="true">
+                <p class="svc__no"><span>SERVICE</span>06</p>
+                <svg class="svc__icon" viewBox="0 0 120 90" focusable="false"><use href="#svc-shield"/></svg>
+              </div>
+              <div class="svc__body">
+                <h4 class="svc__title" id="svc-t6">脆弱性への緊急対応</h4>
+                <p class="svc__text">PHP の重大な脆弱性<span class="svc__nb">「PHP2Shell」や、</span>古い Flutter アプリの脆弱性など、急いで直す必要があるときの更新と確認を行います。</p>
+              </div>
+              <div class="svc__foot">
+                <p class="svc__tags"><span class="svc__tags-label">対応範囲</span><span class="svc__tags-list"><span>PHP2Shell /</span> <span>Flutter /</span> <span>侵害の痕跡確認</span></span></p>
+                <div class="svc__actions"><a href="lp/php2shell/" class="svc__btn" aria-describedby="svc-t6"><span>PHP2Shell 対策</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a><a href="lp/flutter/" class="svc__btn" aria-describedby="svc-t6"><span>Flutter の更新</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a></div>
+              </div>
+            </li>
+            <li class="svc__card" data-anim="rise" data-delay="160">
+              <div class="svc__head" aria-hidden="true">
+                <p class="svc__no"><span>SERVICE</span>07</p>
+                <svg class="svc__icon" viewBox="0 0 120 90" focusable="false"><use href="#svc-legacy"/></svg>
+              </div>
+              <div class="svc__body">
+                <h4 class="svc__title" id="svc-t7">古いシステムの作り直し</h4>
+                <p class="svc__text">COBOL などで作られた古いシステムを読み解き、業務を止めずに新しい仕組みへ移します。</p>
+              </div>
+              <div class="svc__foot">
+                <p class="svc__tags"><span class="svc__tags-label">対応範囲</span><span class="svc__tags-list"><span>COBOL /</span> <span>Java /</span> <span>移行</span></span></p>
+                <div class="svc__actions"><a href="contact/?topic=レガシーシステム刷新" class="svc__btn" aria-describedby="svc-t7"><span>相談する</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.5 8h13M10 3.5 14.5 8 10 12.5"/></svg></a></div>
+              </div>
+            </li>
+            <li class="svc__card" data-anim="rise" data-delay="240">
+              <div class="svc__head" aria-hidden="true">
+                <p class="svc__no"><span>SERVICE</span>08</p>
+                <svg class="svc__icon" viewBox="0 0 120 90" focusable="false"><use href="#svc-cloud"/></svg>
+              </div>
+              <div class="svc__body">
+                <h4 class="svc__title" id="svc-t8">サーバー・Cloudflare の設定</h4>
+                <p class="svc__text">AWS・Azure などのサーバー構築と、<span class="svc__nb">Cloudflare による</span>ドメインとセキュリティの設定を行います。</p>
+              </div>
+              <div class="svc__foot">
+                <p class="svc__tags"><span class="svc__tags-label">対応範囲</span><span class="svc__tags-list"><span>AWS /</span> <span>Azure /</span> <span>Cloudflare</span></span></p>
+                <div class="svc__actions"><a href="lp/version-up/#cloudflare" class="svc__btn" aria-describedby="svc-t8"><span>詳しく見る</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.5 8h13M10 3.5 14.5 8 10 12.5"/></svg></a></div>
+              </div>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -900,7 +967,7 @@
             <div class="ind__stage">
             <article class="ind__panel is-active" role="tabpanel" id="ind-panel-manufacturing" aria-labelledby="ind-tab-manufacturing">
               <div class="ind__media">
-                <img src="assets/industries/manufacturing.webp" alt="自動車の車体を組み立てる産業用ロボットのライン" width="1600" height="1000" loading="eager" decoding="async">
+                <img src="assets/industries/manufacturing-v2.webp" alt="工場のラインで部品を組み立てる産業用ロボットアーム" width="1330" height="1182" loading="eager" decoding="async">
                 <p class="ind__caption"><span>01 / 11</span>Manufacturing</p>
                 <div class="ind__ui" aria-hidden="true">
                   <span class="ind__ui-tag">SAMPLE UI</span>
@@ -909,7 +976,6 @@
                   <svg class="ind__ui-spark" viewBox="0 0 120 36" preserveAspectRatio="none"><polyline points="0,34.0 20,26.5 40,28.4 60,17.1 80,19.9 100,9.6 120,4.0" pathLength="1"/></svg>
                   <span class="ind__ui-sub">異常予兆 0件</span>
                 </div>
-                <a class="ind__credit" href="https://unsplash.com/photos/robotic-arms-assembling-a-car-chassis-on-a-factory-line-EyqUxJuOb1Q?utm_source=hacklab&amp;utm_medium=referral" target="_blank" rel="noopener">Photo: Lilian Do Khac / Unsplash</a>
               </div>
               <div class="ind__body">
                 <div class="ind__intro">
@@ -927,7 +993,7 @@
             </article>
             <article class="ind__panel" role="tabpanel" id="ind-panel-construction" aria-labelledby="ind-tab-construction" hidden>
               <div class="ind__media">
-                <img src="assets/industries/construction.webp" alt="東京の街に立ち並ぶ建設用クレーン" width="1600" height="1000" loading="lazy" decoding="async">
+                <img src="assets/industries/construction-v2.webp" alt="建設中のビルとクレーンを背に置かれたヘルメットと図面" width="1402" height="1122" loading="lazy" decoding="async">
                 <p class="ind__caption"><span>02 / 11</span>Construction</p>
                 <div class="ind__ui" aria-hidden="true">
                   <span class="ind__ui-tag">SAMPLE UI</span>
@@ -936,7 +1002,6 @@
                   <svg class="ind__ui-spark" viewBox="0 0 120 36" preserveAspectRatio="none"><polyline points="0,34.0 20,27.7 40,22.5 60,17.8 80,13.8 100,7.5 120,4.0" pathLength="1"/></svg>
                   <span class="ind__ui-sub">本日の作業員 38名</span>
                 </div>
-                <a class="ind__credit" href="https://unsplash.com/photos/a-group-of-cranes-in-front-of-a-city-TBc4drKY0p0?utm_source=hacklab&amp;utm_medium=referral" target="_blank" rel="noopener">Photo: Se. Tsuchiya / Unsplash</a>
               </div>
               <div class="ind__body">
                 <div class="ind__intro">
@@ -954,7 +1019,7 @@
             </article>
             <article class="ind__panel" role="tabpanel" id="ind-panel-realestate" aria-labelledby="ind-tab-realestate" hidden>
               <div class="ind__media">
-                <img src="assets/industries/realestate.webp" alt="日本の住宅街に建つ集合住宅" width="1600" height="1000" loading="lazy" decoding="async">
+                <img src="assets/industries/realestate-v2.webp" alt="夕暮れに窓の明かりがともる集合住宅" width="1329" height="1183" loading="lazy" decoding="async">
                 <p class="ind__caption"><span>03 / 11</span>Real Estate</p>
                 <div class="ind__ui" aria-hidden="true">
                   <span class="ind__ui-tag">SAMPLE UI</span>
@@ -963,7 +1028,6 @@
                   <svg class="ind__ui-spark" viewBox="0 0 120 36" preserveAspectRatio="none"><polyline points="0,4.0 20,9.7 40,14.9 60,20.6 80,25.7 100,30.8 120,34.0" pathLength="1"/></svg>
                   <span class="ind__ui-sub">内見予約 12件 / 週</span>
                 </div>
-                <a class="ind__credit" href="https://unsplash.com/photos/yellow-and-white-basketball-hoop-ZoPSn0WI94k?utm_source=hacklab&amp;utm_medium=referral" target="_blank" rel="noopener">Photo: Mylène Larnaud / Unsplash</a>
               </div>
               <div class="ind__body">
                 <div class="ind__intro">
@@ -981,7 +1045,7 @@
             </article>
             <article class="ind__panel" role="tabpanel" id="ind-panel-logistics" aria-labelledby="ind-tab-logistics" hidden>
               <div class="ind__media">
-                <img src="assets/industries/logistics.webp" alt="商品のコンテナが並ぶ倉庫" width="1600" height="1000" loading="lazy" decoding="async">
+                <img src="assets/industries/logistics-v2.webp" alt="コンテナ船とトラックが並ぶ港と、上空を飛ぶ旅客機" width="1402" height="1122" loading="lazy" decoding="async">
                 <p class="ind__caption"><span>04 / 11</span>Logistics</p>
                 <div class="ind__ui" aria-hidden="true">
                   <span class="ind__ui-tag">SAMPLE UI</span>
@@ -990,7 +1054,6 @@
                   <svg class="ind__ui-spark" viewBox="0 0 120 36" preserveAspectRatio="none"><polyline points="0,34.0 20,25.6 40,21.4 60,16.8 80,11.6 100,7.9 120,4.0" pathLength="1"/></svg>
                   <span class="ind__ui-sub">ピッキング誤り 0.02%</span>
                 </div>
-                <a class="ind__credit" href="https://unsplash.com/photos/landscape-photography-of-plastic-crates-in-a-garage-8lXmsn4rxEY?utm_source=hacklab&amp;utm_medium=referral" target="_blank" rel="noopener">Photo: George Kedenburg III / Unsplash</a>
               </div>
               <div class="ind__body">
                 <div class="ind__intro">
@@ -1008,7 +1071,7 @@
             </article>
             <article class="ind__panel" role="tabpanel" id="ind-panel-finance" aria-labelledby="ind-tab-finance" hidden>
               <div class="ind__media">
-                <img src="assets/industries/finance.webp" alt="東京駅前に建つオフィスビル群" width="1600" height="1000" loading="lazy" decoding="async">
+                <img src="assets/industries/finance-v2.webp" alt="高層ビル街とチャートを背に積み上がる硬貨" width="1402" height="1122" loading="lazy" decoding="async">
                 <p class="ind__caption"><span>05 / 11</span>Finance</p>
                 <div class="ind__ui" aria-hidden="true">
                   <span class="ind__ui-tag">SAMPLE UI</span>
@@ -1017,7 +1080,6 @@
                   <svg class="ind__ui-spark" viewBox="0 0 120 36" preserveAspectRatio="none"><polyline points="0,4.0 20,10.5 40,17.0 60,23.6 80,27.9 100,31.2 120,34.0" pathLength="1"/></svg>
                   <span class="ind__ui-sub">差し戻し率 −38%</span>
                 </div>
-                <a class="ind__credit" href="https://unsplash.com/photos/a-large-building-with-a-dome-in-the-middle-of-a-city-KebaWH0BVCc?utm_source=hacklab&amp;utm_medium=referral" target="_blank" rel="noopener">Photo: Szymon Shields / Unsplash</a>
               </div>
               <div class="ind__body">
                 <div class="ind__intro">
@@ -1035,7 +1097,7 @@
             </article>
             <article class="ind__panel" role="tabpanel" id="ind-panel-it" aria-labelledby="ind-tab-it" hidden>
               <div class="ind__media">
-                <img src="assets/industries/it.webp" alt="サーバーに接続された光ファイバーケーブル" width="1600" height="1000" loading="lazy" decoding="async">
+                <img src="assets/industries/it-v2.webp" alt="光の線で結ばれた東京タワーと高層ビル群" width="1443" height="1090" loading="lazy" decoding="async">
                 <p class="ind__caption"><span>06 / 11</span>IT & Telecom</p>
                 <div class="ind__ui" aria-hidden="true">
                   <span class="ind__ui-tag">SAMPLE UI</span>
@@ -1044,7 +1106,6 @@
                   <svg class="ind__ui-spark" viewBox="0 0 120 36" preserveAspectRatio="none"><polyline points="0,4.0 20,12.2 40,18.8 60,23.8 80,28.7 100,32.0 120,34.0" pathLength="1"/></svg>
                   <span class="ind__ui-sub">稼働率 99.98%</span>
                 </div>
-                <a class="ind__credit" href="https://unsplash.com/photos/yellow-and-green-cables-are-neatly-connected-yhJVLxcquEY?utm_source=hacklab&amp;utm_medium=referral" target="_blank" rel="noopener">Photo: Albert Stoynov / Unsplash</a>
               </div>
               <div class="ind__body">
                 <div class="ind__intro">
@@ -1062,7 +1123,7 @@
             </article>
             <article class="ind__panel" role="tabpanel" id="ind-panel-healthcare" aria-labelledby="ind-tab-healthcare" hidden>
               <div class="ind__media">
-                <img src="assets/industries/healthcare.webp" alt="病院の病室に並ぶベッド" width="1600" height="1000" loading="lazy" decoding="async">
+                <img src="assets/industries/healthcare-v2.webp" alt="モニターが並ぶ手術室でタブレットを操作する医師" width="1672" height="941" loading="lazy" decoding="async">
                 <p class="ind__caption"><span>07 / 11</span>Healthcare</p>
                 <div class="ind__ui" aria-hidden="true">
                   <span class="ind__ui-tag">SAMPLE UI</span>
@@ -1071,7 +1132,6 @@
                   <svg class="ind__ui-spark" viewBox="0 0 120 36" preserveAspectRatio="none"><polyline points="0,34.0 20,26.5 40,19.0 60,15.2 80,11.5 100,7.8 120,4.0" pathLength="1"/></svg>
                   <span class="ind__ui-sub">平均待ち時間 12分</span>
                 </div>
-                <a class="ind__credit" href="https://unsplash.com/photos/empty-hospital-bed-inside-room-zbpgmGe27p8?utm_source=hacklab&amp;utm_medium=referral" target="_blank" rel="noopener">Photo: Adhy Savala / Unsplash</a>
               </div>
               <div class="ind__body">
                 <div class="ind__intro">
@@ -1089,7 +1149,7 @@
             </article>
             <article class="ind__panel" role="tabpanel" id="ind-panel-education" aria-labelledby="ind-tab-education" hidden>
               <div class="ind__media">
-                <img src="assets/industries/education.webp" alt="教室で学ぶ日本の生徒たち" width="1600" height="1000" loading="lazy" decoding="async">
+                <img src="assets/industries/education-v2.webp" alt="黒板のある教室で机に置かれた教科書とペン" width="1672" height="941" loading="lazy" decoding="async">
                 <p class="ind__caption"><span>08 / 11</span>Education</p>
                 <div class="ind__ui" aria-hidden="true">
                   <span class="ind__ui-tag">SAMPLE UI</span>
@@ -1098,7 +1158,6 @@
                   <svg class="ind__ui-spark" viewBox="0 0 120 36" preserveAspectRatio="none"><polyline points="0,34.0 20,25.9 40,20.2 60,16.5 80,12.1 100,7.1 120,4.0" pathLength="1"/></svg>
                   <span class="ind__ui-sub">提出課題 26 / 30</span>
                 </div>
-                <a class="ind__credit" href="https://unsplash.com/photos/man-in-black-and-white-jacket-sitting-beside-woman-in-black-and-white-jacket-KE3JUCbv5ok?utm_source=hacklab&amp;utm_medium=referral" target="_blank" rel="noopener">Photo: Sean Chen / Unsplash</a>
               </div>
               <div class="ind__body">
                 <div class="ind__intro">
@@ -1116,7 +1175,7 @@
             </article>
             <article class="ind__panel" role="tabpanel" id="ind-panel-retail" aria-labelledby="ind-tab-retail" hidden>
               <div class="ind__media">
-                <img src="assets/industries/retail.webp" alt="商品が並ぶ店舗の売り場" width="1600" height="1000" loading="lazy" decoding="async">
+                <img src="assets/industries/retail-v2.webp" alt="シャツやジャケットが並ぶアパレル店の売り場" width="1672" height="941" loading="lazy" decoding="async">
                 <p class="ind__caption"><span>09 / 11</span>Retail</p>
                 <div class="ind__ui" aria-hidden="true">
                   <span class="ind__ui-tag">SAMPLE UI</span>
@@ -1125,7 +1184,6 @@
                   <svg class="ind__ui-spark" viewBox="0 0 120 36" preserveAspectRatio="none"><polyline points="0,29.7 20,25.4 40,34.0 60,21.1 80,12.6 100,16.9 120,4.0" pathLength="1"/></svg>
                   <span class="ind__ui-sub">在庫アラート 3 SKU</span>
                 </div>
-                <a class="ind__credit" href="https://unsplash.com/photos/man-walks-down-aisle-of-video-game-store-U4cvvgwBD6Y?utm_source=hacklab&amp;utm_medium=referral" target="_blank" rel="noopener">Photo: Perry Merrity II / Unsplash</a>
               </div>
               <div class="ind__body">
                 <div class="ind__intro">
@@ -1143,7 +1201,7 @@
             </article>
             <article class="ind__panel" role="tabpanel" id="ind-panel-hospitality" aria-labelledby="ind-tab-hospitality" hidden>
               <div class="ind__media">
-                <img src="assets/industries/hospitality.webp" alt="畳と障子のある旅館の客室" width="1600" height="1000" loading="lazy" decoding="async">
+                <img src="assets/industries/hospitality-v2.webp" alt="花と呼び鈴が置かれたホテルのフロント" width="1672" height="941" loading="lazy" decoding="async">
                 <p class="ind__caption"><span>10 / 11</span>Hospitality</p>
                 <div class="ind__ui" aria-hidden="true">
                   <span class="ind__ui-tag">SAMPLE UI</span>
@@ -1152,7 +1210,6 @@
                   <svg class="ind__ui-spark" viewBox="0 0 120 36" preserveAspectRatio="none"><polyline points="0,34.0 20,27.7 40,21.4 60,15.1 80,11.9 100,7.2 120,4.0" pathLength="1"/></svg>
                   <span class="ind__ui-sub">本日のチェックイン 42件</span>
                 </div>
-                <a class="ind__credit" href="https://unsplash.com/photos/brown-wooden-table-near-window-58ApUELd3Ec?utm_source=hacklab&amp;utm_medium=referral" target="_blank" rel="noopener">Photo: Filiz Elaerts / Unsplash</a>
               </div>
               <div class="ind__body">
                 <div class="ind__intro">
@@ -1170,7 +1227,7 @@
             </article>
             <article class="ind__panel" role="tabpanel" id="ind-panel-government" aria-labelledby="ind-tab-government" hidden>
               <div class="ind__media">
-                <img src="assets/industries/government.webp" alt="青空にそびえる東京都庁" width="1600" height="1000" loading="lazy" decoding="async">
+                <img src="assets/industries/government-v2.webp" alt="日本の国旗が掲げられた官公庁の建物" width="1672" height="941" loading="lazy" decoding="async">
                 <p class="ind__caption"><span>11 / 11</span>Public Sector</p>
                 <div class="ind__ui" aria-hidden="true">
                   <span class="ind__ui-tag">SAMPLE UI</span>
@@ -1179,7 +1236,6 @@
                   <svg class="ind__ui-spark" viewBox="0 0 120 36" preserveAspectRatio="none"><polyline points="0,34.0 20,26.8 40,22.0 60,17.2 80,12.4 100,7.6 120,4.0" pathLength="1"/></svg>
                   <span class="ind__ui-sub">処理中 18件</span>
                 </div>
-                <a class="ind__credit" href="https://unsplash.com/photos/a-couple-of-tall-buildings-sitting-next-to-each-other-f77UJy0_iW8?utm_source=hacklab&amp;utm_medium=referral" target="_blank" rel="noopener">Photo: Fumiaki Hayashi / Unsplash</a>
               </div>
               <div class="ind__body">
                 <div class="ind__intro">
@@ -1242,37 +1298,40 @@
       </div>
     </section>
 
-    <!-- ============ Team & School ============ -->
+    <!-- ============ Leadership (代表) & School ============ -->
+    <!-- 2026-12-19: the two member cards became one card for the representative: the photo on the left, the role,
+         name and a short profile on the right, and under them 代表メッセージ (a lead line on the left, the message
+         and the signature on the right). The photo is a direct child of the card, which carries the entrance, so the
+         tilt (js/main.js) works on it. Styles: css/team.css. The section keeps its id (#team) for the links. -->
     <section class="team section" id="team">
       <div class="container">
         <div class="section-head section-head--center">
-          <p class="section-label" data-anim="fade-up"><span>07</span>Team</p>
-          <h2 class="section-title" data-anim="reveal">一緒に、<br><span class="accent">つくる人たち。</span></h2>
+          <p class="section-label" data-anim="fade-up"><span>07</span>Leadership</p>
+          <h2 class="section-title" data-anim="reveal">ハックラボを、<br><span class="accent">率いる人。</span></h2>
           <i class="title-rule" aria-hidden="true" data-anim="fade-up"></i>
         </div>
-        <div class="members" data-anim="stagger">
-          <figure class="member tilt">
-            <div class="member__photo">
-              <img src="assets/team/terazono.webp" alt="代表取締役 寺園 聖文" width="480" height="640" loading="lazy">
-              <span class="member__index">01</span>
+
+        <div class="ceo" data-anim="rise">
+          <div class="ceo__photo tilt">
+            <img src="assets/team/terazono.webp" alt="代表取締役 寺園 聖文" width="480" height="640" loading="lazy">
+          </div>
+          <div class="ceo__info">
+            <p class="ceo__role">代表取締役 / CEO</p>
+            <h3 class="ceo__name">寺園 聖文</h3>
+            <p class="ceo__en">Representative Director</p>
+            <p class="ceo__bio">Androidの黎明期からアプリ開発に携わり、入門書『10日でおぼえるAndroidアプリ開発入門教室』（翔泳社）を執筆。現在は、生成AIを取り入れた受託開発と、長く安定して動き続けるシステムづくりに<span class="ceo__nb">取り組んでいる。</span></p>
+          </div>
+
+          <div class="ceo__message" data-anim="rise">
+            <h3 class="ceo__head"><span class="ceo__head-ja">代表メッセージ</span><span class="ceo__head-en" aria-hidden="true">Message from the CEO</span></h3>
+            <p class="ceo__lead">丁寧に作り、<br><span class="ceo__lead-accent">長く守る。</span></p>
+            <div class="ceo__text">
+              <p>2010年の創業以来、私たちは受託開発を仕事の中心に置いてきました。Androidの黎明期から生成AIの時代まで、技術が大きく変わるたびに学び直しながら、お客さまのシステムをつくり、支え続けています。</p>
+              <p>大切にしているのは、つくったものが長く、安心して使い続けられることです。リリースはゴールではなく、お付き合いの始まりだと考えています。生成AIで開発を速くするのも、そうして生まれた時間を、お客さまの課題と向き合うことに使うためです。</p>
+              <p>構想がまだ固まっていなくても、古いシステムをどうすべきか迷っていても構いません。まずはお気軽に、お話を<span class="ceo__nb">お聞かせください。</span></p>
+              <p class="ceo__sign"><span class="ceo__sign-role">株式会社ハックラボ 代表取締役</span><span class="ceo__sign-name">寺園 聖文</span></p>
             </div>
-            <figcaption>
-              <p class="member__role">代表取締役 / CEO</p>
-              <h3>寺園 聖文</h3>
-              <p class="member__en">Representative Director</p>
-            </figcaption>
-          </figure>
-          <figure class="member tilt">
-            <div class="member__photo">
-              <img src="assets/team/maciek.webp" alt="CTO Maciej Nowakiewicz" width="400" height="508" loading="lazy">
-              <span class="member__index">02</span>
-            </div>
-            <figcaption>
-              <p class="member__role">CTO</p>
-              <h3>Maciej Nowakiewicz</h3>
-              <p class="member__en">Chief Technology Officer</p>
-            </figcaption>
-          </figure>
+          </div>
         </div>
 
         <div class="school" data-anim="zoom">
@@ -1390,7 +1449,7 @@
             <li><a href="#company">会社概要</a></li>
             <li><a href="#strengths">強み</a></li>
             <li><a href="#history">沿革</a></li>
-            <li><a href="#team">チーム</a></li>
+            <li><a href="#team">代表メッセージ</a></li>
           </ul>
         </div>
         <div>
@@ -1433,8 +1492,8 @@
   </footer>
 
   <script src="js/intro.js?v=13" defer></script>
-  <script src="js/hero-pass.js?v=16" defer></script>
-  <script src="js/main.js?v=e630e63c-i14" defer></script>
+  <script src="js/hero-pass.js?v=20" defer></script>
+  <script src="js/main.js?v=e630e63c-i18" defer></script>
   <script src="js/motion.js?v=1" defer></script>
   <script src="js/hero.js?v=1" defer></script>
   <script src="js/footer-backdrop.js?v=3" defer></script>

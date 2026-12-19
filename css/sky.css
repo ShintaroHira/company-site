@@ -1069,17 +1069,16 @@ html.sky #industries .ind__media {
   border-radius: 18px;
   background: #16406f;
 }
-/* the shades behind the name and the credit, in deep sky blue instead of near black */
+/* the shade behind the name, in deep sky blue instead of near black (a second one along the bottom kept the
+   photographer's credit readable until 2026-12-19, when the photos and their credits were replaced) */
 html.sky #industries .ind__media::after {
   background:
-    linear-gradient(180deg, rgb(10 44 92 / 0.8) 0, rgb(10 44 92 / 0.64) calc(80 * var(--k) + 30px), rgb(10 44 92 / 0.24) calc(130 * var(--k) + 40px), rgb(10 44 92 / 0) calc(190 * var(--k) + 50px)),
-    linear-gradient(0deg, rgb(10 44 92 / 0.82) 0, rgb(10 44 92 / 0.52) 44px, rgb(10 44 92 / 0) 24%);
+    linear-gradient(180deg, rgb(10 44 92 / 0.8) 0, rgb(10 44 92 / 0.64) calc(80 * var(--k) + 30px), rgb(10 44 92 / 0.24) calc(130 * var(--k) + 40px), rgb(10 44 92 / 0) calc(190 * var(--k) + 50px));
 }
 @media (max-width: 599px) {
   html.sky #industries .ind__media::after {
     background:
-      linear-gradient(180deg, rgb(10 44 92 / 0.8) 0, rgb(10 44 92 / 0.68) 64px, rgb(10 44 92 / 0.28) 104px, rgb(10 44 92 / 0) 150px),
-      linear-gradient(0deg, rgb(10 44 92 / 0.84) 0, rgb(10 44 92 / 0.64) 34px, rgb(10 44 92 / 0) 70px);
+      linear-gradient(180deg, rgb(10 44 92 / 0.8) 0, rgb(10 44 92 / 0.68) 64px, rgb(10 44 92 / 0.28) 104px, rgb(10 44 92 / 0) 150px);
   }
 }
 html.sky #industries .ind__caption span {
@@ -1314,67 +1313,9 @@ html.sky #history .timeline__line {
   mask-image: linear-gradient(180deg, #000 calc(100% - 70px), transparent);
 }
 
-/* ================= 07 Team ================= */
-/* each member is a white card: the photo in a sky duotone (full colour on hover, as before) and a caption below */
-html.sky #team .member {
-  padding: 12px 12px 6px;
-  border: 1px solid var(--sky-card-border);
-  border-radius: 26px;
-  background: var(--sky-card);
-  box-shadow: var(--sky-card-shadow);
-  transition: border-color 0.4s ease, box-shadow 0.5s ease;
-}
-html.sky #team .member:hover {
-  border-color: rgb(120 192 244 / 0.85);
-  box-shadow: var(--sky-card-shadow-hover);
-}
-html.sky #team .member__photo {
-  border-radius: 18px;
-  background: #cfe6fb;
-}
-html.sky #team .member__photo::after {
-  background: linear-gradient(to top, rgb(12 50 100 / 0.5), rgb(12 50 100 / 0) 42%);
-}
-html.sky #team .member__index {
-  left: 20px;
-  bottom: 16px;
-  font-family: "Shippori Mincho B1", "Noto Serif JP", serif !important;
-  font-size: 34px;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  text-shadow: 0 2px 14px rgb(8 40 86 / 0.35);
-}
-html.sky #team .member figcaption {
-  margin-top: 0;
-  padding: 20px 12px 16px;
-  border-top: 0;
-}
-html.sky #team .member__role {
-  display: inline-block;
-  padding: 3px 12px;
-  border-radius: 999px;
-  background: var(--sky-100);
-  box-shadow: inset 0 0 0 1px rgb(120 192 244 / 0.45);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--sky-700);
-}
-html.sky #team .member h3 {
-  margin-block: 12px 4px;
-  font-family: "Shippori Mincho B1", "Noto Serif JP", serif !important;
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  color: var(--sky-ink);
-}
-html.sky #team .member__en {
-  font-family: "Montserrat", sans-serif !important;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  color: var(--sky-600);
-}
+/* ================= 07 Team (since 2026-12-19: Leadership) ================= */
+/* the two member cards were replaced on 2026-12-19 by one card for the representative, styled in its own
+   stylesheet: css/team.css. The old cards' rules are in previous/team-before-2026-12-19/css/sky.css. */
 
 /* the 8x9 school: a white card with a sky glow, a still sky pixel grid on the right, and the logo on a tilted tile */
 html.sky #team .school {
@@ -1463,9 +1404,6 @@ html.sky #team .school__logo {
   }
 }
 @media (max-width: 599px) {
-  html.sky #team .member h3 {
-    font-size: 21px;
-  }
   html.sky #team .school {
     border-radius: 22px;
   }

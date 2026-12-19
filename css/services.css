@@ -1,15 +1,19 @@
 /* ============ Development & Support (開発も、保守も、頼めます。) — the client's own design, 2026-12-14 ============
    Built from the client's mock-up: a pale sky ground with soft ribbons, a spaced-out label, the title with
-   頼めます。 in blue, a short blue rule, and five white cards. Each card has:
+   頼めます。 in blue, a short blue rule, and white cards (five; seven, then eight, since 2026-12-19). Each card has:
    - SERVICE 01 in italics at the top left, with a pale blue wave in the top right corner;
    - an illustrated icon in the middle;
    - the title and the text;
    - the 対応範囲 bar and a rounded button with an arrow.
-   03, the urgent service, is drawn in orange: border, wave, 緊急 badge, shield icon, bar and its two buttons.
+   The urgent service (脆弱性への緊急対応; 03 until 2026-12-19, then 05, now 06) is drawn in orange: border, wave, 緊急
+   badge, shield icon, bar and its two buttons.
    The texts, links and the order of the cards are the section's own. The icons are new drawings of each service
    (laptop, layers, shield, servers, cloud) in place of the old line icons. They are decorative (aria-hidden).
+   モバイルアプリ and 生成AI (2026-12-19) have pictures drawn the same way (two phones; a reply with a sparkle), and
+   so has kintone (2026-12-19, later: an app's window with its last part carried into place by the pointer).
    Sizes from 1200 px are the mock-up's pixels at a 1920 px window, scaled with the window (--svd), with floors
-   for text. 900–1199 px: 3 + 2 cards; 600–899 px: 2 + 2 + 1; below 600 px one column (as before).
+   for text. The rows: see "seven services in two groups" at the end (900–1199 px were 3 + 2 cards and 600–899 px
+   2 + 2 + 1 while there were five); below 600 px one column (as before).
    Loaded last, so it wins over style.css, typography.css and layout-scale.css.
    Undo: remove the services.css link from index.html and put back the <svg> block and the four button arrows
    from README (section "Development & Support in the client's own design"). */
@@ -177,7 +181,9 @@
   color: #333f50;
 }
 
-/* 「PHP2Shell」や、 stays on one line, so no line of 03's text starts with や、 */
+/* words kept on one line: 「PHP2Shell」や、 (脆弱性), so no line starts with や、; and since 2026-12-19 Node.js を、
+   (保守・バージョンアップ), Cloudflare による (サーバー), OS 更新 (モバイルアプリ), 生成AI (生成AI) and kintone で
+   (kintone; else a line starts with で at 1280 px), which the phrase breaks split at some widths */
 .svc__nb {
   white-space: nowrap;
 }
@@ -253,7 +259,7 @@
 }
 
 /* 1200–1599 px: the cards are narrower, so the 対応範囲 label sits in the line and the list runs on after it
-   (as in 03 of the mock-up) instead of in its own column, and the text breaks between any two characters */
+   (as in 03 of the mock-up) instead of in its own column */
 @media (min-width: 1200px) and (max-width: 1599px) {
   .svc__tags {
     display: block;
@@ -262,14 +268,11 @@
     display: inline-block;
     margin-right: calc(9 * var(--svd));
   }
-  /* phrase breaks leave ragged lines in columns this narrow; balanced lines leave no lone 「ます。」 */
-  .svc__text {
-    word-break: normal;
-    text-wrap: balance;
-  }
+  /* (the text here broke between any two characters while five cards shared the row, their columns too narrow
+     for phrase breaks; since 2026-12-19 it breaks between phrases, balanced, as everywhere: see the end) */
 }
 
-/* ---------- 03: the urgent service, in orange ---------- */
+/* ---------- the urgent service (脆弱性への緊急対応: 03, since 2026-12-19 05, now 06), in orange ---------- */
 .svc__card--alert {
   border: 1.5px solid #f6b28c;
   background:
@@ -392,5 +395,102 @@
   }
   .services .section-label::after {
     margin-left: -0.1em;
+  }
+}
+
+/* ---------- eight services in two groups (2026-12-19; the eighth card later the same day) ----------
+   The cards stand in two groups, after the title's two halves: 開発 (01 システム・アプリ, 02 モバイルアプリ, 03 生成AI,
+   04 kintone: building something new) and 保守 (05 保守・バージョンアップ, 06 脆弱性, 07 古いシステム, 08 サーバー:
+   looking after what already runs). From 900 px each group is one row of four across the full width, on a
+   12-column grid (three columns a card), so both rows end at the same edges and every gap is the same. While 開発
+   had three cards (svc--3) they took four columns each, and at 600–899 px the third stood centred under the first
+   two. 600–899 px: two across; phones one column, as before. Each group has its own grid, so the number rows,
+   titles and footers line up across the cards of a row.
+   Undo: copy index.html and css/services.css back from previous/services-eight-before-2026-12-19/ (the seven, in
+   rows of three and four), previous/services-groups-before-2026-12-19/ (the seven cards in rows of four and three,
+   06 and 07 without pictures), or previous/services-seven-before-2026-12-19/ (the five). */
+@media (min-width: 900px) {
+  .svc {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .svc .svc__card:nth-child(n) {
+    grid-column: span 3;
+  }
+}
+@media (min-width: 600px) and (max-width: 899px) {
+  .svc .svc__card:nth-child(n) {
+    grid-column: span 2;
+  }
+}
+/* 900–1199 px: the rows take the width of the sections around them (before: a fixed 880 px), and in the
+   narrower cards the 対応範囲 label sits in the line as from 1200 to 1599 px (in its own column it squeezed the
+   lists to a word a line) */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .services .container {
+    width: min(100% - 72px, 1168px);
+  }
+  .svc__tags {
+    display: block;
+  }
+  .svc__tags-label {
+    display: inline-block;
+    margin-right: calc(9 * var(--svd));
+  }
+}
+/* the cards' titles are h4 under the groups' h3 headings, so they take the phrase breaking h1–h3 have; the text
+   breaks between phrases in balanced lines at every width, so no card ends on a lone 「進めます。」 (Chrome
+   balances up to six lines) */
+.svc__title {
+  word-break: auto-phrase;
+}
+.svc__text {
+  text-wrap: balance;
+}
+
+/* the group headings: 開発 / 保守 in the serif and sky gradient of the card numbers, DEVELOPMENT / SUPPORT in the
+   spaced capitals of SERVICE, then a fine line to the row's right edge */
+.svc-group + .svc-group {
+  margin-top: 40px;
+}
+.svc-group__title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+  line-height: 1;
+}
+.svc-group__ja {
+  font-family: "Shippori Mincho B1", "Noto Serif JP", serif;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--sky-700, #1a62d6);
+  background: var(--sky-text-grad, none);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.svc-group__en {
+  font-family: "Montserrat", "Noto Sans JP", sans-serif;
+  /* drawn at 10 px at the least inside the zoomed section (css/compact.css), like SERVICE */
+  font-size: max(10px, 10px / var(--cz, 1));
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--sky-600, #1a62d6);
+}
+.svc-group__title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  margin-left: 6px;
+  background: linear-gradient(90deg, rgb(120 186 240 / 0.7), rgb(120 186 240 / 0));
+}
+@media (max-width: 599px) {
+  .svc-group + .svc-group {
+    margin-top: 32px;
+  }
+  .svc-group__title {
+    margin-bottom: 14px;
   }
 }

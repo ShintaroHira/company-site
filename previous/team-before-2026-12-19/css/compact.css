@@ -1,0 +1,117 @@
+/* ============ Compact: every section below the main visual, smaller (2026-12-18) ============
+   On request ("everything is far too large; scale it down in a balanced way; leave the main visual and the footer
+   as they are"), each section of the top page after the main visual is drawn smaller as a whole with CSS zoom:
+   its padding, titles, text, cards, pictures, gaps and decorations all shrink by the same factor, so the
+   proportions stay exactly as designed. The main visual, the header and the footer are not touched.
+     1200 px and wider   0.875  (12.5 % smaller)
+     900–1199 px         0.9
+     600–899 px          0.94
+     below 600 px        unchanged (phone sizes are already at the legibility floor)
+   Below: the few scales the sections work out from their own width, taken from the width before the zoom (else
+   they would not shrink); the floor, which keeps text that would fall under 12 px (Japanese) or 10 px (the small
+   Latin labels) at exactly that; and one height for the Strengths figure boxes, which the floor makes uneven.
+   The scripts that measure the page take the zoom into account (js/hero-pass.js for the opening pass: the held
+   sections' places, the hold's keyframes and its scroll range; js/main.js for the hover effects and the
+   scroll-linked bits).
+   Loaded last. Undo: remove this file's link and copy index.html, js/hero-pass.js and js/main.js back from
+   previous/compact-before-2026-12-18/. */
+
+@media (min-width: 600px) {
+  main > section:not(#hero) {
+    zoom: 0.94;
+    --cz: 0.94;
+  }
+}
+@media (min-width: 900px) {
+  main > section:not(#hero) {
+    zoom: 0.9;
+    --cz: 0.9;
+  }
+}
+@media (min-width: 1200px) {
+  main > section:not(#hero) {
+    zoom: 0.875;
+    --cz: 0.875;
+  }
+}
+
+/* ---------- sizes worked out from the section's width ----------
+   Inside a zoomed section its own width counts as wider (1536 px at 0.875 is 1755 of its pixels), so a size taken
+   from it (100cqw) would grow back to where it was. These scales are taken from the width before the zoom
+   (100cqw x zoom) instead, so they shrink with everything else. Same selectors and ranges as the rules they
+   replace (services.css, products.css, works.css, industries.css). */
+@media (min-width: 600px) {
+  .products .container { --k: min(1px, calc((100cqw * var(--cz) - 2 * clamp(14.4px, 3.6cqw * var(--cz), 36px)) / 568)); }
+}
+@media (min-width: 900px) {
+  .wk-list { --k: min(1px, calc((100cqw * var(--cz) - 112px) / 1168)); }
+  #industries { --k: min(1px, calc((100cqw * var(--cz) - 112px) / 1168)); }
+}
+@media (min-width: 1000px) {
+  .products .container { --k: min(1px, calc((100cqw * var(--cz) - 72px) / 1168)); }
+}
+@media (min-width: 1200px) {
+  .services .container { --svd: calc(100cqw * var(--cz) / 1920); }
+  .products .section-head { --ph: calc(100cqw * var(--cz) / 1920); }
+  .works .section-head { --ph: calc(100cqw * var(--cz) / 1920); }
+  #industries .ind__head { --ph: calc(100cqw * var(--cz) / 1920); }
+}
+
+/* ---------- the floor ----------
+   Inside a zoomed section a size is drawn at size x zoom, so "12px / var(--cz)" is drawn at exactly 12 px.
+   Each rule keeps the size it already had (the first value, copied from the rule that sets it today) and only
+   lifts it when the zoom would take it under the floor. Selectors match the ones they replace, so they win by
+   coming last. Below 600 px nothing here applies. */
+@media (min-width: 600px) {
+  /* Japanese text: 12 px at the least */
+  .why__card p { font-size: max(13px, 12px / var(--cz)); }
+  .numbers .number__sub { font-size: max(12px, 12px / var(--cz)); }
+  html.sky .strengths .sx__proof-cap { font-size: max(12px, 12px / var(--cz)); }
+  .strengths .sx__proof-to small { font-size: max(0.8em, 12px / var(--cz)); }
+  html.sky .svc__text { font-size: max(13.5px, 12px / var(--cz)); }
+  html.sky .svc__tags { font-size: max(12px, 12px / var(--cz)); }
+  html.sky .svc__tags-label { font-size: max(11px, 12px / var(--cz)); }
+  html.sky .svc__card .svc__btn { font-size: max(13.5px, 12px / var(--cz)); }
+  .prd__meta { font-size: max(12.5px, 13.5 * var(--k), 12px / var(--cz)); }
+  .wk-chip { font-size: max(12px, 13 * var(--k), 12px / var(--cz)); }
+  .wk-case__meta { font-size: max(13px, 14.5 * var(--k), 12px / var(--cz)); }
+  .wk-case__text { font-size: max(13.5px, 14.5 * var(--k), 12px / var(--cz)); }
+  .wk-feat__btn { font-size: max(13.5px, 14.5 * var(--k), 12px / var(--cz)); }
+  .wk-case__link { font-size: max(13px, 13.5 * var(--k), 12px / var(--cz)); }
+  .wk-case--feature .wk-case__meta { font-size: max(13px, 14 * var(--k), 12px / var(--cz)); }
+  .wk-feat__link { font-size: max(13px, 14 * var(--k), 12px / var(--cz)); }
+  .wk-feat__note { font-size: max(13px, 15 * var(--k), 12px / var(--cz)); }
+  #industries .ind__note { font-size: max(13px, 12px / var(--cz)); }
+  #industries .ind__kicker { font-size: max(12.5px, 12px / var(--cz)); }
+  #industries .ind__cases-title { font-size: max(12.5px, 12px / var(--cz)); }
+  html.sky #history .tl p { font-size: max(13.5px, 12px / var(--cz)); }
+  html.sky #team .member__role { font-size: max(12px, 12px / var(--cz)); }
+  html.sky #team .btn { font-size: max(13px, 12px / var(--cz)); }
+  html.sky #company .corp__names dt { font-size: max(13px, 12px / var(--cz)); }
+  html.sky #company .corp__sub { font-size: max(13px, 12px / var(--cz)); }
+  html.sky #company .corp__sub--top { font-size: max(14px, 12px / var(--cz)); }
+
+  /* small Latin labels: 10 px at the least */
+  html.sky .strengths .sx__en { font-size: max(10px, 10px / var(--cz)); }
+  html.sky .svc__no span { font-size: max(10px, 10px / var(--cz)); }
+  html.sky .prd__tag { font-size: max(11px, 10px / var(--cz)); }
+  .prd__body .store small { font-size: max(8.5px, 10.5 * var(--k), 10px / var(--cz)); }
+  #industries .ind__credit { font-size: max(10.5px, 10px / var(--cz)); }
+}
+@media (min-width: 1100px) {
+  #industries .ind__tab-no { font-size: max(11px, 12 * var(--k), 10px / var(--cz)); }
+  #industries .ind__tab-ja { font-size: max(13px, 15.5 * var(--k), 12px / var(--cz)); }
+}
+@media (min-width: 1200px) {
+  #industries .ind__note { font-size: max(13px, 14.5 * var(--ph), 12px / var(--cz)); }
+  /* Strengths, three cards across: at the floor two of the six captions under the figures take two lines, so
+     every figure box is given the height of a two-line one (padding and border 26 px and a pixel to spare, the
+     figure's line, two caption lines) and centres what it holds: the boxes of a row stay one size. */
+  html.sky .strengths .sx__proof,
+  html.sky .strengths .sx__card--feature .sx__proof {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(27px + 17px * 1.5 + 2 * 1.6 * 12px / var(--cz));
+  }
+}
